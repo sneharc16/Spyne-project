@@ -57,6 +57,8 @@ interface Data {
   decisions: DecisionRecord[];
   notAFit: { contactId: string; vin: string; at: string }[];
   suppressedPeople: string[]; // L3 group-wide suppression list (person keys)
+  watchlist: string[]; // buy-list cluster keys on the auction watchlist (Build 2)
+  serviceTasked: string[]; // contact ids with a service-lane acquisition task (Build 2)
   matchRun: MatchRun;
   clock: Clock;
   assumptions: Assumptions;
@@ -78,7 +80,7 @@ export interface BatonState extends Data {
 }
 
 // Bump when the seed shape changes: older saved demos reset to the new seed instead of breaking.
-const STATE_VERSION = 2;
+const STATE_VERSION = 3;
 
 // ---------- Seed rebasing ----------
 
@@ -124,6 +126,8 @@ function freshData(): Data {
     decisions: [],
     notAFit: [],
     suppressedPeople: [],
+    watchlist: [],
+    serviceTasked: [],
     matchRun: computeRun(seed.units, seed.contacts, seed.rooftops, now),
     clock: { mode: "real" },
     assumptions: DEFAULT_ASSUMPTIONS,

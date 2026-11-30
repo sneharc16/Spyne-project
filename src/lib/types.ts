@@ -138,6 +138,17 @@ export interface Contact {
   suppression: Suppression;
   lastMarketingAt?: ISODate;
   lastFeaturedVin?: string;
+  /** The car they own, from DMS service history (Build 2, service-lane acquisition). */
+  ownedVehicle?: OwnedVehicle;
+}
+
+export interface OwnedVehicle {
+  year: number;
+  make: string;
+  model: string;
+  body: BodyType;
+  miles: number;
+  nextServiceAt?: ISODate;
 }
 
 // ---------- Matching ----------
@@ -305,7 +316,7 @@ export interface AuditEntry {
   retainUntil: ISODate;
 }
 
-export type TaskKind = "follow_up" | "fni_handoff" | "trade_in" | "outreach";
+export type TaskKind = "follow_up" | "fni_handoff" | "trade_in" | "outreach" | "acquisition";
 
 export interface CrmTask {
   id: string;

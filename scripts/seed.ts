@@ -17,6 +17,8 @@ import { check, detectOptOut, type Draft } from "../src/lib/guard";
 import { planReply } from "../src/lib/replyEngine";
 import { fromZonedTime } from "date-fns-tz";
 import { transferPlan } from "../src/lib/transfer";
+import { buyList, serviceOpportunities } from "../src/lib/sourcing";
+import { reshootAdvice, segmentViews } from "../src/lib/media";
 import { classifyByRules } from "../src/lib/classifier";
 import { outreachDraft } from "../src/lib/outreach";
 import type { AuditEntry, Message, Thread } from "../src/lib/types";
@@ -308,6 +310,7 @@ export function generateSeed(): SeedData {
   const { threads, audit } = buildThreads({ rooftops, units, contacts, matches, anchor });
   // Extensions are appended with their own random streams so every PRD-era value stays identical.
   extendGroup({ rooftops, units, contacts, anchor });
+  extendDemand({ units, contacts, anchor });
 
   const seed: SeedData = { anchor: SEED_ANCHOR, rooftops, units, contacts, engagements, threads, audit };
   validate(seed);
@@ -399,6 +402,84 @@ function buildThreads(args: { rooftops: Rooftop[]; units: Unit[]; contacts: Cont
     { daysBack: 6, hh: 15, mm: 22, inbound: "STOP" },
   ]);
   return { threads, audit };
+}
+
+/**
+ * Build 2 (docs/extensions.md §2): Studio media metadata and listing views for every unit, buyers asking
+ * for models no store has (the buy list), and owned vehicles for service customers (service lane).
+ */
+function extendDemand(args: { units: Unit[]; contacts: Contact[]; anchor: Date }) {
+  const { units, contacts, anchor } = args;
+  const rand = mulberry32(RNG_SEED + 2);
+  const int = (lo: number, hi: number) => lo + Math.floor(rand() * (hi - lo + 1));
+  const pick = <T,>(xs: readonly T[]): T => xs[Math.floor(rand() * xs.length)]!;
+  const at = (d: number) => new Date(anchor.getTime() + d * DAY).toISOString();
+
+  // Media: good by default; two Sacramento cars with a cut due soon get weak media and weak traffic.
+  const BASE_VIEWS: Record<BodyType, number> = { suv: 140, sedan: 110, truck: 120, coupe: 60, hatchback: 70, minivan: 80 };
+  const weak = new Set(units.filter((u) => u.rooftopId === "rt-sac" && (u.model === "Model 3" || u.model === "Outback")).map((u) => u.vin));
+  for (const u of units) {
+    const shotAt = new Date(Date.parse(u.acquiredAt) + DAY).toISOString();
+    if (weak.has(u.vin)) {
+      u.mediaQuality = { photoCount: int(9, 14), hasInterior: false, has360: false, consistentBackground: false, shotAt };
+      u.vdpViews7d = int(30, 50);
+    } else {
+      u.mediaQuality = { photoCount: int(28, 42), hasInterior: rand() < 0.92, has360: rand() < 0.55, consistentBackground: rand() < 0.9, shotAt };
+      u.vdpViews7d = Math.round(BASE_VIEWS[u.body] * (0.8 + rand() * 0.5));
+    }
+  }
+
+  // Demand the lots can't serve. Some buyers are picky (newer, fewer miles, no timing points), so nothing
+  // on the lot clears the threshold for them: that's the "strong gap".
+  const FIRST = ["Abby", "Ben", "Cora", "Dev", "Ella", "Finn", "Gia", "Hugo", "Ines", "Jack", "Kai", "Lena", "Max", "Nora", "Oscar", "Pia", "Rhys", "Sana", "Theo", "Uma", "Vik", "Wes", "Yara", "Zane"];
+  const DEMAND: { rt: string; make: string; model: string; body: BodyType; budget: [number, number]; n: number; picky: number }[] = [
+    { rt: "rt-dal", make: "Honda", model: "CR-V", body: "suv", budget: [25000, 30000], n: 9, picky: 3 },
+    { rt: "rt-dal", make: "Toyota", model: "4Runner", body: "suv", budget: [36000, 42000], n: 6, picky: 2 },
+    { rt: "rt-dal", make: "Honda", model: "Pilot", body: "suv", budget: [33000, 38000], n: 5, picky: 1 },
+    { rt: "rt-sac", make: "Toyota", model: "Prius", body: "hatchback", budget: [24000, 28000], n: 6, picky: 2 },
+    { rt: "rt-sac", make: "Ford", model: "Maverick", body: "truck", budget: [26000, 31000], n: 4, picky: 1 },
+    { rt: "rt-ftw", make: "Toyota", model: "4Runner", body: "suv", budget: [37000, 43000], n: 4, picky: 4 },
+  ];
+  let n = 0;
+  for (const d of DEMAND) {
+    for (let i = 0; i < d.n; i++) {
+      n++;
+      const first = pick(FIRST);
+      const picky = i < d.picky;
+      const lo = d.budget[0] + int(-2, 2) * 500;
+      const hi = d.budget[1] + int(-2, 2) * 500;
+      const tz = d.rt === "rt-sac" ? "America/Los_Angeles" : "America/Chicago";
+      contacts.push({
+        id: `c-x-buy-${String(n).padStart(3, "0")}`, rooftopId: d.rt, firstName: first, lastNameInitial: pick("ABCDEFGHKLMNPRSTW".split("")),
+        phoneMasked: maskPhone(String(int(1000, 9999))), emailMasked: maskEmail(first.toLowerCase(), pick(["example.com", "example.net"])),
+        emailUnsubscribed: false, timezone: tz,
+        interest: {
+          bodies: [d.body], makes: [d.make], models: [d.model], budgetMin: lo, budgetMax: hi,
+          yearMin: picky ? 2023 : 2019 + int(0, 2), maxMiles: picky ? 20000 : int(8, 12) * 5000,
+          leaseEndsAt: !picky && rand() < 0.35 ? at(int(10, 80)) : undefined,
+          lastInquiryAt: picky ? at(-int(3, 25)) : at(-int(35, 170)),
+          lastVehicleViewed: `${2020 + int(0, 3)} ${d.model}`,
+        },
+        consent: { type: "marketing_written", source: pick(["Website test-drive form", "Showroom tablet sign-in"]), timestamp: at(-int(60, 500)), disclosureText: "By checking this box I agree to receive marketing texts and calls from Lakeside Motors, including by automated means, at the number provided. Consent is not a condition of purchase. Msg & data rates may apply. Reply STOP to opt out." },
+        suppression: { status: "active" },
+        lastMarketingAt: rand() < 0.5 ? at(-int(20, 90)) : undefined,
+      });
+    }
+  }
+
+  // Service customers' own cars (DMS service history). Rosa is the demo: a 2021 CR-V, visit in 4 days.
+  const OWNED: [string, string, BodyType][] = [["Honda", "CR-V", "suv"], ["Toyota", "4Runner", "suv"], ["Honda", "Pilot", "suv"], ["Toyota", "Prius", "hatchback"],
+    ["Toyota", "Camry", "sedan"], ["Honda", "Civic", "sedan"], ["Ford", "F-150", "truck"], ["Nissan", "Rogue", "suv"], ["Ford", "Maverick", "truck"]];
+  for (const c of contacts) {
+    if (c.consent.type !== "service_only") continue;
+    if (c.id === "c-rav4-7") {
+      c.ownedVehicle = { year: 2021, make: "Honda", model: "CR-V", body: "suv", miles: 28400, nextServiceAt: at(4) };
+      continue;
+    }
+    const [make, model, body] = pick(OWNED);
+    const year = 2017 + int(0, 6);
+    c.ownedVehicle = { year, make, model, body, miles: Math.max(4000, (2026 - year) * int(8, 15) * 1000), nextServiceAt: rand() < 0.6 ? at(int(1, 60)) : undefined };
+  }
 }
 
 const CORE_ROOFTOPS = new Set(["rt-dal", "rt-sac"]);
@@ -563,6 +644,20 @@ function validate(seed: SeedData) {
   if (!transfers.some((x) => x.transfer?.rooftopId === "rt-ftw")) errs.push("no Dallas → Fort Worth transfer recommended");
   if (transfers.some((x) => x.transfer?.rooftopId === "rt-sac" || seed.units.find((u) => u.vin === x.vin)?.rooftopId === "rt-sac")) errs.push("a Sacramento transfer was recommended");
   if (decide(rav, rt, rc ?? { matched: 0, engaged: 0 }, now, undefined, plan.get(rav.vin) ?? []).action !== "hold") errs.push("demo RAV4 no longer Hold with transfers on");
+
+  // Build 2: a Dallas CR-V gap, a strong Sacramento Prius gap, Rosa's service-lane CR-V, a reshoot flag.
+  const clusters = buyList(seed.units, seed.contacts, seed.rooftops, now);
+  const crv = clusters.find((k) => k.rooftopId === "rt-dal" && k.model === "CR-V");
+  if (!crv || crv.askedGap < 5) errs.push(`Dallas CR-V cluster askedGap=${crv?.askedGap}`);
+  const prius = clusters.find((k) => k.rooftopId === "rt-sac" && k.model === "Prius");
+  if (!prius || prius.strongGap < 2) errs.push(`Sacramento Prius strongGap=${prius?.strongGap}`);
+  if (!serviceOpportunities(seed.contacts, clusters, now).some((o) => o.contact.id === "c-rav4-7")) errs.push("no service-lane opportunity for Rosa");
+  const views = segmentViews(seed.units);
+  const m3 = seed.units.find((u) => u.model === "Model 3")!;
+  const m3dec = decide(m3, seed.rooftops.find((r) => r.id === m3.rooftopId)!, counts.get(m3.vin) ?? { matched: 0, engaged: 0 }, now);
+  if (!reshootAdvice({ unit: m3, days: days(m3), nextCutInDays: m3dec.math.nextCutInDays, contacted: 0, engaged: 0, segmentMedian: views.get(m3.body) })) errs.push("Model 3 not flagged for a reshoot");
+  const ravDec = decide(rav, rt, rc ?? { matched: 0, engaged: 0 }, now);
+  if (reshootAdvice({ unit: rav, days: days(rav), nextCutInDays: ravDec.math.nextCutInDays, contacted: 0, engaged: 2, segmentMedian: views.get(rav.body) })) errs.push("demo RAV4 flagged for a reshoot");
   if (errs.length) throw new Error("Seed validation failed:\n  " + errs.join("\n  "));
 }
 

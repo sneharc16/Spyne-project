@@ -39,14 +39,14 @@ export function SideNav() {
         {PRIMARY_NAV.map((i) => (
           <Item key={i.href} item={i} pathname={pathname} />
         ))}
-        <p className="eyebrow px-3.5 pb-1 pt-5">Reports</p>
+        <p className="eyebrow px-3.5 pb-1 pt-5">Tools &amp; reports</p>
         {MORE_NAV.map((i) => (
           <Item key={i.href} item={i} pathname={pathname} />
         ))}
       </nav>
       <div className="mt-auto rounded-card bg-brand-tint p-3.5 text-[12px] text-muted">
         <div className="mb-1.5"><DemoModeBadge /></div>
-        Lakeside Motors group · 2 rooftops
+        Lakeside Motors group · 3 rooftops
         <br />
         Seeded demo data, no real PII
       </div>

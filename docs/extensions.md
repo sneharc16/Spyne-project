@@ -100,7 +100,7 @@ Enforcement in the Guard:
 - **Strong gap:** the subset whose best score against *any* available unit at the store is below 55, meaning they have no acceptable substitute either.
 - **Per-cluster profile (medians):** budget band, minimum year, maximum miles, and timing share (lease ending within 90 days, or shopped in the last 30–180 days).
 - **Bid ceiling (estimate, editable):** `targetRetail = median budget midpoint`; `ceiling = targetRetail − recon ($1,000) − target front gross ($2,000) − 30 days of carry`. It is deterministic and labelled as a ceiling, not a price.
-- **Rank:** `strongGap × (0.5 + timingShare)`. Clusters with fewer than 3 buyers are hidden (noise, and privacy: no cluster small enough to point at one person).
+- **Rank:** `(strongGap + 0.5 × (askedGap − strongGap)) × (0.5 + timingShare)`. Buyers with no substitute count fully; buyers who'd accept something on the lot count half. Clusters with fewer than 3 buyers are hidden (noise, and privacy: no cluster small enough to point at one person).
 
 **Actions.**
 - "Add to auction watchlist" sends a mock Sourcing adapter call and creates a CRM task for the buyer.

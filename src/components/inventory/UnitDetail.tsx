@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
-import { BellRing, Send, ShieldCheck, Truck, Users } from "lucide-react";
+import { BellRing, Camera, Send, ShieldCheck, Truck, Users } from "lucide-react";
+import { requestReshoot } from "@/store/demand";
+import { mediaScore } from "@/lib/media";
 import { formatInTimeZone } from "date-fns-tz";
 import { CarImage } from "@/components/common/CarImage";
 import { DaysBadge, RecommendationPill, StatusChip } from "@/components/common/Pills";
@@ -139,6 +141,32 @@ export function UnitDetail({ row, compact = false }: { row: UnitRow; compact?: b
           </div>
         )}
       </section>
+
+      {inv.reshoot.get(unit.vin) && (() => {
+        const r = inv.reshoot.get(unit.vin)!;
+        return (
+          <section className="card overflow-hidden">
+            <div className="flex items-start gap-3 p-4">
+              <Camera size={20} className="mt-0.5 shrink-0 text-info" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <h2 className="h3">Reshoot before the next cut</h2>
+                <p className="mt-1 text-[13.5px] text-text">
+                  Media score {r.score}/100: {r.gaps.join(", ")}. {r.reasons.join("; ")}. The {money(m.nextCut)} cut is due in {m.nextCutInDays} {m.nextCutInDays === 1 ? "day" : "days"}; fixing the listing may do the job a price cut would.
+                </p>
+                <p className="mt-1 text-[12px] text-muted">Advice only: it doesn&apos;t change the recommendation above, because a reshoot&apos;s lift is an estimate, not a measured number.</p>
+              </div>
+            </div>
+            <div className="border-t border-line p-4">
+              <Button variant="secondary" disabled={busy} onClick={async () => { setBusy(true); await requestReshoot(unit.vin); setBusy(false); }}>
+                <Camera size={16} aria-hidden="true" /> Request reshoot in Spyne Studio
+              </Button>
+            </div>
+          </section>
+        );
+      })()}
+      {unit.reshootRequestedAt && (
+        <p className="flex items-center gap-2 rounded-card bg-info-soft/60 p-3 text-[13px] text-ink"><Camera size={16} className="text-info" aria-hidden="true" /> Reshoot requested in Spyne Studio{unit.mediaQuality ? ` (media score ${mediaScore(unit.mediaQuality)}/100 today)` : ""}. Consider deferring the cut a few days.</p>
+      )}
 
       {drop && drop.candidates.length > 0 && (
         <section className="card overflow-hidden">

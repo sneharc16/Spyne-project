@@ -10,8 +10,8 @@ import type { UnitRow } from "@/store/derived";
 import { actionLabel } from "./helpers";
 
 // Mobile card (PRD §11.2): photo, YMM trim, days, total price, interest, buyers, recommendation, action.
-export function UnitCard({ row, rooftop, taken, onOpen, onAct }: {
-  row: UnitRow; rooftop: Rooftop; taken: string | null; onOpen: () => void; onAct: () => void;
+export function UnitCard({ row, rooftop, taken, onOpen, onAct, reshoot = false }: {
+  row: UnitRow; rooftop: Rooftop; taken: string | null; onOpen: () => void; onAct: () => void; reshoot?: boolean;
 }) {
   const { unit, decision, days, matched, engaged } = row;
   return (
@@ -23,7 +23,7 @@ export function UnitCard({ row, rooftop, taken, onOpen, onAct }: {
             <h2 className="truncate text-[15px] leading-5 md:text-[15px]">{ymm(unit, false)}</h2>
             <DaysBadge days={days} className="shrink-0" />
           </div>
-          <p className="truncate text-[13px] text-muted">{unit.trim} · {rooftop.city}</p>
+          <p className="truncate text-[13px] text-muted">{unit.trim} · {rooftop.city}{reshoot && <span className="ml-1.5 rounded-pill bg-info-soft px-1.5 py-0.5 text-[11px] font-medium text-info">Media gap</span>}</p>
           <p className="mt-1 text-[15px] font-semibold tabular-nums text-ink">{money(totalPrice(unit, rooftop))} <span className="text-[11px] font-normal text-muted">total</span></p>
           <p className="text-[12px] tabular-nums text-muted">{money(decision.math.interestToDate)} interest · {matched} matched · {engaged} engaged</p>
         </div>

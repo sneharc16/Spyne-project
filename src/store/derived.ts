@@ -5,6 +5,7 @@ import { decide } from "@/lib/decisionEngine";
 import { matchCounts, daysInStock, withActiveConversations } from "@/lib/matchEngine";
 import { personKey } from "@/lib/guard";
 import { transferPlan } from "@/lib/transfer";
+import { reshootAdvice, segmentViews, type ReshootAdvice } from "@/lib/media";
 import type { Contact, Decision, Match, Unit } from "@/lib/types";
 import { formatInTimeZone } from "date-fns-tz";
 
@@ -86,8 +87,22 @@ export function useInventory() {
       zeroBuyer: rows.filter((r) => r.unit.status === "available" && r.matched === 0).length,
       matchedAtLabel: formatInTimeZone(new Date(matchRun.at), tz, "h:mm a"),
       pool,
+      reshoot: reshootMap(rows, units, engagements),
     };
   }, [now, units, rooftops, engagements, matchRun, assumptions, decisions, contacts]);
+}
+
+/** Studio reshoot advice (Build 2): media gaps + weak response + a cut due within 7 days. */
+function reshootMap(rows: UnitRow[], units: Unit[], engagements: { vin: string }[]) {
+  const views = segmentViews(units);
+  const contactedByVin = new Map<string, number>();
+  for (const e of engagements) contactedByVin.set(e.vin, (contactedByVin.get(e.vin) ?? 0) + 1);
+  const out = new Map<string, ReshootAdvice>();
+  for (const r of rows) {
+    const a = reshootAdvice({ unit: r.unit, days: r.days, nextCutInDays: r.decision.math.nextCutInDays, contacted: contactedByVin.get(r.unit.vin) ?? 0, engaged: r.engaged, segmentMedian: views.get(r.unit.body) });
+    if (a) out.set(r.unit.vin, a);
+  }
+  return out;
 }
 
 /** Nightly matches plus buyers already in a conversation about a car (see withActiveConversations). */

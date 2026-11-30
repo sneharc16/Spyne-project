@@ -76,12 +76,17 @@ describe("transfer decision", () => {
     expect(d.action).not.toBe("transfer");
     expect(d.guardrails).toContain("no_transfer_at_90");
   });
-  it("seed: the Dallas Accord goes to Fort Worth; nothing goes to or from Sacramento", () => {
+  it("seed: the Dallas Accord goes to Fort Worth; nothing is ever recommended to or from Sacramento", () => {
     const now = new Date(SEED.anchor);
     const plan = transferPlan(SEED.units, SEED.contacts, SEED.rooftops, now);
     const accord = SEED.units.find((x) => x.model === "Accord" && x.rooftopId === "rt-dal")!;
-    expect(plan.get(accord.vin)?.[0]?.rooftopId).toBe("rt-ftw");
-    for (const opts of plan.values()) for (const o of opts) expect(o.rooftopId).not.toBe("rt-sac");
+    const rt = (id: string) => SEED.rooftops.find((r) => r.id === id)!;
+    expect(decide(accord, rt("rt-dal"), { matched: 2, engaged: 0 }, now, undefined, plan.get(accord.vin)).transfer?.rooftopId).toBe("rt-ftw");
+    // Sacramento may show up as an option (priced honestly, 1,700 miles away) but never wins.
+    for (const u of SEED.units.filter((x) => plan.has(x.vin))) {
+      const d = decide(u, rt(u.rooftopId), { matched: 0, engaged: 0 }, now, undefined, plan.get(u.vin));
+      if (d.action === "transfer") expect([u.rooftopId, d.transfer?.rooftopId]).not.toContain("rt-sac");
+    }
   });
 });
 

@@ -13,8 +13,8 @@ import type { UnitRow } from "@/store/derived";
 import { actionLabel } from "./helpers";
 
 // Desktop table (PRD §11.2): card fields plus next scheduled cut and wholesale estimate.
-export function UnitTable({ rows, rooftopById, takenFor, now, onAct }: {
-  rows: UnitRow[]; rooftopById: Map<string, Rooftop>; takenFor: (vin: string) => string | null; now: Date; onAct: (row: UnitRow) => void;
+export function UnitTable({ rows, rooftopById, takenFor, now, onAct, reshoot }: {
+  rows: UnitRow[]; rooftopById: Map<string, Rooftop>; takenFor: (vin: string) => string | null; now: Date; onAct: (row: UnitRow) => void; reshoot?: Map<string, unknown>;
 }) {
   return (
     <div className="card overflow-hidden">
@@ -46,6 +46,7 @@ export function UnitTable({ rows, rooftopById, takenFor, now, onAct }: {
                     <span className="min-w-0">
                       <span className="block font-medium text-ink">{ymm(unit, false)}</span>
                       <span className="block text-[12px] text-muted">{unit.trim} · {rt.city} · <span className="mono">…{unit.vin.slice(-6)}</span></span>
+                      {reshoot?.has(unit.vin) && <span className="mt-0.5 inline-block rounded-pill bg-info-soft px-1.5 py-0.5 text-[11px] font-medium text-info">Media gap</span>}
                     </span>
                   </Link>
                 </td>

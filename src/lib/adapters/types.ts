@@ -24,6 +24,13 @@ export interface ViniAdapter {
 /** Mirrors Spyne Studio API concepts: media is keyed by VIN / dealerVinId. */
 export interface StudioAdapter {
   getMedia(vin: string): Promise<Media[]>;
+  /** Book a reshoot for this VIN (Build 2). */
+  requestReshoot(vin: string): Promise<{ jobId: string; eta: string }>;
+}
+
+/** Auction / acquisition tooling (Build 2). Mock now. */
+export interface SourcingAdapter {
+  addToWatchlist(item: { clusterKey: string; label: string; yearMin: number; maxMiles: number; bidCeiling: number; buyers: number }): Promise<void>;
 }
 
 export interface OutboundMessage {

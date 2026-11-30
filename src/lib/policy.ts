@@ -71,6 +71,20 @@ export const TRANSFER = {
 // been the prevailing price within the 3 months before the ad. Counsel to confirm per state.
 export const FORMER_PRICE = { minDays: 28, caRecencyDays: 90 } as const;
 
+// Buy list (Build 2). Estimates for the bid ceiling; clusters under minClusterSize stay hidden.
+export const SOURCING = {
+  reconEstimate: 1000,
+  targetFrontGross: 2000,
+  carryDays: 30,
+  minClusterSize: 3,
+  serviceWindowDays: 30,
+  milesPerYear: 12000,
+  perThousandMiles: 100,
+} as const;
+
+// Studio reshoot flag (Build 2).
+export const MEDIA = { reshootBelow: 70, targetPhotos: 30, cutWithinDays: 7, contactedWithoutReply: 3 } as const;
+
 // Compliance windows (PRD §8).
 export const QUIET_HOURS = { startHour: 9, endHour: 20 } as const; // send 09:00–20:00 local
 export const RETENTION_YEARS = 2; // L7
