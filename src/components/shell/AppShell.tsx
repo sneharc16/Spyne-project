@@ -4,6 +4,7 @@ import { Wordmark } from "./Wordmark";
 import { SettingsButton, SettingsSheet } from "./SettingsSheet";
 import { Toaster } from "@/components/common/Toaster";
 import { DemoModeBadge } from "@/components/common/DemoModeBadge";
+import { ClockEffects } from "./ClockEffects";
 
 // Required on every page (PRD §8).
 export const COMPLIANCE_FOOTER =
@@ -29,6 +30,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <BottomTabBar />
       <SettingsSheet />
       <Toaster />
+      <ClockEffects />
     </div>
   );
 }

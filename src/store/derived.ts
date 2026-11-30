@@ -4,6 +4,7 @@ import { useBaton, nowOf } from "./useBaton";
 import { decide } from "@/lib/decisionEngine";
 import { matchCounts, daysInStock, withActiveConversations } from "@/lib/matchEngine";
 import { personKey } from "@/lib/guard";
+import { transferPlan } from "@/lib/transfer";
 import type { Contact, Decision, Match, Unit } from "@/lib/types";
 import { formatInTimeZone } from "date-fns-tz";
 
@@ -47,6 +48,7 @@ export function useInventory() {
     const engagedPairs = new Set(engagements.filter((e) => ENGAGED_STATES.has(e.state)).map((e) => `${e.contactId}|${e.vin}`));
     const pool = buyerPool(matchRun.matches, engagements, contacts, units, now);
     const counts = matchCounts(pool, engagedPairs);
+    const plan = transferPlan(units, contacts, rooftops, now);
     const rooftopById = new Map(rooftops.map((r) => [r.id, r]));
     const matchesByVin = new Map<string, Match[]>();
     for (const m of pool) matchesByVin.set(m.vin, [...(matchesByVin.get(m.vin) ?? []), m]);
@@ -57,7 +59,7 @@ export function useInventory() {
         return {
           unit,
           days: daysInStock(unit, now),
-          decision: decide(unit, rooftopById.get(unit.rooftopId)!, c, now, assumptions),
+          decision: decide(unit, rooftopById.get(unit.rooftopId)!, c, now, assumptions, plan.get(unit.vin) ?? []),
           matched: c.matched,
           engaged: c.engaged,
           holdout: c.holdout,

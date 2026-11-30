@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Send, ShieldCheck, Users } from "lucide-react";
+import { BellRing, Send, ShieldCheck, Truck, Users } from "lucide-react";
+import { formatInTimeZone } from "date-fns-tz";
 import { CarImage } from "@/components/common/CarImage";
 import { DaysBadge, RecommendationPill, StatusChip } from "@/components/common/Pills";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,8 @@ import { PriceLadder } from "./PriceLadder";
 import { takenLabel } from "./helpers";
 import { useBaton } from "@/store/useBaton";
 import { useGroupSuppressed, useInventory, type UnitRow } from "@/store/derived";
-import { approveCut, approveHold, launchOutreach, sendToWholesale } from "@/store/actions";
+import { approveCut, approveHold, approveTransfer, launchOutreach, sendToWholesale } from "@/store/actions";
+import { priceDropStatus, sendPriceDropAlerts } from "@/store/conversation";
 import { personKey } from "@/lib/guard";
 import { money, ymm } from "@/lib/format";
 import { priceBreakdown, totalPrice } from "@/lib/pricing";
@@ -27,6 +29,7 @@ export function UnitDetail({ row, compact = false }: { row: UnitRow; compact?: b
   const inv = useInventory();
   const rooftop = inv.rooftopById.get(unit.rooftopId)!;
   const contacts = useBaton((s) => s.contacts);
+  const rooftops = useBaton((s) => s.rooftops);
   const engagements = useBaton((s) => s.engagements);
   const decisions = useBaton((s) => s.decisions);
   const suppressed = useGroupSuppressed();
@@ -45,6 +48,10 @@ export function UnitDetail({ row, compact = false }: { row: UnitRow; compact?: b
   const m = decision.math;
   const available = unit.status === "available";
   const primary = taken ? null : decision.action;
+  const bestTransfer = m.transferOptions[0];
+  const transferBlocked = decision.guardrails.find((g) => g.startsWith("no_transfer"));
+  const drop = priceDropStatus(unit.vin);
+  const fromCity = rooftops.find((r) => r.id === unit.transferFrom)?.city;
 
   return (
     <div className="flex flex-col gap-4">
@@ -84,6 +91,16 @@ export function UnitDetail({ row, compact = false }: { row: UnitRow; compact?: b
         </p>
       </section>
 
+      {unit.status === "in_transit" && unit.transferEta && (
+        <section className="flex items-start gap-3 rounded-card border border-info-soft bg-info-soft/50 p-4 text-[14px] text-ink" role="status">
+          <Truck size={20} className="mt-0.5 shrink-0 text-info" aria-hidden="true" />
+          <p>
+            <b>In transit{fromCity ? ` from ${fromCity}` : ""}</b>, arriving {formatInTimeZone(new Date(unit.transferEta), rooftop.timezone, "EEE MMM d")} at {rooftop.city}.
+            Outreach unlocks on arrival: the Guard won&apos;t promise a car that isn&apos;t on the lot yet (L8).
+          </p>
+        </section>
+      )}
+
       {/* Recommendation */}
       <section className="card overflow-hidden">
         <div className="bg-brand-tint p-4">
@@ -104,6 +121,11 @@ export function UnitDetail({ row, compact = false }: { row: UnitRow; compact?: b
               <Button variant={primary === "cut" ? "primary" : "outline"} onClick={() => approveCut(unit.vin)}>Approve cut {money(m.nextCut)}</Button>
             )}
             <Button variant={primary === "wholesale" ? "primary" : "outline"} onClick={() => sendToWholesale(unit.vin)}>Send to wholesale</Button>
+            {bestTransfer && !transferBlocked && (
+              <Button variant={primary === "transfer" ? "primary" : "outline"} onClick={() => approveTransfer(unit.vin, bestTransfer.rooftopId)}>
+                <Truck size={16} aria-hidden="true" /> Transfer to {bestTransfer.label} ({money(bestTransfer.cost)})
+              </Button>
+            )}
             <Button variant="secondary" disabled={busy || live.length === 0}
               onClick={async () => { setBusy(true); setOutreach(await launchOutreach(unit.vin)); setBusy(false); }}>
               <Send size={16} aria-hidden="true" /> Launch outreach to {live.length} {live.length === 1 ? "buyer" : "buyers"}
@@ -117,6 +139,56 @@ export function UnitDetail({ row, compact = false }: { row: UnitRow; compact?: b
           </div>
         )}
       </section>
+
+      {drop && drop.candidates.length > 0 && (
+        <section className="card overflow-hidden">
+          <div className="flex items-start gap-3 p-4">
+            <BellRing size={20} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <h2 className="h3">{drop.candidates.length} {drop.candidates.length === 1 ? "buyer now fits" : "buyers now fit"} their budget</h2>
+              <p className="mt-1 text-[13px] text-muted">
+                The {money(drop.cut.amount ?? 0)} cut moved the list price from {money(drop.cut.fromPrice!)} to {money(drop.cut.toPrice!)}.
+                Buyers already chatting get it as a reply; everyone else goes through the full Guard. A &quot;was&quot; price is only shown if it was a real price long enough (L14).
+              </p>
+              <p className="mt-2 text-[13px] text-ink">{drop.candidates.map((c) => `${c.firstName} ${c.lastNameInitial}.`).join(", ")}</p>
+            </div>
+          </div>
+          <div className="border-t border-line p-4">
+            {drop.cut.alertsSentAt ? (
+              <p className="text-[13px] font-medium text-brand">Alerts sent {formatInTimeZone(new Date(drop.cut.alertsSentAt), rooftop.timezone, "MMM d, h:mm a")}. See the Compliance log.</p>
+            ) : (
+              <Button disabled={busy} onClick={async () => { setBusy(true); await sendPriceDropAlerts(unit.vin); setBusy(false); }}>
+                <BellRing size={16} aria-hidden="true" /> Send price-drop alerts
+              </Button>
+            )}
+          </div>
+        </section>
+      )}
+
+      {m.transferOptions.length > 0 && (
+        <section className="card p-4">
+          <h2 className="h3 flex items-center gap-2"><Truck size={18} className="text-info" aria-hidden="true" /> Buyers at other stores</h2>
+          <p className="mt-1 text-[12px] text-muted">Buyers only count if this car beats the best option already on their store&apos;s lot. Transport cost and days are estimates.</p>
+          <ul className="mt-2 divide-y divide-line">
+            {m.transferOptions.map((t) => (
+              <li key={t.rooftopId} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-[14px]">
+                <span>
+                  <b className="text-ink">{t.label}</b> · {t.buyers} {t.buyers === 1 ? "buyer" : "buyers"}
+                  <span className="block text-[12px] text-muted">{t.roadMiles.toLocaleString("en-US")} road mi · {money(t.cost)} · {t.transitDays} {t.transitDays === 1 ? "day" : "days"} on the truck</span>
+                </span>
+                <span className={cn("text-[15px] font-semibold tabular-nums", t.ev < 0 ? "text-[#b42318]" : "text-ink")}>EV {money(t.ev)}</span>
+              </li>
+            ))}
+          </ul>
+          {transferBlocked && (
+            <p className="mt-2 rounded-card bg-warning-soft p-2.5 text-[12.5px] text-[#b54708]">
+              {transferBlocked === "no_transfer_engaged_here"
+                ? "Not recommended: a buyer here is already in a conversation about this car."
+                : "Not recommended: past day 90 the truck only adds days; cut or wholesale instead."}
+            </p>
+          )}
+        </section>
+      )}
 
       <MathAccordion decision={decision} rooftop={rooftop} unitCost={unit.unitCost} now={inv.now} />
 

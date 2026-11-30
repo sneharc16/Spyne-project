@@ -7,7 +7,7 @@ export const RULE_NAMES: Record<RuleId, string> = {
   L1: "Written consent for texts", L2: "Consent covers sales", L3: "Not opted out", L4: "Quiet hours",
   L5: "Frequency cap", L6: "Full total price", L7: "First-message price, kept 2 years", L8: "Live VIN status",
   L9: "No payment or finance terms", L10: "Bot disclosure", L11: "Honest media", L12: "Fair matching",
-  L13: "No personal data in text", NUM: "No free numbers in AI text",
+  L13: "No personal data in text", L14: "Honest former-price claim", NUM: "No free numbers in AI text",
 };
 
 // GuardChecklist (PRD §9): each rule as a row with ✓ / ✕ and the reason.

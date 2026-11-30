@@ -36,6 +36,9 @@ export function ReceiptView() {
       engaged: eng.filter((e) => e.state !== "contacted").length,
       appointments: eng.filter((e) => e.state === "appointment" || e.state === "showed").length,
       shows: eng.filter((e) => e.state === "showed").length,
+      // A transferred car changes store, so count transfers by origin and destination, not by current lot.
+      transfersOut: decisions.filter((d) => d.action === "transfer" && d.fromRooftopId === r.id && inWindow(d.at)).length,
+      transfersIn: decisions.filter((d) => d.action === "transfer" && d.toRooftopId === r.id && inWindow(d.at)).length,
     };
   });
   const pts = (x: number) => `${x >= 0 ? "" : "−"}${Math.abs(x * 100).toFixed(1)}`;
@@ -66,6 +69,7 @@ export function ReceiptView() {
                     ["Engaged", r.engaged],
                     ["Appointments", r.appointments],
                     ["Shows", r.shows],
+                    ["Cars transferred in / out", `${r.transfersIn} / ${r.transfersOut}`],
                   ].map(([k, v]) => (
                     <tr key={String(k)}><td className="py-2 text-text">{k}</td><td className="py-2 text-right font-semibold tabular-nums text-ink">{v}</td></tr>
                   ))}

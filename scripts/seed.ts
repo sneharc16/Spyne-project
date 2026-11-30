@@ -16,6 +16,7 @@ import { decide } from "../src/lib/decisionEngine";
 import { check, detectOptOut, type Draft } from "../src/lib/guard";
 import { planReply } from "../src/lib/replyEngine";
 import { fromZonedTime } from "date-fns-tz";
+import { transferPlan } from "../src/lib/transfer";
 import { classifyByRules } from "../src/lib/classifier";
 import { outreachDraft } from "../src/lib/outreach";
 import type { AuditEntry, Message, Thread } from "../src/lib/types";
@@ -305,6 +306,8 @@ export function generateSeed(): SeedData {
     engagements.push({ contactId: id, vin: m.vin, state: "engaged", at: daysAgo(2) });
   }
   const { threads, audit } = buildThreads({ rooftops, units, contacts, matches, anchor });
+  // Extensions are appended with their own random streams so every PRD-era value stays identical.
+  extendGroup({ rooftops, units, contacts, anchor });
 
   const seed: SeedData = { anchor: SEED_ANCHOR, rooftops, units, contacts, engagements, threads, audit };
   validate(seed);
@@ -339,7 +342,8 @@ function buildThreads(args: { rooftops: Rooftop[]; units: Unit[]; contacts: Cont
       if (!r.allowed || !r.finalText) throw new Error(`Seed thread ${threadId}: Guard blocked "${draft.parts[0]?.text}"`);
       const logId = `a-seed-${String(++auditN).padStart(3, "0")}`;
       audit.push({ ...r.log, id: logId });
-      t.messages.push({ id: `${threadId}-m${n++}`, direction: "outbound", channel: r.channel, text: r.finalText, createdAt: now.toISOString(), guardCheckId: logId });
+      const sendAt = (r.scheduledFor ?? now).toISOString();
+      t.messages.push({ id: `${threadId}-m${n++}`, direction: "outbound", channel: r.channel, text: r.finalText, createdAt: sendAt, guardCheckId: logId, ...(r.scheduledFor ? { scheduledFor: sendAt } : {}) });
       if (r.effects.pricedVin && !t.pricedVins.includes(r.effects.pricedVin)) t.pricedVins.push(r.effects.pricedVin);
     };
     for (const step of script) {
@@ -370,13 +374,14 @@ function buildThreads(args: { rooftops: Rooftop[]; units: Unit[]; contacts: Cont
     { daysBack: 2, hh: 12, mm: 40, inbound: "Hi! Does it have leather seats? How many owners?" },
   ]);
   // Demo B lives here: ask about a monthly payment.
+  // Seeded conversations avoid Sundays and federal holidays at the anchor, so the Guard sends rather than queues.
   convo("th-jordan", "c-jordan", vinOf("c-jordan"), [
-    { daysBack: 1, hh: 10, mm: 15, outreach: true },
-    { daysBack: 1, hh: 18, mm: 2, inbound: "Looks good. Does it have the tow package?" },
+    { daysBack: 2, hh: 10, mm: 15, outreach: true },
+    { daysBack: 2, hh: 18, mm: 2, inbound: "Looks good. Does it have the tow package?" },
   ]);
   convo("th-priya", "c-rav4-1", vinOf("c-rav4-1"), [
-    { daysBack: 4, hh: 10, mm: 30, outreach: true },
-    { daysBack: 4, hh: 13, mm: 12, inbound: "Yes! Can I come see it this week?" },
+    { daysBack: 7, hh: 10, mm: 30, outreach: true },
+    { daysBack: 7, hh: 13, mm: 12, inbound: "Yes! Can I come see it this week?" },
   ]);
   convo("th-marcus", "c-rav4-2", vinOf("c-rav4-2"), [
     { daysBack: 3, hh: 16, mm: 20, outreach: true },
@@ -396,23 +401,136 @@ function buildThreads(args: { rooftops: Rooftop[]; units: Unit[]; contacts: Cont
   return { threads, audit };
 }
 
-/** Fails loudly if the seed drifts from PRD §13.2. */
+const CORE_ROOFTOPS = new Set(["rt-dal", "rt-sac"]);
+/** PRD-era contacts. Extension contacts at the original stores use the "c-x-" id prefix. */
+export const isCoreContact = (c: Contact) => CORE_ROOFTOPS.has(c.rooftopId) && !c.id.startsWith("c-x-");
+
+/**
+ * Build 1 (docs/extensions.md §1A): coordinates for every store, plus a third fictional store,
+ * Lakeside Motors Fort Worth, 32 miles from Dallas. It has a few fresh cars and its own CRM buyers,
+ * some of whom want cars that are aging in Dallas.
+ */
+function extendGroup(args: { rooftops: Rooftop[]; units: Unit[]; contacts: Contact[]; anchor: Date }) {
+  const { rooftops, units, contacts, anchor } = args;
+  const rand = mulberry32(RNG_SEED + 1);
+  const int = (lo: number, hi: number) => lo + Math.floor(rand() * (hi - lo + 1));
+  const pick = <T,>(xs: readonly T[]): T => xs[Math.floor(rand() * xs.length)]!;
+  const daysAgo = (d: number, hour = 15) => {
+    const t = new Date(anchor.getTime() - d * DAY);
+    t.setUTCHours(hour, int(0, 59), 0, 0);
+    return t.toISOString();
+  };
+  const COORDS: Record<string, [number, number]> = { "rt-dal": [32.7767, -96.797], "rt-sac": [38.5816, -121.4944] };
+  for (const r of rooftops) if (COORDS[r.id]) [r.lat, r.lng] = COORDS[r.id]!;
+  rooftops.push({
+    id: "rt-ftw", groupId: "lakeside", name: "Lakeside Motors", city: "Fort Worth", state: "TX",
+    timezone: "America/Chicago", docFeeMax: 150, mandatoryAddOns: [], floorplanAPR: 0.085, lat: 32.7555, lng: -97.3308,
+  });
+
+  const WMI: Record<string, string> = { Chevrolet: "1GC", Toyota: "4T1", Ford: "3FM", Kia: "3KP", Hyundai: "KM8" };
+  const COLORS: [string, string][] = [["Lunar Silver", "#b8bcc4"], ["Pearl White", "#eeeeec"], ["Deep Blue", "#23407a"], ["Midnight Black", "#1d1f24"]];
+  const LADDER: PriceLadderStep[] = [{ day: 30, cut: 500 }, { day: 55, cut: 500 }, { day: 75, cut: 750 }, { day: 90, cut: 1000 }];
+  const ROWS: [number, string, string, string, BodyType, number, number, number][] = [
+    [2022, "Chevrolet", "Silverado 1500", "LT", "truck", 38995, 9, 29800],
+    [2021, "Toyota", "Camry", "SE", "sedan", 25995, 14, 31200],
+    [2022, "Ford", "Bronco Sport", "Big Bend", "suv", 28495, 6, 18400],
+    [2021, "Kia", "Forte", "LXS", "sedan", 17995, 18, 27100],
+    [2020, "Hyundai", "Kona", "SEL", "suv", 18995, 21, 39900],
+  ];
+  for (const [year, make, model, trim, body, list, days, miles] of ROWS) {
+    const vin = buildVin(WMI[make]!, Array.from({ length: 5 }, () => pick(VIN_CHARS.split(""))).join(""), year, pick("ABCDEFGHJKLMNPRSTUVWXYZ".split("")), String(int(100000, 999999)));
+    const recon = int(6, 12) * 100;
+    const gross = Math.round((list * (0.06 + rand() * 0.03)) / 50) * 50;
+    const [color, colorHex] = pick(COLORS);
+    const acquiredAt = daysAgo(days, 14);
+    units.push({
+      vin, rooftopId: "rt-ftw", year, make, model, trim, body, miles, color, colorHex,
+      listPrice: list, unitCost: list - recon - gross, reconCost: recon, acquiredAt, status: "available", statusChangedAt: acquiredAt,
+      priceLadder: LADDER, cutsTaken: [], wholesaleEstimate: list - recon - gross - int(6, 14) * 100, rebates: [],
+      vinFacts: { owners: rand() < 0.6 ? 1 : 2, serviceRecords: int(2, 12), lastServiceAt: daysAgo(int(20, 200)), accidents: 0, features: ["Apple CarPlay", "Rear camera", "Heated seats"].slice(0, int(1, 3)) },
+      media: (["front", "side", "rear"] as const).map((a) => ({ vin, url: `studio-preview://${vin}/${a}`, kind: "studio_preview" as const, label: "Studio AI preview" })),
+    });
+  }
+
+  const FIRST = ["Avery", "Brooke", "Carlos", "Dana", "Emeka", "Farah", "Gavin", "Hiro", "Iris", "Jalen", "Kira", "Leon", "Mira", "Nate", "Olu"];
+  const DISCLOSURE = "By checking this box I agree to receive marketing texts and calls from Lakeside Motors Fort Worth, including by automated means, at the number provided. Consent is not a condition of purchase. Msg & data rates may apply. Reply STOP to opt out.";
+  const byModel = (rt: string, model: string) => units.find((u) => u.rooftopId === rt && u.model === model)!;
+  const targets: [Unit, number][] = [
+    [byModel("rt-dal", "Accord"), 6], [byModel("rt-dal", "Tucson"), 5],
+    ...units.filter((u) => u.rooftopId === "rt-ftw").map((u) => [u, 3] as [Unit, number]),
+  ];
+  let n = 0;
+  for (const [t, count] of targets) {
+    for (let i = 0; i < count; i++) {
+      n++;
+      const first = pick(FIRST);
+      const consent = n % 9 === 4 ? "service_only" : n % 11 === 7 ? "none" : "marketing_written";
+      const consentTs = daysAgo(int(120, 600));
+      contacts.push({
+        id: `c-ftw-${String(n).padStart(3, "0")}`, rooftopId: "rt-ftw", firstName: first, lastNameInitial: pick("ABCDEGHKLMNPRSTW".split("")),
+        phoneMasked: maskPhone(String(int(1000, 9999))), emailMasked: maskEmail(first.toLowerCase(), pick(["example.com", "example.net", "example.org"])),
+        emailUnsubscribed: false, timezone: "America/Chicago",
+        interest: {
+          bodies: [t.body], makes: [t.make], models: rand() < 0.7 ? [t.model] : [],
+          budgetMin: Math.floor((t.listPrice * (0.86 + rand() * 0.06)) / 500) * 500,
+          budgetMax: Math.ceil((t.listPrice * (0.98 + rand() * 0.06)) / 500) * 500,
+          yearMin: Math.max(2018, t.year - int(0, 2)),
+          maxMiles: Math.min(75000, Math.ceil((t.miles + int(3, 15) * 1000) / 5000) * 5000),
+          lastInquiryAt: daysAgo(int(35, 160)), lastVehicleViewed: `${t.year} ${t.model}`,
+        },
+        consent: consent === "marketing_written"
+          ? { type: "marketing_written", source: pick(["Website test-drive form", "Showroom tablet sign-in"]), timestamp: consentTs, disclosureText: DISCLOSURE }
+          : consent === "service_only"
+            ? { type: "service_only", source: "Service lane check-in", timestamp: consentTs, disclosureText: "Service reminders and appointment updates from Lakeside Motors Fort Worth." }
+            : { type: "none", source: "Imported lead list", timestamp: null, disclosureText: "" },
+        suppression: { status: "active" },
+        lastMarketingAt: rand() < 0.5 ? daysAgo(int(25, 120)) : undefined,
+      });
+    }
+  }
+
+  // Price-drop demo (§1B): three Dallas shoppers who want "any SUV" just under the Tucson's price and
+  // with a tighter mileage limit. At today's price they score 47 (body 25 + near budget 12 + year 10),
+  // below the match threshold; the next $500 cut puts the car in their budget band (60). So they are
+  // not counted as the Tucson's buyers today, and the cut is what brings them in.
+  const tucson = byModel("rt-dal", "Tucson");
+  ["Paige", "Quinn", "Reza"].forEach((first, i) => {
+    const max = Math.floor((tucson.listPrice - 250) / 1.1 / 50) * 50; // ×1.1 lands between new and old price
+    contacts.push({
+      id: `c-x-drop-${i + 1}`, rooftopId: "rt-dal", firstName: first, lastNameInitial: "ABC"[i]!,
+      phoneMasked: maskPhone(String(int(1000, 9999))), emailMasked: maskEmail(first.toLowerCase(), "example.com"),
+      emailUnsubscribed: false, timezone: "America/Chicago",
+      interest: {
+        bodies: ["suv"], makes: [], models: [], budgetMin: max - 3000, budgetMax: max,
+        yearMin: 2020, maxMiles: 20000, lastInquiryAt: daysAgo(12 + i * 4), lastVehicleViewed: "2022 Tucson",
+      },
+      consent: { type: "marketing_written", source: "Website test-drive form", timestamp: daysAgo(200 + i * 30), disclosureText: DISCLOSURE.replace("Fort Worth", "Dallas") },
+      suppression: { status: "active" },
+      lastMarketingAt: daysAgo(40 + i),
+    });
+  });
+}
+
+/** Fails loudly if the seed drifts from PRD §13.2 (checked on the PRD's two stores) or the extensions break. */
 function validate(seed: SeedData) {
   const now = new Date(seed.anchor);
   const days = (u: Unit) => Math.floor((now.getTime() - Date.parse(u.acquiredAt)) / DAY);
-  const aging = seed.units.filter((u) => days(u) >= 30);
+  const coreUnits = seed.units.filter((u) => CORE_ROOFTOPS.has(u.rooftopId));
+  const coreContacts = seed.contacts.filter(isCoreContact);
+  const aging = coreUnits.filter((u) => days(u) >= 30);
   const b1 = aging.filter((u) => days(u) < 45).length;
   const b2 = aging.filter((u) => days(u) >= 45 && days(u) < 60).length;
   const b3 = aging.filter((u) => days(u) >= 60).length;
   const errs: string[] = [];
-  if (seed.units.length !== 40) errs.push(`units=${seed.units.length}`);
+  if (coreUnits.length !== 40) errs.push(`units=${coreUnits.length}`);
   if (aging.length !== 18 || b1 !== 6 || b2 !== 7 || b3 !== 5) errs.push(`aging buckets ${aging.length}: ${b1}/${b2}/${b3}`);
-  if (seed.units.filter((u) => u.status === "in_transit").length !== 1) errs.push("in_transit != 1");
-  if (seed.units.filter((u) => u.status === "pending").length !== 2) errs.push("pending != 2");
-  if (seed.contacts.length !== 150) errs.push(`contacts=${seed.contacts.length}`);
+  if (coreUnits.filter((u) => u.status === "in_transit").length !== 1) errs.push("in_transit != 1");
+  if (coreUnits.filter((u) => u.status === "pending").length !== 2) errs.push("pending != 2");
+  if (coreContacts.length !== 150) errs.push(`contacts=${coreContacts.length}`);
   // 4 opted out in the CRM + 1 who texts STOP in a pre-baked thread.
-  if (seed.contacts.filter((c) => c.suppression.status === "opted_out").length !== 5) errs.push("opted_out != 5");
+  if (coreContacts.filter((c) => c.suppression.status === "opted_out").length !== 5) errs.push("opted_out != 5");
   if (seed.threads.length !== 6) errs.push(`threads=${seed.threads.length}`);
+  if (seed.audit.some((a) => a.result !== "sent")) errs.push(`seeded messages not all sent: ${seed.audit.filter((a) => a.result !== "sent").map((a) => a.contactId).join(",")}`);
   const tzs = new Set(seed.contacts.map((c) => c.timezone));
   for (const tz of ["America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles"]) if (!tzs.has(tz)) errs.push(`missing tz ${tz}`);
 
@@ -436,6 +554,15 @@ function validate(seed: SeedData) {
   }
   if (!matches.find((x) => x.contactId === "c-maya")?.alternates.length) errs.push("c-maya has no alternate for the sold pivot");
   if (isHoldout("c-maya", "rt-sac")) errs.push("c-maya in holdout");
+
+  // Build 1: at least one Dallas car should be worth moving to Fort Worth; Sacramento (1,700 mi away) never.
+  const plan = transferPlan(seed.units, seed.contacts, seed.rooftops, now);
+  const decisions = aging.filter((u) => u.status === "available").map((u) =>
+    decide(u, seed.rooftops.find((r) => r.id === u.rooftopId)!, counts.get(u.vin) ?? { matched: 0, engaged: 0 }, now, undefined, plan.get(u.vin) ?? []));
+  const transfers = decisions.filter((x) => x.action === "transfer");
+  if (!transfers.some((x) => x.transfer?.rooftopId === "rt-ftw")) errs.push("no Dallas → Fort Worth transfer recommended");
+  if (transfers.some((x) => x.transfer?.rooftopId === "rt-sac" || seed.units.find((u) => u.vin === x.vin)?.rooftopId === "rt-sac")) errs.push("a Sacramento transfer was recommended");
+  if (decide(rav, rt, rc ?? { matched: 0, engaged: 0 }, now, undefined, plan.get(rav.vin) ?? []).action !== "hold") errs.push("demo RAV4 no longer Hold with transfers on");
   if (errs.length) throw new Error("Seed validation failed:\n  " + errs.join("\n  "));
 }
 
@@ -463,12 +590,13 @@ if (isMain) {
   const matches = poolAt(seed, now);
   const engaged = new Set(seed.engagements.filter((e) => e.state !== "contacted").map((e) => `${e.contactId}|${e.vin}`));
   const counts = matchCounts(matches, engaged);
+  const plan = transferPlan(seed.units, seed.contacts, seed.rooftops, now);
   console.log(`wrote ${path.relative(process.cwd(), out)}: ${seed.units.length} units, ${seed.contacts.length} contacts, ${matches.length} matches (${matches.filter((m) => m.holdout).length} holdout), ${seed.engagements.length} engagements`);
   for (const u of seed.units) {
     const dd = Math.floor((now.getTime() - Date.parse(u.acquiredAt)) / DAY);
     if (dd < 30) continue;
     const c = counts.get(u.vin) ?? { matched: 0, engaged: 0, holdout: 0 };
-    const dec = decide(u, seed.rooftops.find((r) => r.id === u.rooftopId)!, c, now);
+    const dec = decide(u, seed.rooftops.find((r) => r.id === u.rooftopId)!, c, now, undefined, plan.get(u.vin) ?? []);
     console.log(`  ${String(dd).padStart(3)}d ${u.rooftopId} ${`${u.year} ${u.make} ${u.model}`.padEnd(28)} m=${c.matched} e=${c.engaged} h=${c.holdout}  ${dec.action.padEnd(9)} ${dec.reasonLine}`);
   }
 }

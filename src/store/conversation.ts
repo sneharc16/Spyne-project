@@ -7,6 +7,7 @@ import { classifyReply, type Intent } from "@/lib/classifier";
 import { planReply } from "@/lib/replyEngine";
 import { candidatesFor, hash32 } from "@/lib/matchEngine";
 import { outreachDraft } from "@/lib/outreach";
+import { newlyInBudget, priceDropDraft } from "@/lib/priceDrop";
 import { mockCrm } from "@/lib/adapters/crm";
 import { mockVini } from "@/lib/adapters/vini";
 import { mockMessaging } from "@/lib/adapters/messaging";
@@ -237,4 +238,56 @@ export function notAFit(contactId: string, vin: string) {
   const now = nowOf(get().clock);
   get().set((st) => ({ notAFit: [...st.notAFit, { contactId, vin, at: now.toISOString() }] }));
   get().toast("Feedback saved. Baton won't suggest this car to this buyer again.", "default");
+}
+
+// ---------- Price-drop alerts (Build 1) ----------
+
+/** Buyers the latest cut brought into budget, and whether the alert has gone out. */
+export function priceDropStatus(vin: string) {
+  const s = get();
+  const now = nowOf(s.clock);
+  const unit = s.units.find((u) => u.vin === vin);
+  const cut = [...s.decisions].reverse().find((d) => d.vin === vin && d.action === "cut" && d.fromPrice !== undefined);
+  if (!unit || !cut || unit.status !== "available") return null;
+  return { cut, candidates: newlyInBudget(unit, cut.fromPrice!, s.contacts, now) };
+}
+
+export async function sendPriceDropAlerts(vin: string) {
+  const st = priceDropStatus(vin);
+  if (!st) return null;
+  const s = get();
+  const now = nowOf(s.clock);
+  const unit = s.units.find((u) => u.vin === vin)!;
+  const tally = { sent: 0, replies: 0, queued: 0, blocked: 0, comparisonRemoved: 0 };
+  for (const contact of st.candidates) {
+    const existing = get().threads.find((t) => t.contactId === contact.id && t.vin === vin);
+    const draft = priceDropDraft(unit, contact, !!existing);
+    const thread = existing ?? { id: `th-drop-${contact.id}-${vin.slice(-6)}`, contactId: contact.id, rooftopId: contact.rooftopId, vin, channel: "sms" as const, messages: [], pricedVins: [] };
+    const r = check(draft, guardCtx(thread, contact, now));
+    if (r.checks.some((c) => c.rule === "L14" && !c.pass)) tally.comparisonRemoved++;
+    if (!r.allowed) {
+      tally.blocked++;
+      get().set((x) => ({ audit: [r.log, ...x.audit] }));
+      continue;
+    }
+    if (!existing) get().set((x) => ({ threads: [{ ...thread, channel: r.channel }, ...x.threads] }));
+    await applyResult(thread.id, r, now);
+    if (r.action === "queue") tally.queued++;
+    else if (existing) tally.replies++;
+    else tally.sent++;
+    if (!existing) {
+      get().set((x) => ({
+        contacts: x.contacts.map((c) => (c.id === contact.id ? { ...c, lastMarketingAt: (r.scheduledFor ?? now).toISOString(), lastFeaturedVin: vin } : c)),
+        engagements: x.engagements.some((e) => e.contactId === contact.id && e.vin === vin) ? x.engagements : [...x.engagements, { contactId: contact.id, vin, state: "contacted", at: now.toISOString() }],
+      }));
+    }
+  }
+  get().set((x) => ({ decisions: x.decisions.map((d) => (d === st.cut ? { ...d, alertsSentAt: now.toISOString() } : d)) }));
+  const parts = [`${tally.sent} alerts sent`];
+  if (tally.replies) parts.push(`${tally.replies} as replies in live chats`);
+  if (tally.queued) parts.push(`${tally.queued} queued for quiet hours`);
+  if (tally.blocked) parts.push(`${tally.blocked} blocked by the Guard`);
+  if (tally.comparisonRemoved) parts.push(`"was" price removed in ${tally.comparisonRemoved} (L14)`);
+  get().toast(parts.join(", "), "success");
+  return tally;
 }

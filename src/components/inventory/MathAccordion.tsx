@@ -31,7 +31,13 @@ export function MathAccordion({ decision, rooftop, unitCost, now, defaultOpen = 
     { key: "hold", label: `Hold ${m.horizonDays} days`, ev: m.evHold, f: `${pct(m.pSale14)} × ${money(m.frontGross)} − ${m.horizonDays} × ${moneyCents(m.carryPerDay)}` },
     { key: "cut", label: `Cut ${money(m.nextCut)}`, ev: m.evCut, f: `${pct(m.pSaleAfterCut)} × ${money(m.frontGross - m.nextCut)} − ${m.horizonDays} × ${moneyCents(m.carryPerDay)}` },
     { key: "wholesale", label: "Wholesale now", ev: m.evWholesale, f: `${money(m.wholesaleEstimate)} − ${money(unitCost)} unit cost` },
-  ] as const;
+    ...(m.transferOptions[0]
+      ? [{
+          key: "transfer", label: `Transfer to ${m.transferOptions[0].label}`, ev: m.transferOptions[0].ev,
+          f: `${pct(Math.min(a.pSaleCap, a.baseSaleProb + a.matchedLift * m.transferOptions[0].buyers))} × (${money(m.frontGross)} − ${money(m.transferOptions[0].cost)}) − ${m.horizonDays + m.transferOptions[0].transitDays} × ${moneyCents(m.carryPerDay)}`,
+        }]
+      : []),
+  ];
   return (
     <details className="card group" open={defaultOpen}>
       <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between px-4 md:px-5">
@@ -48,10 +54,12 @@ export function MathAccordion({ decision, rooftop, unitCost, now, defaultOpen = 
           ))}
         </dl>
         <p className="eyebrow mb-2 mt-4">Expected value of each option</p>
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className={cn("grid gap-2", evs.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
           {evs.map((o) => {
             const chosen = decision.action === o.key;
-            const ruled = (o.key === "hold" && decision.guardrails.includes("never_hold_90")) || (o.key === "wholesale" && decision.guardrails.includes("no_wholesale_engaged_under_60"));
+            const ruled = (o.key === "hold" && decision.guardrails.includes("never_hold_90"))
+              || (o.key === "wholesale" && decision.guardrails.includes("no_wholesale_engaged_under_60"))
+              || (o.key === "transfer" && decision.guardrails.some((g) => g.startsWith("no_transfer")));
             return (
               <div key={o.key} className={cn("rounded-card border p-3", chosen ? "border-brand bg-brand-tint" : "border-line")}>
                 <div className="flex items-center justify-between text-[13px] font-medium text-ink">
@@ -66,7 +74,7 @@ export function MathAccordion({ decision, rooftop, unitCost, now, defaultOpen = 
           })}
         </div>
         <p className="mt-3 text-[12px] text-muted">
-          Carry cost = interest + depreciation = {moneyCents(m.carryPerDay)}/day. Guardrails: never hold past day 90; never wholesale under day 60 with an engaged buyer.{" "}
+          Carry cost = interest + depreciation = {moneyCents(m.carryPerDay)}/day. Guardrails: never hold past day 90; never wholesale under day 60 with an engaged buyer; never transfer a car with an engaged buyer here or past day 90.{" "}
           <button className="font-medium text-brand underline-offset-2 hover:underline" onClick={() => openSettings(true)}>Edit estimates in Settings</button>
         </p>
       </div>

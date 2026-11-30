@@ -18,6 +18,8 @@ export interface Rooftop {
   docFeeMax: number;
   mandatoryAddOns: AddOn[];
   floorplanAPR: number; // e.g. 0.085
+  lat?: number; // for transfer distance (Build 1)
+  lng?: number;
 }
 
 export type BodyType = "sedan" | "suv" | "truck" | "coupe" | "hatchback" | "minivan";
@@ -26,6 +28,8 @@ export type UnitStatus = "available" | "pending" | "sold" | "in_transit";
 export interface PriceLadderStep {
   day: number; // days-in-stock at which the dealer's fixed ladder cuts
   cut: number; // dollars
+  /** When a cut was actually taken (for price history / L14). Seeded cuts default to acquiredAt + day. */
+  at?: ISODate;
 }
 
 export interface VinFacts {
@@ -73,6 +77,21 @@ export interface Unit {
   rebates: Rebate[];
   vinFacts: VinFacts;
   media: Media[];
+  /** Set while a store-to-store transfer is on the road. */
+  transferEta?: ISODate;
+  transferFrom?: string;
+  /** Studio metadata (Build 2). */
+  mediaQuality?: MediaQuality;
+  vdpViews7d?: number;
+  reshootRequestedAt?: ISODate;
+}
+
+export interface MediaQuality {
+  photoCount: number;
+  hasInterior: boolean;
+  has360: boolean;
+  consistentBackground: boolean;
+  shotAt: ISODate;
 }
 
 export type ConsentType = "marketing_written" | "service_only" | "none";
@@ -166,7 +185,18 @@ export interface Engagement {
 
 // ---------- Decisions ----------
 
-export type DecisionAction = "hold" | "cut" | "wholesale" | "watch";
+export type DecisionAction = "hold" | "cut" | "wholesale" | "transfer" | "watch";
+
+/** Moving a unit to another store in the group whose buyers fit it (Build 1). */
+export interface TransferOption {
+  rooftopId: string;
+  label: string; // "Fort Worth"
+  buyers: number; // buyers at that store this car would be the best option for
+  roadMiles: number;
+  cost: number;
+  transitDays: number;
+  ev: number;
+}
 
 export interface DecisionMath {
   daysInStock: number;
@@ -188,6 +218,9 @@ export interface DecisionMath {
   evHold: number;
   evCut: number;
   evWholesale: number;
+  /** Every evaluated destination, best first, and the best EV (null when none qualifies). */
+  transferOptions: TransferOption[];
+  evTransfer: number | null;
 }
 
 export interface Decision {
@@ -195,6 +228,7 @@ export interface Decision {
   action: DecisionAction;
   holdDays?: number;
   cutAmount?: number;
+  transfer?: TransferOption;
   reasonLine: string;
   guardrails: string[]; // which guardrail (if any) overrode the max-EV choice
   math: DecisionMath;
@@ -242,7 +276,7 @@ export interface Thread {
 }
 
 export type RuleId =
-  | "L1" | "L2" | "L3" | "L4" | "L5" | "L6" | "L7" | "L8" | "L9" | "L10" | "L11" | "L12" | "L13"
+  | "L1" | "L2" | "L3" | "L4" | "L5" | "L6" | "L7" | "L8" | "L9" | "L10" | "L11" | "L12" | "L13" | "L14"
   | "NUM"; // free-number scan in LLM-written spans
 
 export interface GuardCheck {

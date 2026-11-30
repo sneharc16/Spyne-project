@@ -1,4 +1,4 @@
-import type { Assumptions, Decision, DecisionAction, DecisionMath, Rooftop, Unit } from "./types";
+import type { Assumptions, Decision, DecisionAction, DecisionMath, Rooftop, TransferOption, Unit } from "./types";
 import { DECISION_GUARDRAILS, DEFAULT_ASSUMPTIONS, baseSaleProb } from "./policy";
 import { daysInStock } from "./matchEngine";
 import { money } from "./format";
@@ -21,6 +21,7 @@ export function computeMath(
   counts: { matched: number; engaged: number },
   now: Date,
   a: Assumptions = DEFAULT_ASSUMPTIONS,
+  transfers: Omit<TransferOption, "ev">[] = [],
 ): DecisionMath {
   const days = daysInStock(unit, now);
   const dailyInterest = (unit.unitCost * rooftop.floorplanAPR) / 365;
@@ -37,6 +38,13 @@ export function computeMath(
   const evHold = pSale14 * frontGross - N * carryPerDay;
   const evCut = pSaleAfterCut * (frontGross - nextCut) - N * carryPerDay;
   const evWholesale = unit.wholesaleEstimate - unit.unitCost;
+  // Transfer (Build 1): nobody at the destination has heard of this car yet, so engaged = 0 there.
+  const transferOptions: TransferOption[] = transfers
+    .map((t) => {
+      const p = clamp(baseSaleProb(unit.body, a) + a.matchedLift * t.buyers, 0, a.pSaleCap);
+      return { ...t, ev: Math.round(p * (frontGross - t.cost) - (N + t.transitDays) * carryPerDay) };
+    })
+    .sort((x, y) => y.ev - x.ev);
 
   return {
     daysInStock: days,
@@ -58,6 +66,8 @@ export function computeMath(
     evHold: Math.round(evHold),
     evCut: Math.round(evCut),
     evWholesale: Math.round(evWholesale),
+    transferOptions,
+    evTransfer: transferOptions[0]?.ev ?? null,
   };
 }
 
@@ -79,7 +89,7 @@ function plural(n: number, one: string, many = one + "s") {
   return `${n} ${n === 1 ? one : many}`;
 }
 
-function reasonFor(action: DecisionAction, m: DecisionMath, holdDays: number | undefined, guardrails: string[]): string {
+function reasonFor(action: DecisionAction, m: DecisionMath, holdDays: number | undefined, guardrails: string[], transfer?: TransferOption): string {
   switch (action) {
     case "hold":
       if (m.engaged > 0)
@@ -94,6 +104,11 @@ function reasonFor(action: DecisionAction, m: DecisionMath, holdDays: number | u
       if (guardrails.includes("never_hold_90"))
         return `Wholesale. Day ${m.daysInStock} with ${plural(m.engaged, "engaged buyer")}; more time costs more than it can earn.`;
       return `Wholesale. Carrying it loses more than the ${money(-m.evWholesale)} wholesale hit.`;
+    case "transfer": {
+      const t = transfer!;
+      const here = m.matched === 0 ? "none here" : `${m.matched} here`;
+      return `Transfer to ${t.label}. ${plural(t.buyers, "buyer")} there fit this car (${here}); the move costs ${money(t.cost)} and ${plural(t.transitDays, "day")}.`;
+    }
     case "watch":
       return "Watch. Not on the lot as available, so no price decision today.";
   }
@@ -105,8 +120,9 @@ export function decide(
   counts: { matched: number; engaged: number },
   now: Date,
   a: Assumptions = DEFAULT_ASSUMPTIONS,
+  transfers: Omit<TransferOption, "ev">[] = [],
 ): Decision {
-  const math = computeMath(unit, rooftop, counts, now, a);
+  const math = computeMath(unit, rooftop, counts, now, a, transfers);
   const risk = Math.round(riskScore(math.daysInStock, math.engaged, math.nextCutInDays) * 1000) / 1000;
 
   if (unit.status !== "available") {
@@ -117,6 +133,7 @@ export function decide(
     { action: "hold", ev: math.evHold },
     { action: "cut", ev: math.nextCut > 0 ? math.evCut : Number.NEGATIVE_INFINITY },
     { action: "wholesale", ev: math.evWholesale },
+    { action: "transfer", ev: math.evTransfer ?? Number.NEGATIVE_INFINITY },
   ];
   const guardrails: string[] = [];
   const allowed = options.filter((o) => {
@@ -128,20 +145,33 @@ export function decide(
       guardrails.push("no_wholesale_engaged_under_60");
       return false;
     }
+    if (o.action === "transfer" && math.evTransfer !== null) {
+      // A live conversation here beats a theoretical buyer there; and a 90-day car only gets older on a truck.
+      if (math.engaged >= 1) {
+        guardrails.push("no_transfer_engaged_here");
+        return false;
+      }
+      if (math.daysInStock >= DECISION_GUARDRAILS.neverTransferAtDays) {
+        guardrails.push("no_transfer_at_90");
+        return false;
+      }
+    }
     return true;
   });
-  // Stable tie-break in option order (hold, cut, wholesale).
+  // Stable tie-break in option order (hold, cut, wholesale, transfer).
   const best = allowed.reduce((b, o) => (o.ev > b.ev ? o : b));
   const action = best.action;
   const holdDays = action === "hold" ? holdDaysFor(math.matched, math.engaged) : undefined;
   const cutAmount = action === "cut" ? math.nextCut : undefined;
+  const transfer = action === "transfer" ? math.transferOptions[0] : undefined;
 
   return {
     vin: unit.vin,
     action,
     holdDays,
     cutAmount,
-    reasonLine: reasonFor(action, math, holdDays, guardrails),
+    transfer,
+    reasonLine: reasonFor(action, math, holdDays, guardrails, transfer),
     guardrails,
     math,
     risk,

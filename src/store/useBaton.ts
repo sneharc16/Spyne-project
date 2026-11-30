@@ -17,13 +17,21 @@ export type Clock = { mode: "real" } | { mode: "fixed"; at: string };
 
 export interface DecisionRecord {
   vin: string;
-  action: "hold" | "cut" | "wholesale";
+  action: "hold" | "cut" | "wholesale" | "transfer";
   at: string;
   holdDays?: number;
   holdUntil?: string;
   amount?: number; // cut applied, or ladder cut deferred by a hold
   /** Simulated outcome for a hold (PRD §12.2 cutsAvoided): did the car sell inside the hold? */
   simulatedSale?: { soldOnDay: number; cutAvoided: number } | null;
+  /** Cuts: list price before and after (for price-drop alerts). */
+  fromPrice?: number;
+  toPrice?: number;
+  alertsSentAt?: string;
+  /** Transfers: destination store and arrival. */
+  toRooftopId?: string;
+  fromRooftopId?: string;
+  eta?: string;
 }
 
 export interface Toast {
@@ -69,7 +77,8 @@ export interface BatonState extends Data {
   dismissToast: (id: string) => void;
 }
 
-const STATE_VERSION = 1;
+// Bump when the seed shape changes: older saved demos reset to the new seed instead of breaking.
+const STATE_VERSION = 2;
 
 // ---------- Seed rebasing ----------
 

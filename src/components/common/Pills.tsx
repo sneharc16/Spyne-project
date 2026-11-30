@@ -2,11 +2,12 @@ import { Badge } from "@/components/ui/badge";
 import type { DecisionAction, UnitStatus } from "@/lib/types";
 import { cn } from "@/lib/cn";
 
-// RecommendationPill (PRD §9): Hold = violet, Cut = amber, Wholesale = red, Watch = grey.
-const REC: Record<DecisionAction, { label: string; tone: "brand" | "warning" | "danger" | "neutral" }> = {
+// RecommendationPill (PRD §9): Hold = violet, Cut = amber, Wholesale = red, Watch = grey; Transfer = blue (Build 1).
+const REC: Record<DecisionAction, { label: string; tone: "brand" | "warning" | "danger" | "neutral" | "info" }> = {
   hold: { label: "Hold", tone: "brand" },
   cut: { label: "Cut", tone: "warning" },
   wholesale: { label: "Wholesale", tone: "danger" },
+  transfer: { label: "Transfer", tone: "info" },
   watch: { label: "Watch", tone: "neutral" },
 };
 export function RecommendationPill({ action, className }: { action: DecisionAction; className?: string }) {

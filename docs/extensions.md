@@ -74,13 +74,13 @@ The best B is compared with hold, cut and wholesale in the same max-EV step.
 
 Enforcement in the Guard:
 - A price-drop draft may contain `{{WAS_PRICE:VIN}}`. The Guard reconstructs the unit's price history from its acquisition date and cut dates.
-- It resolves the token only if the immediately prior price was in effect at least `formerPriceMinDays` days: **90 for a California store, 28 elsewhere** (policy estimate; counsel to confirm per state).
+- It resolves the token only if the immediately prior price was in effect for at least **28 days** (policy estimate for the FTC's "reasonably substantial period"), **and**, at a California store, that price was in effect within the **90 days** before the send (§17501 recency). Counsel to confirm per state.
 - Otherwise the Guard removes the comparison clause, fails L14 with a reason, and rewrites. The message still sends, with only the new total price.
 
 **Tests.**
 - Budget band crossing.
 - A buyer already in a thread gets a reply; others get outreach.
-- L14 resolves for a Dallas car whose prior price stood 30 days and strips it for a Sacramento car whose prior price stood 40 days.
+- L14 resolves for a Dallas car whose prior price stood 30 days; strips it when the prior price stood under 28 days; strips it at a California store when the former price ended more than 90 days ago.
 - The WAS token is never resolvable without a cut.
 
 ---

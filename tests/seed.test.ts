@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { generateSeed, render } from "../scripts/seed";
+import { generateSeed, isCoreContact, render } from "../scripts/seed";
 import { SEED } from "@/data/seed";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -18,7 +18,9 @@ describe("seed", () => {
   });
 
   it("has the PRD consent mix and no unmasked PII", () => {
-    const by = (t: string) => SEED.contacts.filter((c) => c.consent.type === t).length;
+    // The PRD mix applies to its two stores; the Fort Worth extension (Build 1) has its own.
+    const core = SEED.contacts.filter(isCoreContact);
+    const by = (t: string) => core.filter((c) => c.consent.type === t).length;
     expect(by("marketing_written")).toBe(90);
     expect(by("service_only")).toBe(38); // 25% of 150 = 37.5, rounded
     expect(by("none")).toBe(22); // remainder ≈ 15%

@@ -8,7 +8,11 @@ import { mockCrm } from "@/lib/adapters/crm";
 import { mockVini } from "@/lib/adapters/vini";
 import { mockMessaging } from "@/lib/adapters/messaging";
 import { addDays } from "@/lib/time";
+import { transferBuyers, transferPlan } from "@/lib/transfer";
+import { newlyInBudget } from "@/lib/priceDrop";
+import { formatInTimeZone } from "date-fns-tz";
 import { contactLabel, money, ymm } from "@/lib/format";
+export { transferPlan };
 import { ENGAGED_STATES, buyerPool, feedVersionLabel } from "./derived";
 import type { CrmTask, Thread } from "@/lib/types";
 
@@ -23,7 +27,8 @@ export function currentDecision(vin: string) {
   const engaged = new Set(s.engagements.filter((e) => ENGAGED_STATES.has(e.state)).map((e) => `${e.contactId}|${e.vin}`));
   const pool = buyerPool(s.matchRun.matches, s.engagements, s.contacts, s.units, now);
   const c = matchCounts(pool, engaged).get(vin) ?? { matched: 0, engaged: 0, holdout: 0 };
-  return { unit, rooftop, now, decision: decide(unit, rooftop, c, now, s.assumptions) };
+  const plan = transferPlan(s.units, s.contacts, s.rooftops, now);
+  return { unit, rooftop, now, decision: decide(unit, rooftop, c, now, s.assumptions, plan.get(vin) ?? []) };
 }
 
 export function approveHold(vin: string, holdDays: number) {
@@ -51,12 +56,55 @@ export function approveCut(vin: string) {
   const { unit, now, decision } = currentDecision(vin);
   const step = unit.priceLadder.find((p) => p.day === decision.math.nextCutDay);
   if (!step) return;
+  const toPrice = unit.listPrice - step.cut;
   get().set((s) => ({
-    units: s.units.map((u) => (u.vin === vin ? { ...u, listPrice: u.listPrice - step.cut, cutsTaken: [...u.cutsTaken, step] } : u)),
-    decisions: [...s.decisions, { vin, action: "cut", at: now.toISOString(), amount: step.cut }],
+    units: s.units.map((u) => (u.vin === vin ? { ...u, listPrice: toPrice, cutsTaken: [...u.cutsTaken, { ...step, at: now.toISOString() }] } : u)),
+    decisions: [...s.decisions, { vin, action: "cut", at: now.toISOString(), amount: step.cut, fromPrice: unit.listPrice, toPrice }],
     feedVersionAt: now.toISOString(), // price changed: new feed version for the audit trail
   }));
-  get().toast(`Cut ${money(step.cut)} approved. New list ${money(unit.listPrice - step.cut)}.`, "success");
+  const s2 = get();
+  const fresh = s2.units.find((u) => u.vin === vin)!;
+  const n = newlyInBudget(fresh, unit.listPrice, s2.contacts, now).length;
+  get().toast(`Cut ${money(step.cut)} approved. New list ${money(toPrice)}.${n ? ` ${n} buyer${n === 1 ? "" : "s"} now fit their budget: open the car to alert them.` : ""}`, "success");
+}
+
+/** Move a unit to another store in the group (Build 1). It is in transit until the ETA, then lands there. */
+export function approveTransfer(vin: string, toRooftopId: string) {
+  const { unit, rooftop, now, decision } = currentDecision(vin);
+  const opt = decision.math.transferOptions.find((o) => o.rooftopId === toRooftopId);
+  const s = get();
+  const to = s.rooftops.find((r) => r.id === toRooftopId);
+  if (!opt || !to) return;
+  const eta = addDays(now, opt.transitDays);
+  const buyers = transferBuyers(unit, toRooftopId, s.units, s.contacts, now).slice(0, 5);
+  get().set((st) => ({
+    units: st.units.map((u) => (u.vin === vin
+      ? { ...u, status: "in_transit", statusChangedAt: now.toISOString(), rooftopId: toRooftopId, transferFrom: rooftop.id, transferEta: eta.toISOString() }
+      : u)),
+    decisions: [...st.decisions, { vin, action: "transfer", at: now.toISOString(), amount: opt.cost, toRooftopId, fromRooftopId: rooftop.id, eta: eta.toISOString() }],
+    feedVersionAt: now.toISOString(),
+    tasks: [{
+      id: `task-xfer-${vin.slice(-6)}-${now.getTime().toString(36)}`, leadId: buyers[0]?.c.id ?? "", kind: "follow_up", vin,
+      title: `Arriving ${formatInTimeZone(eta, to.timezone, "EEE MMM d")}: ${ymm(unit, false)} for ${opt.buyers} of your buyers`,
+      note: `Transferred from ${rooftop.city} (${opt.roadMiles} mi, est. ${money(opt.cost)}). Buyers who fit it best: ${buyers.map((b) => contactLabel(b.c)).join(", ")}. Outreach unlocks when it arrives (L8).`,
+      createdAt: now.toISOString(), dueAt: eta.toISOString(), assignee: `BDC · ${to.city}`, done: false, source: "baton",
+    }, ...st.tasks],
+  }));
+  get().toast(`${ymm(unit, false)} transferring to ${to.city}: arrives ${formatInTimeZone(eta, to.timezone, "EEE MMM d")}. Task added for ${to.city}'s BDC (mock).`, "success");
+}
+
+/** Land any transfer whose ETA has passed: available at the new store, then re-run the match for it. */
+export function settleTransfers(now: Date) {
+  const s = get();
+  const due = s.units.filter((u) => u.status === "in_transit" && u.transferEta && Date.parse(u.transferEta) <= now.getTime());
+  if (!due.length) return;
+  get().set((st) => ({
+    units: st.units.map((u) => (due.some((d) => d.vin === u.vin)
+      ? { ...u, status: "available", statusChangedAt: u.transferEta!, transferEta: undefined }
+      : u)),
+  }));
+  get().runNightlyMatch();
+  for (const u of due) get().toast(`${ymm(u, false)} arrived at ${s.rooftops.find((r) => r.id === u.rooftopId)?.city}. Its buyers there are now matched.`, "success");
 }
 
 export function sendToWholesale(vin: string) {

@@ -7,7 +7,7 @@ import { Sheet } from "@/components/ui/sheet";
 import { cn } from "@/lib/cn";
 import { money, ymm } from "@/lib/format";
 import { useInventory, type UnitRow } from "@/store/derived";
-import { approveCut, approveHold, sendToWholesale } from "@/store/actions";
+import { approveCut, approveHold, approveTransfer, sendToWholesale } from "@/store/actions";
 import { UnitCard } from "./UnitCard";
 import { UnitTable } from "./UnitTable";
 import { UnitDetail } from "./UnitDetail";
@@ -46,6 +46,7 @@ export function act(row: UnitRow) {
   if (d.action === "hold") approveHold(row.unit.vin, d.holdDays ?? 7);
   else if (d.action === "cut") approveCut(row.unit.vin);
   else if (d.action === "wholesale") sendToWholesale(row.unit.vin);
+  else if (d.action === "transfer" && d.transfer) approveTransfer(row.unit.vin, d.transfer.rooftopId);
 }
 
 // Aged-Unit Review (PRD §11.2): replaces the Monday spreadsheet walk.

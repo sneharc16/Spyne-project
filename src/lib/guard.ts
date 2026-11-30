@@ -2,8 +2,8 @@ import { formatInTimeZone, fromZonedTime } from "date-fns-tz";
 import type {
   AuditEntry, Channel, Contact, CrmTask, GuardAction, GuardCheck, Rooftop, RuleId, Thread, Unit,
 } from "./types";
-import { DEFAULT_POLICY, PRICE_SUFFIX, QUIET_HOURS, RETENTION_YEARS, STOP_FOOTER } from "./policy";
-import { totalPrice } from "./pricing";
+import { DEFAULT_POLICY, FORMER_PRICE, PRICE_SUFFIX, QUIET_HOURS, RETENTION_YEARS, STOP_FOOTER } from "./policy";
+import { formerPrice, totalPrice } from "./pricing";
 import { isFederalHoliday } from "./holidays";
 import { addYears, daysBetween } from "./time";
 import { channelEligibility } from "./matchEngine";
@@ -35,6 +35,9 @@ export interface Draft {
 export const tpl = (text: string): DraftPart => ({ text, source: "template" });
 export const llm = (text: string): DraftPart => ({ text, source: "llm" });
 export const priceToken = (vin: string) => `{{TOTAL_PRICE:${vin}}}`;
+/** Optional ", down from $X" clause. The Guard resolves it only for a bona fide former price (L14). */
+export const wasClauseToken = (vin: string) => `{{WAS_CLAUSE:${vin}}}`;
+const WAS_RE = /\{\{WAS_CLAUSE:([A-HJ-NPR-Z0-9]{17})\}\}/g;
 const TOKEN_RE = /\{\{TOTAL_PRICE:([A-HJ-NPR-Z0-9]{17})\}\}/g;
 
 export interface GuardContext {
@@ -405,6 +408,28 @@ function run(draft: Draft, ctx: GuardContext, depth: number): GuardResult {
     }
     if (firstAboutVin || hasToken) effects.pricedVin = unit.vin;
   }
+  // ---- L14: former-price ("was / now") claims ----
+  if (WAS_RE.test(text)) {
+    WAS_RE.lastIndex = 0;
+    text = text.replace(WAS_RE, (_m, vin: string) => {
+      const u = ctx.inventoryFeed(vin);
+      const fp = u ? formerPrice(u) : null;
+      const fees = rooftop.docFeeMax + rooftop.mandatoryAddOns.reduce((s, a) => s + a.price, 0);
+      if (!fp) {
+        fail("L14", "No earlier price on record: comparison removed");
+      } else if (fp.stoodDays < FORMER_PRICE.minDays) {
+        fail("L14", `Former price stood ${fp.stoodDays} days (< ${FORMER_PRICE.minDays}); "was" comparison removed`);
+      } else if (rooftop.state === "CA" && daysBetween(fp.endedAt, now) > FORMER_PRICE.caRecencyDays) {
+        fail("L14", `CA §17501: former price ended ${daysBetween(fp.endedAt, now)} days ago (> ${FORMER_PRICE.caRecencyDays}); comparison removed`);
+      } else {
+        pass("L14", `Former total ${money(fp.price + fees)} stood ${fp.stoodDays} days${rooftop.state === "CA" ? ", within the last 90 days (CA §17501)" : ""}`);
+        return `, down from ${money(fp.price + fees)}`;
+      }
+      if (action === "send") action = "rewrite";
+      return "";
+    });
+  }
+
   let priceDetail: string | null = null;
   text = text.replace(TOKEN_RE, (_m, vin: string) => {
     const u = ctx.inventoryFeed(vin);

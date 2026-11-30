@@ -55,7 +55,21 @@ export function baseSaleProb(_body: BodyType, a: Assumptions): number {
 export const DECISION_GUARDRAILS = {
   neverHoldAtDays: 90,
   noWholesaleIfEngagedUnderDays: 60,
+  neverTransferAtDays: 90,
 } as const;
+
+// Store-to-store transfer (Build 1). Estimates: a carrier-quote proxy, not a quote.
+export const TRANSFER = {
+  roadFactor: 1.2, // straight-line miles → road miles
+  baseCost: 95,
+  perMile: 0.85,
+  milesPerDay: 450,
+} as const;
+
+// L14 former-price ("was / now") claims. FTC 16 CFR 233.1: the former price must have been offered
+// for a reasonably substantial period (policy: 28 days). CA Bus. & Prof. Code §17501: it must have
+// been the prevailing price within the 3 months before the ad. Counsel to confirm per state.
+export const FORMER_PRICE = { minDays: 28, caRecencyDays: 90 } as const;
 
 // Compliance windows (PRD §8).
 export const QUIET_HOURS = { startHour: 9, endHour: 20 } as const; // send 09:00–20:00 local
