@@ -1,0 +1,49 @@
+/*
+ * Baton design tokens, mapped from Spyne's live site (PRD §0, Step 0).
+ * Source: docs/spyne-tokens.json, extracted from spyne.ai and /conversational-ai at 1440px and 390px.
+ * Where the site gave no value, the PRD §9 fallback is used and marked "(fallback)".
+ * Spyne's design language only: no Spyne logos, illustrations, photos or copy are used.
+ */
+:root {
+  /* Colour roles */
+  --brand: #4600f2;          /* extracted: "Book a Demo" CTA bg rgb(70,0,242); also :root --color-primary */
+  --brand-strong: #3700c0;   /* derived: pressed/hover state of --brand */
+  --brand-soft: #f3edff;     /* extracted family: tinted section bg rgb(250,247,255) / lavender rgb(221,185,255), mid value */
+  --brand-tint: #faf7ff;     /* extracted: chat card / section tint rgb(250,247,255) */
+  --accent: #6e1db9;         /* extracted: secondary pill CTA rgb(110,29,185) */
+  --info: #3b5afb;           /* extracted: feature pill text rgb(59,90,251) */
+  --info-soft: #dee0ff;      /* extracted: feature pill bg rgb(222,224,255) */
+  --ink: #111111;            /* extracted: h2 #000 / body rgba(17,17,17); softened to near-black */
+  --ink-hero: #383737;       /* extracted: hero h1 rgb(56,55,55) */
+  --text: rgba(17, 17, 17, 0.72); /* extracted: paragraph rgba(17,17,17,.698) */
+  --muted: rgba(0, 0, 0, 0.56);   /* extracted: secondary p rgba(0,0,0,.6) */
+  --canvas: #f7f6fb;         /* (fallback, tuned to Spyne's lavender-grey sections) app background */
+  --surface: #ffffff;        /* extracted: card bg */
+  --chip: #f4f4f4;           /* extracted: neutral pill bg rgb(244,244,244) */
+  --border: #ebe8f2;         /* (fallback, tuned) */
+  --success: #12b76a; --success-soft: #e7f8ef; /* (fallback) */
+  --warning: #f79009; --warning-soft: #fef3e2; /* (fallback) */
+  --danger: #f04438;  --danger-soft: #fdecea;  /* (fallback) */
+
+  /* NOTE: the PRD fallback hero is a saturated violet→pink gradient. Spyne's live hero is a pale
+     lavender wash with dark headline text, so the hero band follows the extracted look. The
+     saturated gradient is kept as --hero-gradient-bold for small accents (e.g. wordmark mark). */
+  --hero-gradient: linear-gradient(180deg, #efe7ff 0%, #f7f3ff 55%, #ffffff 100%);
+  --hero-gradient-bold: linear-gradient(135deg, #4600f2 0%, #8b5cf6 55%, #ec6ab8 100%);
+
+  /* Shape */
+  --radius-card: 20px;       /* extracted: large cards 30px desktop, 8–12px small; 20px for app density */
+  --radius-card-lg: 30px;    /* extracted: hero/feature cards */
+  --radius-btn: 9999px;      /* extracted: every Spyne CTA is a full pill (PRD fallback said 10px) */
+  --radius-pill: 9999px;     /* extracted */
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.06); /* (fallback; site cards are flat on tinted bg) */
+
+  /* Type: Inter (extracted). Headings 600 with tight negative tracking (extracted −3% to −4%). */
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --tracking-tight: -0.03em;
+  --tracking-tighter: -0.04em;
+
+  /* Button (extracted): 14px/500 mobile, 16px desktop, padding 12px 16px */
+  --btn-pad-y: 12px;
+  --btn-pad-x: 18px;
+}

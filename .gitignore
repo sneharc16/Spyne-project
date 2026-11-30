@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+coverage
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+.env
+.vercel
+# Step 0 reference screenshots of spyne.ai: for local reference only, never shipped (PRD §0).
+docs/reference/
