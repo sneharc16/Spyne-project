@@ -280,7 +280,8 @@ export function generateSeed(): SeedData {
   const engagements: Engagement[] = [];
   const live = matches.filter((m) => !m.holdout && m.eligibility.sms);
   // Demo RAV4: exactly two engaged buyers (PRD §16 step 2).
-  const ravLive = live.filter((m) => m.vin === demoRav4.vin);
+  // Prefer the dedicated RAV4 shoppers so the engaged buyers actually asked about a RAV4.
+  const ravLive = live.filter((m) => m.vin === demoRav4.vin).sort((a, b) => Number(b.contactId.startsWith("c-rav4")) - Number(a.contactId.startsWith("c-rav4")));
   ravLive.slice(0, 2).forEach((m, i) =>
     engagements.push({ contactId: m.contactId, vin: m.vin, state: i === 0 ? "appointment" : "engaged", at: daysAgo(3 + i) }));
   for (const m of live) {

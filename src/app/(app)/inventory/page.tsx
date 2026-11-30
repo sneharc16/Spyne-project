@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/common/PageHeader";
-import { EmptyState } from "@/components/common/EmptyState";
+import { Ready } from "@/components/common/Ready";
+import { InventoryView } from "@/components/inventory/InventoryView";
 
 export const metadata: Metadata = { title: "Aged-Unit Review" };
 
-export default function Page() {
+export default function InventoryPage() {
   return (
-    <>
-      <PageHeader eyebrow="Used-car manager" title="Aged-Unit Review" />
-      <EmptyState title="Arrives in Phase 3" body="The shell, navigation and design tokens are in place. This screen is built in a later phase of the PRD §14 plan." />
-    </>
+    <Ready>
+      <InventoryView />
+    </Ready>
   );
 }

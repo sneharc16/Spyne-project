@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { MORE_NAV, PRIMARY_NAV, isActive, type NavItem } from "./nav";
 import { Wordmark } from "./Wordmark";
+import { SettingsButton } from "./SettingsSheet";
 
 function Item({ item, pathname }: { item: NavItem; pathname: string }) {
   const active = isActive(pathname, item.href);
@@ -28,8 +29,9 @@ export function SideNav() {
   const pathname = usePathname();
   return (
     <aside className="hidden lg:flex fixed inset-y-0 left-0 w-[248px] flex-col border-r border-line bg-surface px-4 py-5">
-      <div className="px-1.5 pb-6">
+      <div className="flex items-center justify-between px-1.5 pb-6">
         <Wordmark id="bt-desktop" />
+        <SettingsButton />
       </div>
       <nav aria-label="Primary" className="flex flex-col gap-1">
         <p className="eyebrow px-3.5 pb-1">Workspace</p>

@@ -224,6 +224,8 @@ export interface Message {
   text: string;
   createdAt: ISODate;
   guardCheckId?: string;
+  /** Set when the Guard queued the message for the next allowed send window (L4). */
+  scheduledFor?: ISODate;
   /** For system bubbles: block / queue / info. */
   tone?: "block" | "queue" | "info";
 }
