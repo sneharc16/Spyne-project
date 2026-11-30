@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn";
 import { MORE_NAV, PRIMARY_NAV, isActive, type NavItem } from "./nav";
 import { Wordmark } from "./Wordmark";
 import { SettingsButton } from "./SettingsSheet";
+import { DemoModeBadge } from "@/components/common/DemoModeBadge";
 
 function Item({ item, pathname }: { item: NavItem; pathname: string }) {
   const active = isActive(pathname, item.href);
@@ -44,6 +45,7 @@ export function SideNav() {
         ))}
       </nav>
       <div className="mt-auto rounded-card bg-brand-tint p-3.5 text-[12px] text-muted">
+        <div className="mb-1.5"><DemoModeBadge /></div>
         Lakeside Motors group · 2 rooftops
         <br />
         Seeded demo data, no real PII

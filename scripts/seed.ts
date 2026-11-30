@@ -11,8 +11,14 @@ import type { BodyType, Contact, Engagement, PriceLadderStep, Rooftop, SeedData,
 import { buildVin, VIN_CHARS } from "../src/lib/vin";
 import { maskEmail, maskPhone } from "../src/lib/format";
 import { DEFAULT_POLICY } from "../src/lib/policy";
-import { match, matchCounts, isHoldout } from "../src/lib/matchEngine";
+import { match, matchCounts, isHoldout, withActiveConversations, candidatesFor } from "../src/lib/matchEngine";
 import { decide } from "../src/lib/decisionEngine";
+import { check, detectOptOut, type Draft } from "../src/lib/guard";
+import { planReply } from "../src/lib/replyEngine";
+import { fromZonedTime } from "date-fns-tz";
+import { classifyByRules } from "../src/lib/classifier";
+import { outreachDraft } from "../src/lib/outreach";
+import type { AuditEntry, Message, Thread } from "../src/lib/types";
 
 export const SEED_ANCHOR = "2026-11-30T16:00:00.000Z";
 const RNG_SEED = 20261130;
@@ -69,7 +75,7 @@ export function generateSeed(): SeedData {
     ["Deep Blue", "#23407a"], ["Ruby Red", "#9b1c24"], ["Forest Green", "#2f4a3a"], ["Desert Sand", "#c8b08a"],
   ];
   const FEATURES: Record<BodyType, string[]> = {
-    suv: ["Third-row seating", "AWD", "Heated seats", "Apple CarPlay", "Blind-spot monitor", "Power liftgate", "Adaptive cruise"],
+    suv: ["AWD", "Rear camera", "Heated seats", "Apple CarPlay", "Blind-spot monitor", "Power liftgate", "Adaptive cruise"],
     sedan: ["Apple CarPlay", "Heated seats", "Lane-keep assist", "Sunroof", "Adaptive cruise", "Leather seats"],
     truck: ["Tow package", "4x4", "Bed liner", "Crew cab", "Trailer brake controller", "Apple CarPlay"],
     coupe: ["Manual transmission", "Sport exhaust", "Bose audio", "Limited-slip differential"],
@@ -293,9 +299,101 @@ export function generateSeed(): SeedData {
     }
   }
 
-  const seed: SeedData = { anchor: SEED_ANCHOR, rooftops, units, contacts, engagements, threads: [] };
+  // ---------- Pre-baked threads (PRD §13.2): built with the real reply engine + Guard ----------
+  for (const id of ["c-maya", "c-jordan"]) {
+    const m = matches.find((x) => x.contactId === id)!;
+    engagements.push({ contactId: id, vin: m.vin, state: "engaged", at: daysAgo(2) });
+  }
+  const { threads, audit } = buildThreads({ rooftops, units, contacts, matches, anchor });
+
+  const seed: SeedData = { anchor: SEED_ANCHOR, rooftops, units, contacts, engagements, threads, audit };
   validate(seed);
   return seed;
+}
+
+/** Six conversations, including the two demo scenarios (Maya / CR-V and Jordan / F-150). */
+function buildThreads(args: { rooftops: Rooftop[]; units: Unit[]; contacts: Contact[]; matches: ReturnType<typeof match>; anchor: Date }) {
+  const { rooftops, units, contacts, matches, anchor } = args;
+  const threads: Thread[] = [];
+  const audit: AuditEntry[] = [];
+  const feed = new Map(units.map((u) => [u.vin, u]));
+  let auditN = 0;
+  const at = (daysBack: number, hh: number, mm: number, tz: string) => {
+    // A wall-clock time in the contact's timezone, `daysBack` days before the anchor.
+    const ymd = new Date(anchor.getTime() - daysBack * DAY).toISOString().slice(0, 10);
+    return fromZonedTime(`${ymd}T${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:00`, tz);
+  };
+
+  function convo(threadId: string, contactId: string, vin: string, script: { daysBack: number; hh: number; mm: number; inbound?: string; outreach?: true }[]) {
+    let contact = contacts.find((c) => c.id === contactId)!;
+    const rooftop = rooftops.find((r) => r.id === contact.rooftopId)!;
+    const unit = feed.get(vin)!;
+    const t: Thread = { id: threadId, contactId, rooftopId: rooftop.id, vin, channel: "sms", messages: [], pricedVins: [] };
+    let n = 0;
+    const send = (draft: Draft, now: Date) => {
+      const r = check(draft, {
+        contact, rooftop, channel: "sms", now, thread: t, inventoryFeed: (v) => feed.get(v),
+        feedVersion: `Inventory feed v. ${now.toISOString().slice(11, 16)} UTC`,
+        alternates: candidatesFor(contact, units, now, DEFAULT_POLICY, t.vin).map((a) => a.vin),
+      });
+      if (!r.allowed || !r.finalText) throw new Error(`Seed thread ${threadId}: Guard blocked "${draft.parts[0]?.text}"`);
+      const logId = `a-seed-${String(++auditN).padStart(3, "0")}`;
+      audit.push({ ...r.log, id: logId });
+      t.messages.push({ id: `${threadId}-m${n++}`, direction: "outbound", channel: r.channel, text: r.finalText, createdAt: now.toISOString(), guardCheckId: logId });
+      if (r.effects.pricedVin && !t.pricedVins.includes(r.effects.pricedVin)) t.pricedVins.push(r.effects.pricedVin);
+    };
+    for (const step of script) {
+      const now = at(step.daysBack, step.hh, step.mm, contact.timezone);
+      if (step.outreach) {
+        send(outreachDraft(unit, contact), now);
+        continue;
+      }
+      const text = step.inbound!;
+      t.messages.push({ id: `${threadId}-m${n++}`, direction: "inbound", channel: "sms", text, createdAt: now.toISOString() });
+      const kw = detectOptOut(text);
+      if (kw) {
+        contact = { ...contact, suppression: { status: "opted_out", at: now.toISOString(), keyword: kw } };
+        contacts.splice(contacts.findIndex((c) => c.id === contactId), 1, contact);
+      }
+      const plan = planReply({ intent: classifyByRules(text), contact, unit, rooftop, now: new Date(now.getTime() + 60_000) });
+      send(plan.draft, new Date(now.getTime() + 60_000));
+    }
+    contact = { ...contact, lastMarketingAt: t.messages.find((m) => m.direction === "outbound")?.createdAt };
+    contacts.splice(contacts.findIndex((c) => c.id === contactId), 1, contact);
+    threads.push(t);
+  }
+
+  const vinOf = (id: string) => matches.find((m) => m.contactId === id)!.vin;
+  // Demo A lives here: mark the CR-V sold, then ask if it's still available.
+  convo("th-maya", "c-maya", vinOf("c-maya"), [
+    { daysBack: 2, hh: 11, mm: 5, outreach: true },
+    { daysBack: 2, hh: 12, mm: 40, inbound: "Hi! Does it have leather seats? How many owners?" },
+  ]);
+  // Demo B lives here: ask about a monthly payment.
+  convo("th-jordan", "c-jordan", vinOf("c-jordan"), [
+    { daysBack: 1, hh: 10, mm: 15, outreach: true },
+    { daysBack: 1, hh: 18, mm: 2, inbound: "Looks good. Does it have the tow package?" },
+  ]);
+  convo("th-priya", "c-rav4-1", vinOf("c-rav4-1"), [
+    { daysBack: 4, hh: 10, mm: 30, outreach: true },
+    { daysBack: 4, hh: 13, mm: 12, inbound: "Yes! Can I come see it this week?" },
+  ]);
+  convo("th-marcus", "c-rav4-2", vinOf("c-rav4-2"), [
+    { daysBack: 3, hh: 16, mm: 20, outreach: true },
+    { daysBack: 3, hh: 17, mm: 45, inbound: "Can you do any better on the price?" },
+  ]);
+  const tradeIn = matches.find((m) => !m.holdout && m.eligibility.sms && !["c-maya", "c-jordan"].includes(m.contactId) && !m.contactId.startsWith("c-rav4") && feed.get(m.vin)!.rooftopId === "rt-sac")!;
+  convo("th-trade", tradeIn.contactId, tradeIn.vin, [
+    { daysBack: 5, hh: 9, mm: 40, outreach: true },
+    { daysBack: 5, hh: 11, mm: 5, inbound: "Maybe. I have a trade-in, what's it worth?" },
+  ]);
+  // A shopper who opted out: one confirmation, then nothing.
+  const stopper = matches.find((m) => !m.holdout && m.eligibility.sms && m.contactId !== tradeIn.contactId && !["c-maya", "c-jordan"].includes(m.contactId) && !m.contactId.startsWith("c-rav4") && feed.get(m.vin)!.rooftopId === "rt-dal")!;
+  convo("th-stop", stopper.contactId, stopper.vin, [
+    { daysBack: 6, hh: 15, mm: 0, outreach: true },
+    { daysBack: 6, hh: 15, mm: 22, inbound: "STOP" },
+  ]);
+  return { threads, audit };
 }
 
 /** Fails loudly if the seed drifts from PRD §13.2. */
@@ -312,12 +410,14 @@ function validate(seed: SeedData) {
   if (seed.units.filter((u) => u.status === "in_transit").length !== 1) errs.push("in_transit != 1");
   if (seed.units.filter((u) => u.status === "pending").length !== 2) errs.push("pending != 2");
   if (seed.contacts.length !== 150) errs.push(`contacts=${seed.contacts.length}`);
-  if (seed.contacts.filter((c) => c.suppression.status === "opted_out").length !== 4) errs.push("opted_out != 4");
+  // 4 opted out in the CRM + 1 who texts STOP in a pre-baked thread.
+  if (seed.contacts.filter((c) => c.suppression.status === "opted_out").length !== 5) errs.push("opted_out != 5");
+  if (seed.threads.length !== 6) errs.push(`threads=${seed.threads.length}`);
   const tzs = new Set(seed.contacts.map((c) => c.timezone));
   for (const tz of ["America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles"]) if (!tzs.has(tz)) errs.push(`missing tz ${tz}`);
 
-  const matches = match(seed.units, seed.contacts, now, DEFAULT_POLICY);
-  const engagedPairs = new Set(seed.engagements.map((e) => `${e.contactId}|${e.vin}`));
+  const matches = poolAt(seed, now);
+  const engagedPairs = new Set(seed.engagements.filter((e) => e.state !== "contacted").map((e) => `${e.contactId}|${e.vin}`));
   const counts = matchCounts(matches, engagedPairs);
   const agingAvail = aging.filter((u) => u.status === "available");
   const zero = agingAvail.filter((u) => !counts.get(u.vin)?.matched);
@@ -331,11 +431,17 @@ function validate(seed: SeedData) {
   if (d.action !== "hold" || d.holdDays !== 10 || d.math.nextCut !== 500) errs.push(`demo RAV4 decision ${d.action}/${d.holdDays}/${d.math.nextCut}`);
   for (const id of ["c-maya", "c-jordan"]) {
     const m = matches.find((x) => x.contactId === id);
-    if (!m || m.holdout) errs.push(`${id} not a live match`);
+    if (!m || m.holdout) errs.push(`${id} not in the buyer pool`);
+    if (!seed.threads.some((t) => t.contactId === id)) errs.push(`${id} has no thread`);
   }
   if (!matches.find((x) => x.contactId === "c-maya")?.alternates.length) errs.push("c-maya has no alternate for the sold pivot");
   if (isHoldout("c-maya", "rt-sac")) errs.push("c-maya in holdout");
   if (errs.length) throw new Error("Seed validation failed:\n  " + errs.join("\n  "));
+}
+
+/** Nightly matches plus buyers already in a conversation (same as the app's buyer pool). */
+export function poolAt(seed: Pick<SeedData, "units" | "contacts" | "engagements">, now: Date) {
+  return withActiveConversations(match(seed.units, seed.contacts, now, DEFAULT_POLICY), seed.engagements, seed.contacts, seed.units, now);
 }
 
 function render(seed: SeedData): string {
@@ -353,8 +459,8 @@ if (isMain) {
   const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src/data/seed.ts");
   writeFileSync(out, render(seed));
   const now = new Date(seed.anchor);
-  const matches = match(seed.units, seed.contacts, now);
-  const engaged = new Set(seed.engagements.map((e) => `${e.contactId}|${e.vin}`));
+  const matches = poolAt(seed, now);
+  const engaged = new Set(seed.engagements.filter((e) => e.state !== "contacted").map((e) => `${e.contactId}|${e.vin}`));
   const counts = matchCounts(matches, engaged);
   console.log(`wrote ${path.relative(process.cwd(), out)}: ${seed.units.length} units, ${seed.contacts.length} contacts, ${matches.length} matches (${matches.filter((m) => m.holdout).length} holdout), ${seed.engagements.length} engagements`);
   for (const u of seed.units) {

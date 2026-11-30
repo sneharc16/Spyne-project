@@ -110,7 +110,7 @@ function freshData(): Data {
     contacts: seed.contacts,
     engagements: seed.engagements,
     threads: seed.threads,
-    audit: [],
+    audit: [...seed.audit].sort((a, b) => (a.at < b.at ? 1 : -1)),
     tasks: [],
     decisions: [],
     notAFit: [],

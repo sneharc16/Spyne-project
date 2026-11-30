@@ -294,4 +294,5 @@ export interface SeedData {
   contacts: Contact[];
   engagements: Engagement[];
   threads: Thread[];
+  audit: AuditEntry[]; // Guard log for the pre-baked threads' messages
 }

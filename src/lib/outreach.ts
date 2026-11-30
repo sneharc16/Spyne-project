@@ -17,6 +17,7 @@ export interface OutreachSummary {
   scheduled: number; // quiet hours: queued for the next allowed window
   blocked: { reason: string; count: number }[];
   holdout: number;
+  inConversation: number; // already in a thread about this car: Vini keeps that conversation going
 }
 
 /** Outreach copy is template-only: no AI text, and the price arrives only as a token. */
@@ -46,7 +47,7 @@ export function planOutreach(args: {
   const { unit, rooftop, matches, contacts, now } = args;
   const items: OutreachItem[] = [];
   const blocked = new Map<string, number>();
-  const summary: OutreachSummary = { queuedForVini: 0, emailOnly: 0, scheduled: 0, blocked: [], holdout: 0 };
+  const summary: OutreachSummary = { queuedForVini: 0, emailOnly: 0, scheduled: 0, blocked: [], holdout: 0, inConversation: 0 };
 
   for (const m of matches) {
     if (m.holdout) {
@@ -55,13 +56,16 @@ export function planOutreach(args: {
     }
     const contact = contacts.get(m.contactId);
     if (!contact) continue;
-    const existing = args.threads.find((t) => t.contactId === contact.id && t.vin === unit.vin);
+    if (args.threads.some((t) => t.contactId === contact.id && t.vin === unit.vin)) {
+      summary.inConversation++;
+      continue;
+    }
     const result = check(outreachDraft(unit, contact), {
       contact,
       rooftop,
       channel: "sms",
       now,
-      thread: existing ?? { id: "new", messages: [], pricedVins: [] },
+      thread: { id: "new", messages: [], pricedVins: [] },
       inventoryFeed: args.inventoryFeed,
       groupSuppressed: args.groupSuppressed,
       feedVersion: args.feedVersion,
@@ -98,5 +102,6 @@ export function summaryLine(s: OutreachSummary): string {
   if (s.emailOnly) parts.push(`${s.emailOnly} email only`);
   if (s.scheduled) parts.push(`${s.scheduled} scheduled for 9 AM (quiet hours)`);
   for (const b of s.blocked) parts.push(`${b.count} blocked: ${b.reason}`);
+  if (s.inConversation) parts.push(`${s.inConversation} already in conversation`);
   return parts.join(", ");
 }

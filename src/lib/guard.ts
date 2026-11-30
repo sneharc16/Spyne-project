@@ -180,6 +180,7 @@ export const OPT_OUT_CONFIRMATION_TEXT = (rooftop: Pick<Rooftop, "name">) =>
 
 function statusAge(unit: Unit, now: Date): string {
   const mins = Math.max(0, Math.round((now.getTime() - Date.parse(unit.statusChangedAt)) / 60000));
+  if (mins < 1) return "just now";
   if (mins < 60) return `${mins} min ago`;
   const h = Math.round(mins / 60);
   if (h < 48) return `${h} h ago`;

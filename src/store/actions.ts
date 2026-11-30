@@ -9,7 +9,7 @@ import { mockVini } from "@/lib/adapters/vini";
 import { mockMessaging } from "@/lib/adapters/messaging";
 import { addDays } from "@/lib/time";
 import { contactLabel, money, ymm } from "@/lib/format";
-import { ENGAGED_STATES, feedVersionLabel } from "./derived";
+import { ENGAGED_STATES, buyerPool, feedVersionLabel } from "./derived";
 import type { CrmTask, Thread } from "@/lib/types";
 
 const get = () => useBaton.getState();
@@ -21,7 +21,8 @@ export function currentDecision(vin: string) {
   const unit = s.units.find((u) => u.vin === vin)!;
   const rooftop = s.rooftops.find((r) => r.id === unit.rooftopId)!;
   const engaged = new Set(s.engagements.filter((e) => ENGAGED_STATES.has(e.state)).map((e) => `${e.contactId}|${e.vin}`));
-  const c = matchCounts(s.matchRun.matches, engaged).get(vin) ?? { matched: 0, engaged: 0, holdout: 0 };
+  const pool = buyerPool(s.matchRun.matches, s.engagements, s.contacts, s.units, now);
+  const c = matchCounts(pool, engaged).get(vin) ?? { matched: 0, engaged: 0, holdout: 0 };
   return { unit, rooftop, now, decision: decide(unit, rooftop, c, now, s.assumptions) };
 }
 
@@ -79,7 +80,7 @@ export async function launchOutreach(vin: string): Promise<{ summary: OutreachSu
 
   const { items, summary } = planOutreach({
     unit, rooftop,
-    matches: s.matchRun.matches.filter((m) => m.vin === vin),
+    matches: buyerPool(s.matchRun.matches, s.engagements, s.contacts, s.units, now).filter((m) => m.vin === vin),
     contacts: new Map(s.contacts.map((c) => [c.id, c])),
     threads: s.threads,
     now,

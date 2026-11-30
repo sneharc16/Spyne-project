@@ -2,9 +2,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useBaton, nowOf } from "./useBaton";
 import { decide } from "@/lib/decisionEngine";
-import { matchCounts, daysInStock } from "@/lib/matchEngine";
+import { matchCounts, daysInStock, withActiveConversations } from "@/lib/matchEngine";
 import { personKey } from "@/lib/guard";
-import type { Decision, Match, Unit } from "@/lib/types";
+import type { Contact, Decision, Match, Unit } from "@/lib/types";
 import { formatInTimeZone } from "date-fns-tz";
 
 /** The store clock (real time by default, overridable by demo controls). Ticks every 30s in real mode. */
@@ -41,13 +41,15 @@ export function useInventory() {
   const matchRun = useBaton((s) => s.matchRun);
   const assumptions = useBaton((s) => s.assumptions);
   const decisions = useBaton((s) => s.decisions);
+  const contacts = useBaton((s) => s.contacts);
 
   return useMemo(() => {
     const engagedPairs = new Set(engagements.filter((e) => ENGAGED_STATES.has(e.state)).map((e) => `${e.contactId}|${e.vin}`));
-    const counts = matchCounts(matchRun.matches, engagedPairs);
+    const pool = buyerPool(matchRun.matches, engagements, contacts, units, now);
+    const counts = matchCounts(pool, engagedPairs);
     const rooftopById = new Map(rooftops.map((r) => [r.id, r]));
     const matchesByVin = new Map<string, Match[]>();
-    for (const m of matchRun.matches) matchesByVin.set(m.vin, [...(matchesByVin.get(m.vin) ?? []), m]);
+    for (const m of pool) matchesByVin.set(m.vin, [...(matchesByVin.get(m.vin) ?? []), m]);
 
     const rows: UnitRow[] = units
       .map((unit) => {
@@ -81,8 +83,14 @@ export function useInventory() {
       needDecisionToday,
       zeroBuyer: rows.filter((r) => r.unit.status === "available" && r.matched === 0).length,
       matchedAtLabel: formatInTimeZone(new Date(matchRun.at), tz, "h:mm a"),
+      pool,
     };
-  }, [now, units, rooftops, engagements, matchRun, assumptions, decisions]);
+  }, [now, units, rooftops, engagements, matchRun, assumptions, decisions, contacts]);
+}
+
+/** Nightly matches plus buyers already in a conversation about a car (see withActiveConversations). */
+export function buyerPool(matches: Match[], engagements: { contactId: string; vin: string }[], contacts: Contact[], units: Unit[], now: Date) {
+  return withActiveConversations(matches, engagements, contacts, units, now);
 }
 
 export function useGroupSuppressed() {

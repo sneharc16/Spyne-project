@@ -40,7 +40,9 @@ export function SettingsSheet() {
   const tz = useBaton((s) => s.rooftops[0]?.timezone ?? "America/Chicago");
   const now = useNow();
   const [local, setLocal] = useState("");
-  useEffect(() => setLocal(formatInTimeZone(now, tz, "yyyy-MM-dd'T'HH:mm")), [now, tz]);
+  useEffect(() => {
+    setLocal(formatInTimeZone(now, tz, "yyyy-MM-dd'T'HH:mm"));
+  }, [now, tz]);
 
   return (
     <Sheet open={open} onClose={() => setOpen(false)} title="Settings">

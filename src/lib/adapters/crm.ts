@@ -10,8 +10,9 @@ export const mockCrm: CrmAdapter = {
   },
   async writeNote(leadId, note) {
     const s = useBaton.getState();
-    s.set((st) => ({
-      tasks: st.tasks.map((t) => (t.leadId === leadId && !t.done ? { ...t, note: `${t.note}\n${note}` } : t)),
-    }));
+    // Attach to the newest open task for this lead (tasks are stored newest first).
+    const target = s.tasks.find((t) => t.leadId === leadId && !t.done);
+    if (!target) return;
+    s.set((st) => ({ tasks: st.tasks.map((t) => (t.id === target.id ? { ...t, note: `${t.note}\n\n${note}` } : t)) }));
   },
 };

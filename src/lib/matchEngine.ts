@@ -167,3 +167,46 @@ export const REASON_LABELS: Record<ReasonCode, string> = {
   LEASE_ENDING: "Lease ending soon",
   RECENT_INQUIRY: "Shopped recently",
 };
+
+/** Every aging unit at the contact's rooftop that clears the threshold, best first (cooldown ignored). */
+export function candidatesFor(contact: Contact, units: Unit[], now: Date, policy: Policy = DEFAULT_POLICY, excludeVin?: string): MatchCandidate[] {
+  const eligible = units.filter((u) => u.rooftopId === contact.rooftopId && u.vin !== excludeVin && isAgingEligible(u, now, policy));
+  const byVin = new Map(eligible.map((u) => [u.vin, u]));
+  return eligible.map((u) => scoreUnit(u, contact, now, policy)).filter((m) => m.score >= policy.matchThreshold).sort(rank(byVin, now));
+}
+
+/**
+ * The nightly match skips anyone contacted in the last 14 days (PRD §12.1), which is right for *new*
+ * outreach. Buyers already in a conversation about a car still count as that car's buyers, so they are
+ * merged back in here. Without this, starting a conversation would make a car's engaged buyers vanish.
+ */
+export function withActiveConversations(
+  matches: Match[],
+  conversations: { contactId: string; vin: string }[],
+  contacts: Contact[],
+  units: Unit[],
+  now: Date,
+  policy: Policy = DEFAULT_POLICY,
+): Match[] {
+  const have = new Set(matches.map((m) => `${m.contactId}|${m.vin}`));
+  const contactById = new Map(contacts.map((c) => [c.id, c]));
+  const unitByVin = new Map(units.map((u) => [u.vin, u]));
+  const extra: Match[] = [];
+  for (const { contactId, vin } of conversations) {
+    const key = `${contactId}|${vin}`;
+    const c = contactById.get(contactId);
+    const u = unitByVin.get(vin);
+    if (have.has(key) || !c || !u || !isAgingEligible(u, now, policy)) continue;
+    if (c.suppression.status === "opted_out" || c.suppression.salesSuppressed) continue;
+    have.add(key);
+    extra.push({
+      ...scoreUnit(u, c, now, policy),
+      contactId,
+      rooftopId: c.rooftopId,
+      holdout: false, // already contacted, so by definition not in the holdout
+      eligibility: channelEligibility(c),
+      alternates: candidatesFor(c, units, now, policy, vin).slice(0, policy.alternatesPerMatch),
+    });
+  }
+  return [...matches, ...extra];
+}

@@ -84,8 +84,8 @@ export const SEED: SeedData = {
         "accidents": 0,
         "features": [
           "Blind-spot monitor",
-          "Third-row seating",
           "AWD",
+          "Rear camera",
           "Heated seats"
         ]
       },
@@ -312,7 +312,7 @@ export const SEED: SeedData = {
         "accidents": 0,
         "features": [
           "Heated seats",
-          "AWD",
+          "Rear camera",
           "Adaptive cruise",
           "Apple CarPlay"
         ]
@@ -393,8 +393,8 @@ export const SEED: SeedData = {
         "features": [
           "Adaptive cruise",
           "Apple CarPlay",
-          "Third-row seating",
-          "AWD"
+          "AWD",
+          "Rear camera"
         ]
       },
       "media": [
@@ -473,9 +473,9 @@ export const SEED: SeedData = {
         "lastServiceAt": "2026-09-18T15:20:00.000Z",
         "accidents": 0,
         "features": [
-          "Third-row seating",
-          "Adaptive cruise",
           "AWD",
+          "Adaptive cruise",
+          "Rear camera",
           "Power liftgate"
         ]
       },
@@ -730,8 +730,8 @@ export const SEED: SeedData = {
         "accidents": 0,
         "features": [
           "Power liftgate",
+          "Rear camera",
           "AWD",
-          "Third-row seating",
           "Heated seats"
         ]
       },
@@ -805,9 +805,9 @@ export const SEED: SeedData = {
         "lastServiceAt": "2026-09-12T15:21:00.000Z",
         "accidents": 0,
         "features": [
-          "AWD",
+          "Rear camera",
           "Blind-spot monitor",
-          "Third-row seating",
+          "AWD",
           "Heated seats"
         ]
       },
@@ -1116,7 +1116,7 @@ export const SEED: SeedData = {
           "Power liftgate",
           "Heated seats",
           "Apple CarPlay",
-          "AWD"
+          "Rear camera"
         ]
       },
       "media": [
@@ -1447,7 +1447,7 @@ export const SEED: SeedData = {
         "features": [
           "Apple CarPlay",
           "Adaptive cruise",
-          "AWD",
+          "Rear camera",
           "Blind-spot monitor"
         ]
       },
@@ -1807,7 +1807,7 @@ export const SEED: SeedData = {
         "accidents": 0,
         "features": [
           "Apple CarPlay",
-          "Third-row seating",
+          "AWD",
           "Adaptive cruise",
           "Power liftgate"
         ]
@@ -1948,7 +1948,7 @@ export const SEED: SeedData = {
         "lastServiceAt": "2026-06-25T15:09:00.000Z",
         "accidents": 0,
         "features": [
-          "AWD",
+          "Rear camera",
           "Blind-spot monitor",
           "Heated seats",
           "Apple CarPlay"
@@ -2021,8 +2021,8 @@ export const SEED: SeedData = {
         "features": [
           "Apple CarPlay",
           "Power liftgate",
-          "AWD",
-          "Third-row seating"
+          "Rear camera",
+          "AWD"
         ]
       },
       "media": [
@@ -2096,9 +2096,9 @@ export const SEED: SeedData = {
         "lastServiceAt": "2026-09-22T15:30:00.000Z",
         "accidents": 0,
         "features": [
-          "AWD",
+          "Rear camera",
           "Adaptive cruise",
-          "Third-row seating",
+          "AWD",
           "Heated seats"
         ]
       },
@@ -2167,9 +2167,9 @@ export const SEED: SeedData = {
         "lastServiceAt": "2026-07-15T15:49:00.000Z",
         "accidents": 0,
         "features": [
-          "Third-row seating",
-          "Apple CarPlay",
           "AWD",
+          "Apple CarPlay",
+          "Rear camera",
           "Heated seats"
         ]
       },
@@ -2240,7 +2240,7 @@ export const SEED: SeedData = {
         "features": [
           "Adaptive cruise",
           "Blind-spot monitor",
-          "Third-row seating",
+          "AWD",
           "Apple CarPlay"
         ]
       },
@@ -2383,7 +2383,7 @@ export const SEED: SeedData = {
           "Blind-spot monitor",
           "Heated seats",
           "Adaptive cruise",
-          "AWD"
+          "Rear camera"
         ]
       },
       "media": [
@@ -2453,7 +2453,7 @@ export const SEED: SeedData = {
         "features": [
           "Power liftgate",
           "Apple CarPlay",
-          "AWD",
+          "Rear camera",
           "Adaptive cruise"
         ]
       },
@@ -2524,7 +2524,7 @@ export const SEED: SeedData = {
         "features": [
           "Apple CarPlay",
           "Power liftgate",
-          "Third-row seating",
+          "AWD",
           "Adaptive cruise"
         ]
       },
@@ -2594,8 +2594,8 @@ export const SEED: SeedData = {
         "accidents": 0,
         "features": [
           "Blind-spot monitor",
+          "Rear camera",
           "AWD",
-          "Third-row seating",
           "Apple CarPlay"
         ]
       },
@@ -2738,7 +2738,7 @@ export const SEED: SeedData = {
           "Heated seats",
           "Power liftgate",
           "Apple CarPlay",
-          "Third-row seating"
+          "AWD"
         ]
       },
       "media": [
@@ -2806,7 +2806,7 @@ export const SEED: SeedData = {
         "lastServiceAt": "2026-11-01T15:41:00.000Z",
         "accidents": 0,
         "features": [
-          "Third-row seating",
+          "AWD",
           "Blind-spot monitor",
           "Adaptive cruise",
           "Heated seats"
@@ -3081,7 +3081,7 @@ export const SEED: SeedData = {
       "suppression": {
         "status": "active"
       },
-      "lastMarketingAt": "2026-10-31T15:01:00.000Z"
+      "lastMarketingAt": "2026-11-26T16:30:00.000Z"
     },
     {
       "id": "c-rav4-2",
@@ -3118,7 +3118,7 @@ export const SEED: SeedData = {
       "suppression": {
         "status": "active"
       },
-      "lastMarketingAt": "2026-10-30T15:35:00.000Z"
+      "lastMarketingAt": "2026-11-27T22:20:00.000Z"
     },
     {
       "id": "c-rav4-3",
@@ -3337,7 +3337,7 @@ export const SEED: SeedData = {
       "suppression": {
         "status": "active"
       },
-      "lastMarketingAt": "2026-10-26T15:56:00.000Z"
+      "lastMarketingAt": "2026-11-28T19:05:00.000Z"
     },
     {
       "id": "c-jordan",
@@ -3375,7 +3375,7 @@ export const SEED: SeedData = {
       "suppression": {
         "status": "active"
       },
-      "lastMarketingAt": "2026-10-21T15:32:00.000Z"
+      "lastMarketingAt": "2026-11-29T16:15:00.000Z"
     },
     {
       "id": "c-optout",
@@ -3997,7 +3997,8 @@ export const SEED: SeedData = {
       },
       "suppression": {
         "status": "active"
-      }
+      },
+      "lastMarketingAt": "2026-11-25T16:40:00.000Z"
     },
     {
       "id": "c-027",
@@ -4030,8 +4031,11 @@ export const SEED: SeedData = {
         "disclosureText": "By checking this box I agree to receive marketing texts and calls from Lakeside Motors Dallas, including by automated means, at the number provided. Consent is not a condition of purchase. Msg & data rates may apply. Reply STOP to opt out."
       },
       "suppression": {
-        "status": "active"
-      }
+        "status": "opted_out",
+        "at": "2026-11-24T21:22:00.000Z",
+        "keyword": "STOP"
+      },
+      "lastMarketingAt": "2026-11-24T21:00:00.000Z"
     },
     {
       "id": "c-028",
@@ -8606,7 +8610,1043 @@ export const SEED: SeedData = {
       "vin": "5YJWTU668MK792496",
       "state": "engaged",
       "at": "2026-11-24T15:52:00.000Z"
+    },
+    {
+      "contactId": "c-maya",
+      "vin": "2HKM0WVF1MY227952",
+      "state": "engaged",
+      "at": "2026-11-28T15:01:00.000Z"
+    },
+    {
+      "contactId": "c-jordan",
+      "vin": "1FT7BYCE5LF480114",
+      "state": "engaged",
+      "at": "2026-11-28T15:25:00.000Z"
     }
   ],
-  "threads": []
+  "threads": [
+    {
+      "id": "th-maya",
+      "contactId": "c-maya",
+      "rooftopId": "rt-sac",
+      "vin": "2HKM0WVF1MY227952",
+      "channel": "sms",
+      "messages": [
+        {
+          "id": "th-maya-m0",
+          "direction": "outbound",
+          "channel": "sms",
+          "text": "This is Lakeside Motors' automated assistant. Hi Maya, you looked at a 2021 CR-V with us. A close match is on the lot now: the 2021 Honda CR-V EX-L, $28,580 plus tax, title and registration. Want to see it this week? Reply STOP to opt out.",
+          "createdAt": "2026-11-28T19:05:00.000Z",
+          "guardCheckId": "a-seed-001"
+        },
+        {
+          "id": "th-maya-m1",
+          "direction": "inbound",
+          "channel": "sms",
+          "text": "Hi! Does it have leather seats? How many owners?",
+          "createdAt": "2026-11-28T20:40:00.000Z"
+        },
+        {
+          "id": "th-maya-m2",
+          "direction": "outbound",
+          "channel": "sms",
+          "text": "Good question. It has had 2 owners with no reported accidents, 10 service records on file, last serviced in September 2026. Highlights: Rear camera, Blind-spot monitor, AWD.",
+          "createdAt": "2026-11-28T20:41:00.000Z",
+          "guardCheckId": "a-seed-002"
+        }
+      ],
+      "pricedVins": [
+        "2HKM0WVF1MY227952"
+      ]
+    },
+    {
+      "id": "th-jordan",
+      "contactId": "c-jordan",
+      "rooftopId": "rt-dal",
+      "vin": "1FT7BYCE5LF480114",
+      "channel": "sms",
+      "messages": [
+        {
+          "id": "th-jordan-m0",
+          "direction": "outbound",
+          "channel": "sms",
+          "text": "This is Lakeside Motors' automated assistant. Hi Jordan, you looked at a 2020 F-150 with us. A close match is on the lot now: the 2020 Ford F-150 XLT SuperCrew, $33,944 plus tax, title and registration. Want to see it this week? Reply STOP to opt out.",
+          "createdAt": "2026-11-29T16:15:00.000Z",
+          "guardCheckId": "a-seed-003"
+        },
+        {
+          "id": "th-jordan-m1",
+          "direction": "inbound",
+          "channel": "sms",
+          "text": "Looks good. Does it have the tow package?",
+          "createdAt": "2026-11-30T00:02:00.000Z"
+        },
+        {
+          "id": "th-jordan-m2",
+          "direction": "outbound",
+          "channel": "sms",
+          "text": "Good question. It's a one-owner car with no reported accidents, 10 service records on file, last serviced in August 2026. Highlights: Bed liner, Apple CarPlay, 4x4.",
+          "createdAt": "2026-11-30T00:03:00.000Z",
+          "guardCheckId": "a-seed-004"
+        }
+      ],
+      "pricedVins": [
+        "1FT7BYCE5LF480114"
+      ]
+    },
+    {
+      "id": "th-priya",
+      "contactId": "c-rav4-1",
+      "rooftopId": "rt-dal",
+      "vin": "2T3TSTKP3MN244185",
+      "channel": "sms",
+      "messages": [
+        {
+          "id": "th-priya-m0",
+          "direction": "outbound",
+          "channel": "sms",
+          "text": "This is Lakeside Motors' automated assistant. Hi Priya, you looked at a 2021 RAV4 with us. A close match is on the lot now: the 2021 Toyota RAV4 XLE, $27,444 plus tax, title and registration. Want to see it this week? Reply STOP to opt out.",
+          "createdAt": "2026-11-26T16:30:00.000Z",
+          "guardCheckId": "a-seed-005"
+        },
+        {
+          "id": "th-priya-m1",
+          "direction": "inbound",
+          "channel": "sms",
+          "text": "Yes! Can I come see it this week?",
+          "createdAt": "2026-11-26T19:12:00.000Z"
+        },
+        {
+          "id": "th-priya-m2",
+          "direction": "outbound",
+          "channel": "sms",
+          "text": "Yes, the 2021 Toyota RAV4 is here. I can hold it for a test drive Fri 10:00 AM or Fri 2:30 PM. Which works for you?",
+          "createdAt": "2026-11-26T19:13:00.000Z",
+          "guardCheckId": "a-seed-006"
+        }
+      ],
+      "pricedVins": [
+        "2T3TSTKP3MN244185"
+      ]
+    },
+    {
+      "id": "th-marcus",
+      "contactId": "c-rav4-2",
+      "rooftopId": "rt-dal",
+      "vin": "2T3TSTKP3MN244185",
+      "channel": "sms",
+      "messages": [
+        {
+          "id": "th-marcus-m0",
+          "direction": "outbound",
+          "channel": "sms",
+          "text": "This is Lakeside Motors' automated assistant. Hi Marcus, you looked at a 2021 RAV4 with us. A close match is on the lot now: the 2021 Toyota RAV4 XLE, $27,444 plus tax, title and registration. Want to see it this week? Reply STOP to opt out.",
+          "createdAt": "2026-11-27T22:20:00.000Z",
+          "guardCheckId": "a-seed-007"
+        },
+        {
+          "id": "th-marcus-m1",
+          "direction": "inbound",
+          "channel": "sms",
+          "text": "Can you do any better on the price?",
+          "createdAt": "2026-11-27T23:45:00.000Z"
+        },
+        {
+          "id": "th-marcus-m2",
+          "direction": "outbound",
+          "channel": "sms",
+          "text": "I hear you. The total price is $27,444 plus tax, title and registration. I can't change pricing here, but a sales manager can walk you through it. Want me to have them call you?",
+          "createdAt": "2026-11-27T23:46:00.000Z",
+          "guardCheckId": "a-seed-008"
+        }
+      ],
+      "pricedVins": [
+        "2T3TSTKP3MN244185"
+      ]
+    },
+    {
+      "id": "th-trade",
+      "contactId": "c-026",
+      "rooftopId": "rt-sac",
+      "vin": "4S4AR2Z17LK695552",
+      "channel": "sms",
+      "messages": [
+        {
+          "id": "th-trade-m0",
+          "direction": "outbound",
+          "channel": "sms",
+          "text": "This is Lakeside Motors' automated assistant. Hi Yuki, you looked at a 2020 Outback with us. A close match is on the lot now: the 2020 Subaru Outback Premium, $24,080 plus tax, title and registration. Want to see it this week? Reply STOP to opt out.",
+          "createdAt": "2026-11-25T16:40:00.000Z",
+          "guardCheckId": "a-seed-009"
+        },
+        {
+          "id": "th-trade-m1",
+          "direction": "inbound",
+          "channel": "sms",
+          "text": "Maybe. I have a trade-in, what's it worth?",
+          "createdAt": "2026-11-25T18:05:00.000Z"
+        },
+        {
+          "id": "th-trade-m2",
+          "direction": "outbound",
+          "channel": "sms",
+          "text": "Happy to look at your trade. A manager will reach out to set up a quick appraisal.",
+          "createdAt": "2026-11-25T18:06:00.000Z",
+          "guardCheckId": "a-seed-010"
+        }
+      ],
+      "pricedVins": [
+        "4S4AR2Z17LK695552"
+      ]
+    },
+    {
+      "id": "th-stop",
+      "contactId": "c-027",
+      "rooftopId": "rt-dal",
+      "vin": "1GN20D888MV509943",
+      "channel": "sms",
+      "messages": [
+        {
+          "id": "th-stop-m0",
+          "direction": "outbound",
+          "channel": "sms",
+          "text": "This is Lakeside Motors' automated assistant. Hi Yuki, you looked at a 2020 Forester with us. A close match is on the lot now: the 2021 Chevrolet Equinox LT, $23,444 plus tax, title and registration. Want to see it this week? Reply STOP to opt out.",
+          "createdAt": "2026-11-24T21:00:00.000Z",
+          "guardCheckId": "a-seed-011"
+        },
+        {
+          "id": "th-stop-m1",
+          "direction": "inbound",
+          "channel": "sms",
+          "text": "STOP",
+          "createdAt": "2026-11-24T21:22:00.000Z"
+        },
+        {
+          "id": "th-stop-m2",
+          "direction": "outbound",
+          "channel": "sms",
+          "text": "You're unsubscribed from Lakeside Motors marketing messages. No more marketing texts will be sent.",
+          "createdAt": "2026-11-24T21:23:00.000Z",
+          "guardCheckId": "a-seed-012"
+        }
+      ],
+      "pricedVins": [
+        "1GN20D888MV509943"
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "id": "a-seed-001",
+      "at": "2026-11-28T19:05:00.000Z",
+      "contactId": "c-maya",
+      "contactMasked": "Maya M. · +1 ***-***-5993",
+      "rooftopId": "rt-sac",
+      "vin": "2HKM0WVF1MY227952",
+      "channel": "sms",
+      "result": "sent",
+      "failedRules": [],
+      "checks": [
+        {
+          "rule": "L3",
+          "pass": true,
+          "detail": "Not opted out anywhere in the group"
+        },
+        {
+          "rule": "L2",
+          "pass": true,
+          "detail": "Consent covers sales messages"
+        },
+        {
+          "rule": "L1",
+          "pass": true,
+          "detail": "Written consent on file: Website test-drive form, Oct 8, 2025"
+        },
+        {
+          "rule": "L4",
+          "pass": true,
+          "detail": "Sat 11:05 AM shopper time is inside 9 AM–8 PM, Mon–Sat"
+        },
+        {
+          "rule": "L5",
+          "pass": true,
+          "detail": "Last marketing message 33 days ago"
+        },
+        {
+          "rule": "L8",
+          "pass": true,
+          "detail": "Live feed: available (checked 11:05:00 AM)"
+        },
+        {
+          "rule": "L11",
+          "pass": true,
+          "detail": "Media is of this exact VIN"
+        },
+        {
+          "rule": "L9",
+          "pass": true,
+          "detail": "No payment, APR or approval language"
+        },
+        {
+          "rule": "NUM",
+          "pass": true,
+          "detail": "No free-typed numbers in AI-written text"
+        },
+        {
+          "rule": "L7",
+          "pass": true,
+          "detail": "First written message about this car includes the total price; kept 2 years"
+        },
+        {
+          "rule": "L6",
+          "pass": true,
+          "detail": "$28,580 = list $28,495 + doc fee $85"
+        },
+        {
+          "rule": "L10",
+          "pass": true,
+          "detail": "First message discloses the automated assistant"
+        }
+      ],
+      "priceShown": 28580,
+      "priceSource": "Inventory feed v. 19:05 UTC",
+      "finalText": "This is Lakeside Motors' automated assistant. Hi Maya, you looked at a 2021 CR-V with us. A close match is on the lot now: the 2021 Honda CR-V EX-L, $28,580 plus tax, title and registration. Want to see it this week? Reply STOP to opt out.",
+      "retainUntil": "2028-11-28T19:05:00.000Z"
+    },
+    {
+      "id": "a-seed-002",
+      "at": "2026-11-28T20:41:00.000Z",
+      "contactId": "c-maya",
+      "contactMasked": "Maya M. · +1 ***-***-5993",
+      "rooftopId": "rt-sac",
+      "vin": "2HKM0WVF1MY227952",
+      "channel": "sms",
+      "result": "sent",
+      "failedRules": [],
+      "checks": [
+        {
+          "rule": "L3",
+          "pass": true,
+          "detail": "Not opted out anywhere in the group"
+        },
+        {
+          "rule": "L2",
+          "pass": true,
+          "detail": "Consent covers sales messages"
+        },
+        {
+          "rule": "L1",
+          "pass": true,
+          "detail": "Written consent on file: Website test-drive form, Oct 8, 2025"
+        },
+        {
+          "rule": "L4",
+          "pass": true,
+          "detail": "Sat 12:41 PM shopper time is inside 9 AM–8 PM, Mon–Sat"
+        },
+        {
+          "rule": "L5",
+          "pass": true,
+          "detail": "Reply inside an active conversation, not new outreach"
+        },
+        {
+          "rule": "L8",
+          "pass": true,
+          "detail": "Live feed: available (checked 12:41:00 PM)"
+        },
+        {
+          "rule": "L9",
+          "pass": true,
+          "detail": "No payment, APR or approval language"
+        },
+        {
+          "rule": "NUM",
+          "pass": true,
+          "detail": "No free-typed numbers in AI-written text"
+        },
+        {
+          "rule": "L7",
+          "pass": true,
+          "detail": "Total price already given in this thread"
+        }
+      ],
+      "priceShown": null,
+      "priceSource": null,
+      "finalText": "Good question. It has had 2 owners with no reported accidents, 10 service records on file, last serviced in September 2026. Highlights: Rear camera, Blind-spot monitor, AWD.",
+      "retainUntil": "2028-11-28T20:41:00.000Z"
+    },
+    {
+      "id": "a-seed-003",
+      "at": "2026-11-29T16:15:00.000Z",
+      "contactId": "c-jordan",
+      "contactMasked": "Jordan H. · +1 ***-***-1111",
+      "rooftopId": "rt-dal",
+      "vin": "1FT7BYCE5LF480114",
+      "channel": "sms",
+      "result": "queued",
+      "failedRules": [
+        "L4"
+      ],
+      "checks": [
+        {
+          "rule": "L3",
+          "pass": true,
+          "detail": "Not opted out anywhere in the group"
+        },
+        {
+          "rule": "L2",
+          "pass": true,
+          "detail": "Consent covers sales messages"
+        },
+        {
+          "rule": "L1",
+          "pass": true,
+          "detail": "Written consent on file: Trade-in appraisal form, Feb 4, 2026"
+        },
+        {
+          "rule": "L4",
+          "pass": false,
+          "detail": "Quiet hours (Sunday). Scheduled for Mon 9:00 AM shopper time"
+        },
+        {
+          "rule": "L5",
+          "pass": true,
+          "detail": "Last marketing message 39 days ago"
+        },
+        {
+          "rule": "L8",
+          "pass": true,
+          "detail": "Live feed: available (checked 10:15:00 AM)"
+        },
+        {
+          "rule": "L11",
+          "pass": true,
+          "detail": "Media is of this exact VIN"
+        },
+        {
+          "rule": "L9",
+          "pass": true,
+          "detail": "No payment, APR or approval language"
+        },
+        {
+          "rule": "NUM",
+          "pass": true,
+          "detail": "No free-typed numbers in AI-written text"
+        },
+        {
+          "rule": "L7",
+          "pass": true,
+          "detail": "First written message about this car includes the total price; kept 2 years"
+        },
+        {
+          "rule": "L6",
+          "pass": true,
+          "detail": "$33,944 = list $33,495 + doc fee $150 + window etch $299"
+        },
+        {
+          "rule": "L10",
+          "pass": true,
+          "detail": "First message discloses the automated assistant"
+        }
+      ],
+      "priceShown": 33944,
+      "priceSource": "Inventory feed v. 16:15 UTC",
+      "finalText": "This is Lakeside Motors' automated assistant. Hi Jordan, you looked at a 2020 F-150 with us. A close match is on the lot now: the 2020 Ford F-150 XLT SuperCrew, $33,944 plus tax, title and registration. Want to see it this week? Reply STOP to opt out.",
+      "scheduledFor": "2026-11-30T15:00:00.000Z",
+      "retainUntil": "2028-11-30T15:00:00.000Z"
+    },
+    {
+      "id": "a-seed-004",
+      "at": "2026-11-30T00:03:00.000Z",
+      "contactId": "c-jordan",
+      "contactMasked": "Jordan H. · +1 ***-***-1111",
+      "rooftopId": "rt-dal",
+      "vin": "1FT7BYCE5LF480114",
+      "channel": "sms",
+      "result": "queued",
+      "failedRules": [
+        "L4"
+      ],
+      "checks": [
+        {
+          "rule": "L3",
+          "pass": true,
+          "detail": "Not opted out anywhere in the group"
+        },
+        {
+          "rule": "L2",
+          "pass": true,
+          "detail": "Consent covers sales messages"
+        },
+        {
+          "rule": "L1",
+          "pass": true,
+          "detail": "Written consent on file: Trade-in appraisal form, Feb 4, 2026"
+        },
+        {
+          "rule": "L4",
+          "pass": false,
+          "detail": "Quiet hours (Sunday). Scheduled for Mon 9:00 AM shopper time"
+        },
+        {
+          "rule": "L5",
+          "pass": true,
+          "detail": "Reply inside an active conversation, not new outreach"
+        },
+        {
+          "rule": "L8",
+          "pass": true,
+          "detail": "Live feed: available (checked 6:03:00 PM)"
+        },
+        {
+          "rule": "L9",
+          "pass": true,
+          "detail": "No payment, APR or approval language"
+        },
+        {
+          "rule": "NUM",
+          "pass": true,
+          "detail": "No free-typed numbers in AI-written text"
+        },
+        {
+          "rule": "L7",
+          "pass": true,
+          "detail": "Total price already given in this thread"
+        }
+      ],
+      "priceShown": null,
+      "priceSource": null,
+      "finalText": "Good question. It's a one-owner car with no reported accidents, 10 service records on file, last serviced in August 2026. Highlights: Bed liner, Apple CarPlay, 4x4.",
+      "scheduledFor": "2026-11-30T15:00:00.000Z",
+      "retainUntil": "2028-11-30T15:00:00.000Z"
+    },
+    {
+      "id": "a-seed-005",
+      "at": "2026-11-26T16:30:00.000Z",
+      "contactId": "c-rav4-1",
+      "contactMasked": "Priya J. · +1 ***-***-7305",
+      "rooftopId": "rt-dal",
+      "vin": "2T3TSTKP3MN244185",
+      "channel": "sms",
+      "result": "queued",
+      "failedRules": [
+        "L4"
+      ],
+      "checks": [
+        {
+          "rule": "L3",
+          "pass": true,
+          "detail": "Not opted out anywhere in the group"
+        },
+        {
+          "rule": "L2",
+          "pass": true,
+          "detail": "Consent covers sales messages"
+        },
+        {
+          "rule": "L1",
+          "pass": true,
+          "detail": "Written consent on file: Website test-drive form, Aug 6, 2025"
+        },
+        {
+          "rule": "L4",
+          "pass": false,
+          "detail": "Quiet hours (US federal holiday). Scheduled for Fri 9:00 AM shopper time"
+        },
+        {
+          "rule": "L5",
+          "pass": true,
+          "detail": "Last marketing message 26 days ago"
+        },
+        {
+          "rule": "L8",
+          "pass": true,
+          "detail": "Live feed: available (checked 10:30:00 AM)"
+        },
+        {
+          "rule": "L11",
+          "pass": true,
+          "detail": "Media is of this exact VIN"
+        },
+        {
+          "rule": "L9",
+          "pass": true,
+          "detail": "No payment, APR or approval language"
+        },
+        {
+          "rule": "NUM",
+          "pass": true,
+          "detail": "No free-typed numbers in AI-written text"
+        },
+        {
+          "rule": "L7",
+          "pass": true,
+          "detail": "First written message about this car includes the total price; kept 2 years"
+        },
+        {
+          "rule": "L6",
+          "pass": true,
+          "detail": "$27,444 = list $26,995 + doc fee $150 + window etch $299"
+        },
+        {
+          "rule": "L10",
+          "pass": true,
+          "detail": "First message discloses the automated assistant"
+        }
+      ],
+      "priceShown": 27444,
+      "priceSource": "Inventory feed v. 16:30 UTC",
+      "finalText": "This is Lakeside Motors' automated assistant. Hi Priya, you looked at a 2021 RAV4 with us. A close match is on the lot now: the 2021 Toyota RAV4 XLE, $27,444 plus tax, title and registration. Want to see it this week? Reply STOP to opt out.",
+      "scheduledFor": "2026-11-27T15:00:00.000Z",
+      "retainUntil": "2028-11-27T15:00:00.000Z"
+    },
+    {
+      "id": "a-seed-006",
+      "at": "2026-11-26T19:13:00.000Z",
+      "contactId": "c-rav4-1",
+      "contactMasked": "Priya J. · +1 ***-***-7305",
+      "rooftopId": "rt-dal",
+      "vin": "2T3TSTKP3MN244185",
+      "channel": "sms",
+      "result": "queued",
+      "failedRules": [
+        "L4"
+      ],
+      "checks": [
+        {
+          "rule": "L3",
+          "pass": true,
+          "detail": "Not opted out anywhere in the group"
+        },
+        {
+          "rule": "L2",
+          "pass": true,
+          "detail": "Consent covers sales messages"
+        },
+        {
+          "rule": "L1",
+          "pass": true,
+          "detail": "Written consent on file: Website test-drive form, Aug 6, 2025"
+        },
+        {
+          "rule": "L4",
+          "pass": false,
+          "detail": "Quiet hours (US federal holiday). Scheduled for Fri 9:00 AM shopper time"
+        },
+        {
+          "rule": "L5",
+          "pass": true,
+          "detail": "Reply inside an active conversation, not new outreach"
+        },
+        {
+          "rule": "L8",
+          "pass": true,
+          "detail": "Live feed: available (checked 1:13:00 PM)"
+        },
+        {
+          "rule": "L9",
+          "pass": true,
+          "detail": "No payment, APR or approval language"
+        },
+        {
+          "rule": "NUM",
+          "pass": true,
+          "detail": "No free-typed numbers in AI-written text"
+        },
+        {
+          "rule": "L7",
+          "pass": true,
+          "detail": "Total price already given in this thread"
+        }
+      ],
+      "priceShown": null,
+      "priceSource": null,
+      "finalText": "Yes, the 2021 Toyota RAV4 is here. I can hold it for a test drive Fri 10:00 AM or Fri 2:30 PM. Which works for you?",
+      "scheduledFor": "2026-11-27T15:00:00.000Z",
+      "retainUntil": "2028-11-27T15:00:00.000Z"
+    },
+    {
+      "id": "a-seed-007",
+      "at": "2026-11-27T22:20:00.000Z",
+      "contactId": "c-rav4-2",
+      "contactMasked": "Marcus A. · +1 ***-***-7344",
+      "rooftopId": "rt-dal",
+      "vin": "2T3TSTKP3MN244185",
+      "channel": "sms",
+      "result": "sent",
+      "failedRules": [],
+      "checks": [
+        {
+          "rule": "L3",
+          "pass": true,
+          "detail": "Not opted out anywhere in the group"
+        },
+        {
+          "rule": "L2",
+          "pass": true,
+          "detail": "Consent covers sales messages"
+        },
+        {
+          "rule": "L1",
+          "pass": true,
+          "detail": "Written consent on file: Trade-in appraisal form, May 10, 2026"
+        },
+        {
+          "rule": "L4",
+          "pass": true,
+          "detail": "Fri 4:20 PM shopper time is inside 9 AM–8 PM, Mon–Sat"
+        },
+        {
+          "rule": "L5",
+          "pass": true,
+          "detail": "Last marketing message 28 days ago"
+        },
+        {
+          "rule": "L8",
+          "pass": true,
+          "detail": "Live feed: available (checked 4:20:00 PM)"
+        },
+        {
+          "rule": "L11",
+          "pass": true,
+          "detail": "Media is of this exact VIN"
+        },
+        {
+          "rule": "L9",
+          "pass": true,
+          "detail": "No payment, APR or approval language"
+        },
+        {
+          "rule": "NUM",
+          "pass": true,
+          "detail": "No free-typed numbers in AI-written text"
+        },
+        {
+          "rule": "L7",
+          "pass": true,
+          "detail": "First written message about this car includes the total price; kept 2 years"
+        },
+        {
+          "rule": "L6",
+          "pass": true,
+          "detail": "$27,444 = list $26,995 + doc fee $150 + window etch $299"
+        },
+        {
+          "rule": "L10",
+          "pass": true,
+          "detail": "First message discloses the automated assistant"
+        }
+      ],
+      "priceShown": 27444,
+      "priceSource": "Inventory feed v. 22:20 UTC",
+      "finalText": "This is Lakeside Motors' automated assistant. Hi Marcus, you looked at a 2021 RAV4 with us. A close match is on the lot now: the 2021 Toyota RAV4 XLE, $27,444 plus tax, title and registration. Want to see it this week? Reply STOP to opt out.",
+      "retainUntil": "2028-11-27T22:20:00.000Z"
+    },
+    {
+      "id": "a-seed-008",
+      "at": "2026-11-27T23:46:00.000Z",
+      "contactId": "c-rav4-2",
+      "contactMasked": "Marcus A. · +1 ***-***-7344",
+      "rooftopId": "rt-dal",
+      "vin": "2T3TSTKP3MN244185",
+      "channel": "sms",
+      "result": "sent",
+      "failedRules": [],
+      "checks": [
+        {
+          "rule": "L3",
+          "pass": true,
+          "detail": "Not opted out anywhere in the group"
+        },
+        {
+          "rule": "L2",
+          "pass": true,
+          "detail": "Consent covers sales messages"
+        },
+        {
+          "rule": "L1",
+          "pass": true,
+          "detail": "Written consent on file: Trade-in appraisal form, May 10, 2026"
+        },
+        {
+          "rule": "L4",
+          "pass": true,
+          "detail": "Fri 5:46 PM shopper time is inside 9 AM–8 PM, Mon–Sat"
+        },
+        {
+          "rule": "L5",
+          "pass": true,
+          "detail": "Reply inside an active conversation, not new outreach"
+        },
+        {
+          "rule": "L8",
+          "pass": true,
+          "detail": "Live feed: available (checked 5:46:00 PM)"
+        },
+        {
+          "rule": "L9",
+          "pass": true,
+          "detail": "No payment, APR or approval language"
+        },
+        {
+          "rule": "NUM",
+          "pass": true,
+          "detail": "No free-typed numbers in AI-written text"
+        },
+        {
+          "rule": "L7",
+          "pass": true,
+          "detail": "Total price already given in this thread"
+        },
+        {
+          "rule": "L6",
+          "pass": true,
+          "detail": "$27,444 = list $26,995 + doc fee $150 + window etch $299"
+        }
+      ],
+      "priceShown": 27444,
+      "priceSource": "Inventory feed v. 23:46 UTC",
+      "finalText": "I hear you. The total price is $27,444 plus tax, title and registration. I can't change pricing here, but a sales manager can walk you through it. Want me to have them call you?",
+      "retainUntil": "2028-11-27T23:46:00.000Z"
+    },
+    {
+      "id": "a-seed-009",
+      "at": "2026-11-25T16:40:00.000Z",
+      "contactId": "c-026",
+      "contactMasked": "Yuki J. · +1 ***-***-6047",
+      "rooftopId": "rt-sac",
+      "vin": "4S4AR2Z17LK695552",
+      "channel": "sms",
+      "result": "sent",
+      "failedRules": [],
+      "checks": [
+        {
+          "rule": "L3",
+          "pass": true,
+          "detail": "Not opted out anywhere in the group"
+        },
+        {
+          "rule": "L2",
+          "pass": true,
+          "detail": "Consent covers sales messages"
+        },
+        {
+          "rule": "L1",
+          "pass": true,
+          "detail": "Written consent on file: Trade-in appraisal form, Apr 18, 2025"
+        },
+        {
+          "rule": "L4",
+          "pass": true,
+          "detail": "Wed 9:40 AM shopper time is inside 9 AM–8 PM, Mon–Sat"
+        },
+        {
+          "rule": "L5",
+          "pass": true,
+          "detail": "No marketing message on record"
+        },
+        {
+          "rule": "L8",
+          "pass": true,
+          "detail": "Live feed: available (checked 8:40:00 AM)"
+        },
+        {
+          "rule": "L11",
+          "pass": true,
+          "detail": "Media is of this exact VIN"
+        },
+        {
+          "rule": "L9",
+          "pass": true,
+          "detail": "No payment, APR or approval language"
+        },
+        {
+          "rule": "NUM",
+          "pass": true,
+          "detail": "No free-typed numbers in AI-written text"
+        },
+        {
+          "rule": "L7",
+          "pass": true,
+          "detail": "First written message about this car includes the total price; kept 2 years"
+        },
+        {
+          "rule": "L6",
+          "pass": true,
+          "detail": "$24,080 = list $23,995 + doc fee $85"
+        },
+        {
+          "rule": "L10",
+          "pass": true,
+          "detail": "First message discloses the automated assistant"
+        }
+      ],
+      "priceShown": 24080,
+      "priceSource": "Inventory feed v. 16:40 UTC",
+      "finalText": "This is Lakeside Motors' automated assistant. Hi Yuki, you looked at a 2020 Outback with us. A close match is on the lot now: the 2020 Subaru Outback Premium, $24,080 plus tax, title and registration. Want to see it this week? Reply STOP to opt out.",
+      "retainUntil": "2028-11-25T16:40:00.000Z"
+    },
+    {
+      "id": "a-seed-010",
+      "at": "2026-11-25T18:06:00.000Z",
+      "contactId": "c-026",
+      "contactMasked": "Yuki J. · +1 ***-***-6047",
+      "rooftopId": "rt-sac",
+      "vin": "4S4AR2Z17LK695552",
+      "channel": "sms",
+      "result": "sent",
+      "failedRules": [],
+      "checks": [
+        {
+          "rule": "L3",
+          "pass": true,
+          "detail": "Not opted out anywhere in the group"
+        },
+        {
+          "rule": "L2",
+          "pass": true,
+          "detail": "Consent covers sales messages"
+        },
+        {
+          "rule": "L1",
+          "pass": true,
+          "detail": "Written consent on file: Trade-in appraisal form, Apr 18, 2025"
+        },
+        {
+          "rule": "L4",
+          "pass": true,
+          "detail": "Wed 11:06 AM shopper time is inside 9 AM–8 PM, Mon–Sat"
+        },
+        {
+          "rule": "L5",
+          "pass": true,
+          "detail": "Reply inside an active conversation, not new outreach"
+        },
+        {
+          "rule": "L8",
+          "pass": true,
+          "detail": "Live feed: available (checked 10:06:00 AM)"
+        },
+        {
+          "rule": "L9",
+          "pass": true,
+          "detail": "No payment, APR or approval language"
+        },
+        {
+          "rule": "NUM",
+          "pass": true,
+          "detail": "No free-typed numbers in AI-written text"
+        },
+        {
+          "rule": "L7",
+          "pass": true,
+          "detail": "Total price already given in this thread"
+        }
+      ],
+      "priceShown": null,
+      "priceSource": null,
+      "finalText": "Happy to look at your trade. A manager will reach out to set up a quick appraisal.",
+      "retainUntil": "2028-11-25T18:06:00.000Z"
+    },
+    {
+      "id": "a-seed-011",
+      "at": "2026-11-24T21:00:00.000Z",
+      "contactId": "c-027",
+      "contactMasked": "Yuki T. · +1 ***-***-4871",
+      "rooftopId": "rt-dal",
+      "vin": "1GN20D888MV509943",
+      "channel": "sms",
+      "result": "sent",
+      "failedRules": [],
+      "checks": [
+        {
+          "rule": "L3",
+          "pass": true,
+          "detail": "Not opted out anywhere in the group"
+        },
+        {
+          "rule": "L2",
+          "pass": true,
+          "detail": "Consent covers sales messages"
+        },
+        {
+          "rule": "L1",
+          "pass": true,
+          "detail": "Written consent on file: Website test-drive form, May 19, 2025"
+        },
+        {
+          "rule": "L4",
+          "pass": true,
+          "detail": "Tue 3:00 PM shopper time is inside 9 AM–8 PM, Mon–Sat"
+        },
+        {
+          "rule": "L5",
+          "pass": true,
+          "detail": "No marketing message on record"
+        },
+        {
+          "rule": "L8",
+          "pass": true,
+          "detail": "Live feed: available (checked 3:00:00 PM)"
+        },
+        {
+          "rule": "L11",
+          "pass": true,
+          "detail": "Media is of this exact VIN"
+        },
+        {
+          "rule": "L9",
+          "pass": true,
+          "detail": "No payment, APR or approval language"
+        },
+        {
+          "rule": "NUM",
+          "pass": true,
+          "detail": "No free-typed numbers in AI-written text"
+        },
+        {
+          "rule": "L7",
+          "pass": true,
+          "detail": "First written message about this car includes the total price; kept 2 years"
+        },
+        {
+          "rule": "L6",
+          "pass": true,
+          "detail": "$23,444 = list $22,995 + doc fee $150 + window etch $299"
+        },
+        {
+          "rule": "L10",
+          "pass": true,
+          "detail": "First message discloses the automated assistant"
+        }
+      ],
+      "priceShown": 23444,
+      "priceSource": "Inventory feed v. 21:00 UTC",
+      "finalText": "This is Lakeside Motors' automated assistant. Hi Yuki, you looked at a 2020 Forester with us. A close match is on the lot now: the 2021 Chevrolet Equinox LT, $23,444 plus tax, title and registration. Want to see it this week? Reply STOP to opt out.",
+      "retainUntil": "2028-11-24T21:00:00.000Z"
+    },
+    {
+      "id": "a-seed-012",
+      "at": "2026-11-24T21:23:00.000Z",
+      "contactId": "c-027",
+      "contactMasked": "Yuki T. · +1 ***-***-4871",
+      "rooftopId": "rt-dal",
+      "vin": "",
+      "channel": "sms",
+      "result": "sent",
+      "failedRules": [],
+      "checks": [
+        {
+          "rule": "L3",
+          "pass": true,
+          "detail": "Opted out via \"STOP\"; sending the one confirmation message"
+        }
+      ],
+      "priceShown": null,
+      "priceSource": null,
+      "finalText": "You're unsubscribed from Lakeside Motors marketing messages. No more marketing texts will be sent.",
+      "retainUntil": "2028-11-24T21:23:00.000Z"
+    }
+  ]
 };
