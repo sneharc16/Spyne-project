@@ -3,7 +3,6 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, Moon } from "lucide-react";
-import { PageHeader } from "@/components/common/PageHeader";
 import { Sheet } from "@/components/ui/sheet";
 import { cn } from "@/lib/cn";
 import { money, ymm } from "@/lib/format";
@@ -68,21 +67,15 @@ export function InventoryView() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="Aged-Unit Review"
-        title="Who should buy these cars before you cut?"
-        sub={
-          <>
-            <span className="font-medium text-ink">{inv.rows.length} cars past 30 days</span> · {money(inv.interestPaid)} interest paid ·{" "}
-            <span className="font-medium text-ink">{inv.needDecisionToday} need a decision today</span>
-          </>
-        }
-        actions={
-          <span className="inline-flex items-center gap-1.5 rounded-pill bg-surface px-3 py-2 text-[13px] text-muted border border-line">
-            <Moon size={14} aria-hidden="true" /> Matched at {inv.matchedAtLabel}
-          </span>
-        }
-      />
+      <div className="-mt-3 mb-5 flex flex-col gap-2 md:-mt-5 md:mb-7 md:flex-row md:items-center md:justify-between">
+        <p className="text-muted">
+          <span className="font-medium text-ink">{inv.rows.length} cars past 30 days</span> · {money(inv.interestPaid)} interest paid ·{" "}
+          <span className="font-medium text-ink">{inv.needDecisionToday} need a decision today</span>
+        </p>
+        <span className="inline-flex items-center gap-1.5 self-start rounded-pill border border-line bg-surface px-3 py-2 text-[13px] text-muted">
+          <Moon size={14} aria-hidden="true" /> Matched at {inv.matchedAtLabel}
+        </span>
+      </div>
 
       <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Filter">
@@ -92,7 +85,7 @@ export function InventoryView() {
               <button key={f.id} onClick={() => setFilter(f.id)} aria-pressed={filter === f.id}
                 className={cn("shrink-0 rounded-pill border px-3.5 min-h-[40px] text-[13px] font-medium transition-colors",
                   filter === f.id ? "border-brand bg-brand-soft text-brand" : "border-line bg-surface text-text hover:bg-chip")}>
-                {f.label} <span className="tabular-nums opacity-70">{count}</span>
+                {f.label} <span className="tabular-nums">{count}</span>
               </button>
             );
           })}

@@ -4,7 +4,7 @@ import Link from "next/link";
 // `id` keeps SVG gradient ids unique: mobile and desktop copies are both in the DOM.
 export function Wordmark({ id = "bt" }: { id?: string }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5 min-h-[44px]" aria-label="Baton home">
+    <Link href="/" className="flex items-center gap-2.5 min-h-[44px]">
       <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">

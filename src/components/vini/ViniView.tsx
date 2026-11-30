@@ -2,7 +2,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BadgeDollarSign, Ban, MoonStar, OctagonX, RotateCcw, Send, ShieldCheck } from "lucide-react";
 import { formatInTimeZone } from "date-fns-tz";
-import { PageHeader } from "@/components/common/PageHeader";
 import { CarImage } from "@/components/common/CarImage";
 import { StatusChip } from "@/components/common/Pills";
 import { GuardChecklist } from "@/components/common/GuardChecklist";
@@ -107,8 +106,6 @@ export function ViniView() {
 
   return (
     <>
-      <PageHeader eyebrow="Vini simulator" title="Type as the shopper. Watch the Guard." sub="Vini owns the conversation. Every agent reply is a template filled from real data, then checked by the Compliance Guard before it can leave." />
-
       <div className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)_300px]">
         {/* Lead + car picker */}
         <aside className="card hidden p-2 lg:block" aria-label="Conversations">

@@ -26,9 +26,9 @@ export function ChatBubble({ m, tz, onSelect, selected }: { m: Message; tz: stri
           agent ? "rounded-br-[6px] bg-brand text-white" : "rounded-bl-[6px] bg-surface text-ink border border-line",
           selected && "ring-2 ring-brand/40 ring-offset-2")}
       >
-        {agent && <span className="mb-1 flex items-center gap-1 text-[11px] font-medium text-white/75"><Bot size={12} aria-hidden="true" /> Vini · {m.channel.toUpperCase()}</span>}
+        {agent && <span className="mb-1 flex items-center gap-1 text-[11px] font-medium text-white/90"><Bot size={12} aria-hidden="true" /> Vini · {m.channel.toUpperCase()}</span>}
         <span className="whitespace-pre-wrap">{m.text}</span>
-        <span className={cn("mt-1 block text-[11px]", agent ? "text-white/70" : "text-muted")}>
+        <span className={cn("mt-1 block text-[11px]", agent ? "text-white/90" : "text-muted")}>
           {m.scheduledFor ? `Scheduled · ${formatInTimeZone(new Date(m.scheduledFor), tz, "EEE h:mm a")}` : time}
         </span>
       </button>

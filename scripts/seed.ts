@@ -449,7 +449,8 @@ function render(seed: SeedData): string {
 // Fixed PRNG seed; fictional people; masked contact details on reserved example.* domains.
 import type { SeedData } from "@/lib/types";
 
-export const SEED: SeedData = ${JSON.stringify(seed, null, 2)};
+// A compact JSON string parses faster than an equivalent object literal and keeps the bundle small.
+export const SEED: SeedData = JSON.parse(${JSON.stringify(JSON.stringify(seed))});
 `;
 }
 

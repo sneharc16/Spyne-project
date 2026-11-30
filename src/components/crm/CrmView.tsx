@@ -46,12 +46,7 @@ export function CrmView() {
 
   return (
     <>
-      <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="eyebrow mb-1">BDC rep</p>
-          <h1>Baton lives inside your CRM</h1>
-          <p className="mt-2 max-w-[640px] text-muted">No new dashboard. The panel sits next to the lead you already have open; Accept writes into the CRM&apos;s own task list.</p>
-        </div>
+      <div className="-mt-2 mb-4 flex md:-mt-4 md:justify-end">
         <div className="flex items-center gap-1" role="group" aria-label="Switch lead">
           <Button variant="outline" size="icon" onClick={() => go(-1)} aria-label="Previous lead"><ChevronLeft size={18} /></Button>
           <span className="min-w-[64px] text-center text-[13px] tabular-nums text-muted">Lead {idx % leads.length + 1} / {leads.length}</span>

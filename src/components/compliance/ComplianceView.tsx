@@ -2,7 +2,6 @@
 import { useMemo, useState } from "react";
 import { ChevronDown, Download } from "lucide-react";
 import { formatInTimeZone } from "date-fns-tz";
-import { PageHeader } from "@/components/common/PageHeader";
 import { GuardChecklist, RULE_NAMES } from "@/components/common/GuardChecklist";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -51,19 +50,16 @@ export function ComplianceView() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="Compliance"
-        title="Every send attempt, every check"
-        sub="Kept for two years from the send time (CA CARS Act). Prices shown come only from price tokens resolved against the live inventory feed."
-        actions={tab === "log" ? <Button variant="outline" size="sm" onClick={() => exportCsv(rows)}><Download size={15} aria-hidden="true" /> Export CSV</Button> : undefined}
-      />
-      <div className="mb-4 inline-flex rounded-pill border border-line bg-surface p-1" role="tablist">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="inline-flex rounded-pill border border-line bg-surface p-1" role="tablist">
         {(["log", "ledger"] as const).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
             className={cn("min-h-[40px] rounded-pill px-4 text-[13px] font-medium", tab === t ? "bg-brand text-white" : "text-text")}>
             {t === "log" ? "Guard audit log" : "Consent ledger"}
           </button>
         ))}
+      </div>
+      {tab === "log" && <Button variant="outline" size="sm" onClick={() => exportCsv(rows)}><Download size={15} aria-hidden="true" /> Export CSV</Button>}
       </div>
 
       {tab === "log" ? (
@@ -73,7 +69,7 @@ export function ComplianceView() {
               {RESULTS.map((r) => (
                 <button key={r} onClick={() => setResult(r)} aria-pressed={result === r}
                   className={cn("shrink-0 rounded-pill border px-3.5 min-h-[40px] text-[13px] font-medium capitalize", result === r ? "border-brand bg-brand-soft text-brand" : "border-line bg-surface")}>
-                  {r} <span className="opacity-70 tabular-nums">{counts[r]}</span>
+                  {r} <span className="tabular-nums">{counts[r]}</span>
                 </button>
               ))}
             </div>

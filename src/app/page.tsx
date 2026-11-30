@@ -2,9 +2,11 @@ import Link from "next/link";
 import { ArrowRight, Car, Contact, Receipt } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Ready } from "@/components/common/Ready";
+import { OverviewStats } from "@/components/reports/OverviewStats";
+import { Tour } from "@/components/reports/Tour";
 
-// PRD §11.1 Overview. Step 0 version: hero band, role cards, Spyne fit strip.
-// Seed-driven stat blocks and the guided tour are added in Phase 5.
+// PRD §11.1 Overview: hero band, seed-driven stats, role cards, tour, Spyne fit strip.
 const ROLES = [
   { href: "/inventory", icon: Car, role: "Used-car manager", line: "One call per aging VIN: hold, cut or wholesale, with the math shown." },
   { href: "/crm", icon: Contact, role: "BDC rep", line: "A matched car, a reason and a safe draft, right inside your CRM." },
@@ -31,11 +33,15 @@ export default function OverviewPage() {
           <Link href="/inventory" className={buttonVariants()}>
             Open Aged-Unit Review <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <Link href="/vini" className={buttonVariants({ variant: "outline" })}>
-            See the Guard live
-          </Link>
+          <Ready fallback={null}>
+            <Tour />
+          </Ready>
         </div>
       </section>
+
+      <Ready fallback={<div className="h-[104px] animate-pulse rounded-card bg-chip" />}>
+        <OverviewStats />
+      </Ready>
 
       <section aria-labelledby="roles">
         <h2 id="roles" className="mb-3">Pick your seat</h2>

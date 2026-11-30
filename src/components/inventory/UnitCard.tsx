@@ -16,11 +16,11 @@ export function UnitCard({ row, rooftop, taken, onOpen, onAct }: {
   const { unit, decision, days, matched, engaged } = row;
   return (
     <article className="card overflow-hidden">
-      <button onClick={onOpen} className="flex w-full gap-3 p-3 text-left" aria-label={`Open ${ymm(unit)}`}>
+      <button onClick={onOpen} className="flex w-full gap-3 p-3 text-left">
         <CarImage body={unit.body} colorHex={unit.colorHex} label={unit.media[0]?.label} alt={`${unit.color} ${ymm(unit)}`} className="h-[84px] w-[112px] shrink-0 rounded-[14px]" showLabel={false} />
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="truncate text-[15px] leading-5">{ymm(unit, false)}</h3>
+            <h2 className="truncate text-[15px] leading-5 md:text-[15px]">{ymm(unit, false)}</h2>
             <DaysBadge days={days} className="shrink-0" />
           </div>
           <p className="truncate text-[13px] text-muted">{unit.trim} · {rooftop.city}</p>

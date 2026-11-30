@@ -10,7 +10,8 @@ export function Ready({ children, fallback }: { children: React.ReactNode; fallb
 
 export function Skeleton() {
   return (
-    <div className="flex flex-col gap-3" aria-busy="true" aria-label="Loading">
+    // Viewport-tall so the footer is already below the fold: swapping in content causes no layout shift.
+    <div className="flex min-h-[100dvh] flex-col gap-3" aria-busy="true" aria-label="Loading">
       <div className="h-8 w-2/3 animate-pulse rounded-card bg-chip" />
       <div className="h-4 w-1/2 animate-pulse rounded-card bg-chip" />
       <div className="mt-2 grid gap-3 md:grid-cols-3">
