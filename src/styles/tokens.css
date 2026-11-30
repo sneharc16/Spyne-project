@@ -13,6 +13,7 @@
   --accent: #6e1db9;         /* extracted: secondary pill CTA rgb(110,29,185) */
   --info: #3b5afb;           /* extracted: feature pill text rgb(59,90,251) */
   --info-soft: #dee0ff;      /* extracted: feature pill bg rgb(222,224,255) */
+  --info-strong: #2440c8;    /* derived: --info darkened for small text on --info-soft (WCAG AA 4.5:1; extracted pair is 4.0:1) */
   --ink: #111111;            /* extracted: h2 #000 / body rgba(17,17,17); softened to near-black */
   --ink-hero: #383737;       /* extracted: hero h1 rgb(56,55,55) */
   --text: rgba(17, 17, 17, 0.72); /* extracted: paragraph rgba(17,17,17,.698) */

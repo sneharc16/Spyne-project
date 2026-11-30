@@ -1,4 +1,4 @@
-import { Car, Contact, MessageSquareText, ShieldCheck, Receipt, Calculator, LayoutGrid, Gavel, type LucideIcon } from "lucide-react";
+import { Car, Contact, MessageSquareText, ShieldCheck, Receipt, Calculator, LayoutGrid, Gavel, FileUp, type LucideIcon } from "lucide-react";
 
 export type NavItem = { href: string; label: string; icon: LucideIcon };
 
@@ -12,6 +12,7 @@ export const PRIMARY_NAV: NavItem[] = [
 
 export const MORE_NAV: NavItem[] = [
   { href: "/sourcing", label: "Sourcing", icon: Gavel },
+  { href: "/onboard", label: "Your data", icon: FileUp },
   { href: "/receipt", label: "Weekly Receipt", icon: Receipt },
   { href: "/economics", label: "Economics", icon: Calculator },
   { href: "/", label: "Overview", icon: LayoutGrid },

@@ -8,7 +8,7 @@ const config: Config = {
       colors: {
         brand: { DEFAULT: "var(--brand)", strong: "var(--brand-strong)", soft: "var(--brand-soft)", tint: "var(--brand-tint)" },
         accent: "var(--accent)",
-        info: { DEFAULT: "var(--info)", soft: "var(--info-soft)" },
+        info: { DEFAULT: "var(--info)", soft: "var(--info-soft)", strong: "var(--info-strong)" },
         ink: { DEFAULT: "var(--ink)", hero: "var(--ink-hero)" },
         text: "var(--text)",
         muted: "var(--muted)",

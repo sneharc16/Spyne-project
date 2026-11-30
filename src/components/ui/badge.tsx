@@ -10,7 +10,7 @@ export const badgeVariants = cva(
       tone: {
         neutral: "bg-chip text-ink",
         brand: "bg-brand-soft text-brand",
-        info: "bg-info-soft text-info",
+        info: "bg-info-soft text-info-strong",
         success: "bg-success-soft text-[#067647]",
         warning: "bg-warning-soft text-[#b54708]",
         danger: "bg-danger-soft text-[#b42318]",

@@ -45,7 +45,6 @@ export function ReceiptView() {
 
   return (
     <div className="mx-auto max-w-[680px]">
-      <p className="eyebrow mb-2">GM · Weekly Receipt (email preview)</p>
       <article className="card overflow-hidden" aria-label="Weekly receipt email">
         <header className="border-b border-line bg-[#fafafa] px-4 py-3 text-[13px] md:px-6">
           <p><span className="text-muted">From:</span> Baton for Vini &lt;receipts@baton.example&gt;</p>

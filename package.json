@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "seed": "tsx scripts/seed.ts",
-    "extract-style": "node scripts/extract-spyne-style.mjs"
+    "extract-style": "node scripts/extract-spyne-style.mjs",
+    "samples": "tsx scripts/samples.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",
