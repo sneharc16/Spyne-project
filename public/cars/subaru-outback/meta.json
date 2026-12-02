@@ -1,0 +1,24 @@
+[
+  {
+    "src": "/cars/subaru-outback/1.webp",
+    "width": 1600,
+    "height": 854,
+    "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JQBdgA9XRqpNqXWGNCTzAAAD+0Ffp0JcpI7/Z7wwD7D5DeT1cKjPXKc9O32TDg9lH9cX0Un/ZYTIMqhJPLxbPPCItb8pSl7FI1co5C6IhYibUhlyHNB/mFvVrQ2HbCOxp1Fz/Lnvpa9jjqAA=",
+    "author": "Kevauto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Subaru_Outback_AWD,_front.jpg",
+    "title": "2020 Subaru Outback AWD, front.jpg"
+  },
+  {
+    "src": "/cars/subaru-outback/2.webp",
+    "width": 1600,
+    "height": 793,
+    "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACQAwCdASoUAAoAPu1iqk2ppaQiMAgBMB2JZwAAWj+/HABVR9uAAP66LN7RmCdMRr33nXUudKTN3J+6URHeM9DgP9C3v/fGhq5Xdxe9J7+0VP9H8J0yDTo6qDdg56+Jt1DgAA==",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_Subaru_Outback_SE_Premium_Symmetrical_CVT_2.5_Front.jpg",
+    "title": "2018 Subaru Outback SE Premium Symmetrical CVT 2.5 Front.jpg"
+  }
+]

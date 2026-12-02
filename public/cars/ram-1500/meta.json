@@ -1,0 +1,24 @@
+[
+  {
+    "src": "/cars/ram-1500/1.webp",
+    "width": 1600,
+    "height": 1200,
+    "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JZQDH5YvMnMekfhsaSRRoHyAA/gC4KhYltzPVAWB46FB3SfERpal1IRvhKC+eeF2lopUkWueQ94dSfQ0BDY8qGYBKefmX9aVUWgP7pQ3O3+De7pgSfIAG/IHYaRzNtRNm3hKgAAA=",
+    "author": "Ethan Llamas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ram_1500_5.7_Hemi_Laramie_2021.jpg",
+    "title": "Ram 1500 5.7 Hemi Laramie 2021.jpg"
+  },
+  {
+    "src": "/cars/ram-1500/2.webp",
+    "width": 1600,
+    "height": 1145,
+    "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JZQDCgCHaiaLal56sswoAAP4HlHF4HhiRD+yhk2swaS1yK8XReN0K0bYbCYZWPRUQ0+Ud5vsJOgjqRLgka5CskpY5ikujt8UbjvZZXtXJgeqlTv+jGID06N+0V9+f8/+j3jyAAAA=",
+    "author": "crash71100",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:RAM_1500_2021.jpg",
+    "title": "RAM 1500 2021.jpg"
+  }
+]
