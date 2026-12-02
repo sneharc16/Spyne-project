@@ -1,0 +1,24 @@
+[
+  {
+    "src": "/cars/chevrolet-tahoe/1.webp",
+    "width": 1600,
+    "height": 975,
+    "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoUAAwAPu1iqU2ppaOiMAgBMB2JYwCdL1yBvWynzdE9XASlsAAA/j4BBkodzT3fsLeL4+NHuYBPwLVyTNGDhwPbOXZH1eiE/z0tIZ0cqDO1oNa/e9fVW24Ud90QFblJkOPJafMjrl2QR9Q9vX5jX69WgJv8tlbnw5JkKF79kcsllE+j9LgAAA==",
+    "author": "Kevauto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Tahoe_RST,_front_3.7.22.jpg",
+    "title": "2022 Chevrolet Tahoe RST, front 3.7.22.jpg"
+  },
+  {
+    "src": "/cars/chevrolet-tahoe/2.webp",
+    "width": 1600,
+    "height": 972,
+    "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBACdASoUAAwAPu1iqU2ppaOiMAgBMB2JZQAAXn3o/cKQ59xWxZ8EgAD+QpOozkX9NjwYSK9VvCVLu7TGQDbTu3MyGE6hGltQ22Wie6S3MdPxyuMF2ySZWvFBwa3hpE6m88LZV0eT3iNtgqH993lSvnb9Qx+sKLXEl7+FvGAdxnY9I8MPZasuwAA=",
+    "author": "Kevauto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Tahoe_RST,_rear_3.7.22.jpg",
+    "title": "2022 Chevrolet Tahoe RST, rear 3.7.22.jpg"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "src": "/cars/ford-explorer/1.webp",
+    "width": 1600,
+    "height": 1018,
+    "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZQC7ACIaz7OvupqFp/YAAP5fTXCtR+x1LGE8siq9S9FJu2AqCcNxGk1auBI7nKc74PLTWqolzSzUt0iclEOuAX+/9GR3y5w7qCM9cMmKyCA1kgAAAA==",
+    "author": "Charles from Port Chester, New York",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ford_Explorer_ST_3.0_EcoBoost_PHEV_(2021)_(52919987424).jpg",
+    "title": "Ford Explorer ST 3.0 EcoBoost PHEV (2021) (52919987424).jpg"
+  },
+  {
+    "src": "/cars/ford-explorer/2.webp",
+    "width": 1600,
+    "height": 1200,
+    "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JQBOgBH6vg5us3fD0wQM/oAD7pelWvrUnLxWcFrE3HYq6VyqPkeW6K71SlbS/cg7vCrDxrPWNUE3zyhjdmkslUQCQcMsTsl+zOYFggeG9rFWKYddj7vKOBFF50CBUG3mphDDuO0rkd7gA",
+    "author": "Ssu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Ford_Explorer_hybrid.jpg",
+    "title": "2021 Ford Explorer hybrid.jpg"
+  }
+]
