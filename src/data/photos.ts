@@ -177,17 +177,6 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
     {
       "src": "/cars/ford-explorer/1.webp",
       "width": 1600,
-      "height": 1018,
-      "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZQC7ACIaz7OvupqFp/YAAP5fTXCtR+x1LGE8siq9S9FJu2AqCcNxGk1auBI7nKc74PLTWqolzSzUt0iclEOuAX+/9GR3y5w7qCM9cMmKyCA1kgAAAA==",
-      "author": "Charles from Port Chester, New York",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ford_Explorer_ST_3.0_EcoBoost_PHEV_(2021)_(52919987424).jpg",
-      "title": "Ford Explorer ST 3.0 EcoBoost PHEV (2021) (52919987424).jpg"
-    },
-    {
-      "src": "/cars/ford-explorer/2.webp",
-      "width": 1600,
       "height": 1200,
       "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JQBOgBH6vg5us3fD0wQM/oAD7pelWvrUnLxWcFrE3HYq6VyqPkeW6K71SlbS/cg7vCrDxrPWNUE3zyhjdmkslUQCQcMsTsl+zOYFggeG9rFWKYddj7vKOBFF50CBUG3mphDDuO0rkd7gA",
       "author": "Ssu",
@@ -285,12 +274,12 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
       "src": "/cars/honda-accord/2.webp",
       "width": 1600,
       "height": 1200,
-      "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JYwDG9B6S4fad283qYx/7+BwA/rttkmHHba3TzDYNk+PfgG0wObPS+LSr97rkw7YucpXB3csjhaelkM9cZhk/msAp0Lzn7AXwPqGdLkKFzUqr6vLjBavFrAvpEc3cEIK5itkqCdQAAA==",
+      "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JZwC2yYyK5L7YIim+dFFKQAAA/snqBPlssW14g/IDaSH5czOY7h4WWyV2razc+GE6o75HQqvtHB9MtmkbiM+g8Mweqk/FybEmNoYIDtpYXVsEm28BMVkhrNKCsGMJhtW2Pv/DB2hvfnKOAH5TwKdelrQKWS69XkdAAA==",
       "author": "Bindydad123",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Honda_Accord_1.5_TC-P_02.jpg",
-      "title": "2020 Honda Accord 1.5 TC-P 02.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Honda_Accord_1.5_TC-P_01.jpg",
+      "title": "2020 Honda Accord 1.5 TC-P 01.jpg"
     }
   ],
   "Honda|CR-V": [
@@ -357,12 +346,12 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
       "src": "/cars/honda-pilot/2.webp",
       "width": 1600,
       "height": 900,
-      "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoUAAsAPu1iqk2ppaQiMAgBMB2JQBOgBFUvQh0q52SxGWHoAAD+zFkFdS+bqjXak55Ji625FT8byOPbjtyG+JxxBKgIrgCncicDaoM4rfBwFrsFm8puu85m6r7B7mF54Ejaouz+vruEIsVD3pf8RtCDf34Xwy0tHAAAAA==",
+      "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoUAAsAPu1iqU2ppaQiMAgBMB2JQBOmUDX/wFbEXRqwq4dIDFMAAP24zRlMm5zqBJaq5h++nwECTPt+nXO6gDz+sWumCbdK1WDvmFWVVSng6ZWNyF9Fbrrn+qTgu/USCZZDQIL8dV4LmPAvwCt5WxUWtGTI73dQD5FcEynTAAA=",
       "author": "Ethan Llamas",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Pilot_YF1_FL_EX_4WD_Steel_Blue_Metallic_01.jpg",
-      "title": "Honda Pilot YF1 FL EX 4WD Steel Blue Metallic 01.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Pilot_YF1_FL_EX_4WD_Steel_Blue_Metallic_02.jpg",
+      "title": "Honda Pilot YF1 FL EX 4WD Steel Blue Metallic 02.jpg"
     }
   ],
   "Hyundai|Elantra": [
@@ -417,17 +406,6 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
     {
       "src": "/cars/hyundai-santa-fe/1.webp",
       "width": 1600,
-      "height": 918,
-      "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACwAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JZwAAWMnk0S5JA7HwAAD9eKgNu8CKzHUzhytnoKbYbsGBFX6h6K8/pAo6Jy68LTMpAkQmo5S6owhgVN/2gLFEvYUGMCqdV3zh3Re0SqK5rDQSIBD9eVI57A8AAA==",
-      "author": "Mr.choppers",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_Calligraphy_AWD_in_Rockwood_Green_Pearl,_front_right.jpg",
-      "title": "2024 Hyundai Santa Fe Calligraphy AWD in Rockwood Green Pearl, front right.jpg"
-    },
-    {
-      "src": "/cars/hyundai-santa-fe/2.webp",
-      "width": 1600,
       "height": 1067,
       "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JZwDE2B9CEHyzr3OlUFYxMADiUA50HEC9ywooeQJ4eHkSyer4waWUNn5bzHSDm2Na/FjHrEaZIPWUldNJdrMmGfcOJE+PPgZyb6HalKmEUyh7LpSCIRdwSPdHFQarabLXRIMAAAA=",
       "author": "Gold Pony",
@@ -435,6 +413,17 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Santa_Fe_SEL_(United_States)_front_view_02.png",
       "title": "2021 Hyundai Santa Fe SEL (United States) front view 02.png"
+    },
+    {
+      "src": "/cars/hyundai-santa-fe/2.webp",
+      "width": 1600,
+      "height": 1200,
+      "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JZQC7AYw6tSdNU0t2YJFbYAD7odw4VInSO0cPs/qZ4exdrut2FJLPIb9dKor9FK/EzmhzRQZPG7N0ZAG0jZsypvuYwWsRe0q6I59A42+h4Eayu/JQ9pgQPda+B8/34H+eahY9OioPU9JpRkAnBeMvPR1PmgAA",
+      "author": "Ethan Llamas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_2.5_GLS_AWD_in_Creamy_Pearl_White,_front_left,_05-18-2024.jpg",
+      "title": "2024 Hyundai Santa Fe 2.5 GLS AWD in Creamy Pearl White, front left, 05-18-2024.jpg"
     }
   ],
   "Hyundai|Tucson": [
@@ -548,13 +537,13 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
     {
       "src": "/cars/kia-sorento/2.webp",
       "width": 1600,
-      "height": 950,
-      "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwAwCdASoUAAwAPu1kqU2ppaOiMAgBMB2JYwC/OBWq1REZ98gA/swfRDNKJS+4CxhZChCqynoXhPP7yvnH71ggy5adfgN2P5CPpDnR509JpxnMTVueKOyi6LYS2uWK1gAAAA==",
-      "author": "Charles from Port Chester, New York",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kia_Sorento_2.5_LX_(2022)_(52721423662).jpg",
-      "title": "Kia Sorento 2.5 LX (2022) (52721423662).jpg"
+      "height": 1200,
+      "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoUAA8APu1iqU2ppaQiMAgBMB2JZQC/OCLZcTkLshXuZNd3QgAA/psFJLBBRKE0nicyDqLFE/Vav9RngtHIidOHtCjOuLbd6jZNwr5gKPpGiPwcktwAFDzLRHMIe/xPQ/9A0TPgAAA=",
+      "author": "Alandislands",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:KIA_Sorento_2022_test_drive_car,_Forsage_car_showroom,_Saint_Petersburg_November_2022.jpg",
+      "title": "KIA Sorento 2022 test drive car, Forsage car showroom, Saint Petersburg November 2022.jpg"
     }
   ],
   "Kia|Sportage": [
@@ -693,12 +682,12 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
       "src": "/cars/nissan-370z/2.webp",
       "width": 1600,
       "height": 1067,
-      "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JagC2yB6Uz5FC45tWIscAAP7cuGWRd7NgXGZRm93DgilDCz2NAV/JzPkpyG7BIEaImmGhirKzsZ60fKxYot4mxkv1qu57J7POg0o3lFEzbd8XRVGoBQ3YbgxANWDqAAA=",
+      "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoUAA0APu1kqU2ppaOiMAgBMB2JYwCsMoGv/gQCidPL7ZyAm0ioAOIycBm7HvjFEmB5uL5XY14cdVKHYkknqJ8Gb8Fg4nJdIK9FzeICu6hfrHfcIFHEusoBego2q+hDU2YdfaWVN2n2Lfih8QkHjgerQAA=",
       "author": "Greg Gjerdingen from Willmar, USA",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Nissan_370Z_(32470111426).jpg",
-      "title": "2014 Nissan 370Z (32470111426).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Nissan_370Z_(32132054650).jpg",
+      "title": "2014 Nissan 370Z (32132054650).jpg"
     }
   ],
   "Nissan|Altima": [
@@ -897,17 +886,6 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
     {
       "src": "/cars/toyota-4runner/1.webp",
       "width": 1600,
-      "height": 928,
-      "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JZwC/OYwwrQBPg1Kcl0AA9qYYNaPUwnzmzpB/4DLZLecglDkMNaJtd+7E6epw+HjvXnQlJEVW1GxD0o7JIvUPTMkl65eBUw6rPdSLI8FSyeHh1akZnULuIkT5yp8uitAsaFf4g6NxWD1MAAA=",
-      "author": "Kevauto",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Toyota_4Runner_Limited_4.0L_front_(2)_4.20.19.jpg",
-      "title": "2014 Toyota 4Runner Limited 4.0L front (2) 4.20.19.jpg"
-    },
-    {
-      "src": "/cars/toyota-4runner/2.webp",
-      "width": 1600,
       "height": 898,
       "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JZwDH5CDTbFGrt3H9DAAA/ZUbr6kFKK9ND4tIQi61p2+/eSqVnB1p5M84sa9zhufKhNZPf4VNJi9++BU4hQrkdi09AhCM9L4RQjhpNntO8PE+9yBQzK6dqBQZvA6xinupuOM9wAA=",
       "author": "Kevauto",
@@ -915,6 +893,17 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Toyota_4Runner_Limited_4.0L_front_4.20.19.jpg",
       "title": "2014 Toyota 4Runner Limited 4.0L front 4.20.19.jpg"
+    },
+    {
+      "src": "/cars/toyota-4runner/2.webp",
+      "width": 1600,
+      "height": 908,
+      "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JZwAAUQUuKw+Vr2zryrAA/tt6A6zY5TjOA7AFidnIHChRM03yXcMWpq/tPKluVG39/cBl5QaUzDyJmBys9NwdAr71M1Ad+RcmeJ68ZqjFw22mtjOnwWAup61Fvhv3B4AAAA==",
+      "author": "Kevauto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Toyota_4Runner_SR5_4.0L_front_6.16.19.jpg",
+      "title": "2019 Toyota 4Runner SR5 4.0L front 6.16.19.jpg"
     }
   ],
   "Toyota|Camry": [
@@ -965,30 +954,7 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
       "title": "2022 Toyota Highlander XSE AWD in Celestial Silver Metallic, Front Right, 01-21-2023.jpg"
     }
   ],
-  "Toyota|Prius": [
-    {
-      "src": "/cars/toyota-prius/1.webp",
-      "width": 1600,
-      "height": 1067,
-      "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZQCdAA2O861b3DonMAD6RxDFkioOqPTHh75V7jrhcL/TGkx7267/4sJkHV3KMyPzjmVRbVVoFVoIO5pdPb9LjcOeIgAXWA+FUGPtALOonbn9MaJvb73ueNjCGHkIN4p4uVVjcq+JAAAA",
-      "author": "Mariordo (Mario Roberto Durán Ortiz)",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fascia_Toyota_Prius_XW20_CRI_09_2021_0779.jpg",
-      "title": "Fascia Toyota Prius XW20 CRI 09 2021 0779.jpg"
-    },
-    {
-      "src": "/cars/toyota-prius/2.webp",
-      "width": 1600,
-      "height": 1200,
-      "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JYwDG9BuwuVSasTptXpQAAP7N2qTR6YfvuqHk4boWV2XnfQVzBd8CUDMcyYcsVlu/FMcCcrX6wJU5h8JUMTD1T0JXYDnbkIFvb0O1RDn9JNCt4yeAllwHBfTTlu+PXWDtfASjKIrQHirL/Kh18ioAAAA=",
-      "author": "Tokumeigakarinoaoshima",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Auto_Messe_2019_(337)_-_Toyota_PRIUS_A_(DAA-ZVW51-AHXGB).jpg",
-      "title": "Osaka Auto Messe 2019 (337) - Toyota PRIUS A (DAA-ZVW51-AHXGB).jpg"
-    }
-  ],
+  "Toyota|Prius": [],
   "Toyota|RAV4": [
     {
       "src": "/cars/toyota-rav4/1.webp",
@@ -1017,24 +983,24 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
     {
       "src": "/cars/toyota-tacoma/1.webp",
       "width": 1600,
-      "height": 995,
-      "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwBACdASoUAAwAPu1iqU2ppaOiMAgBMB2JQBOiP/wG3H807LFBfp6+XdRPwAD+RR8TSQT6SHS8xn1HlBy9Rh3wEFcNxxWnPznWb151k7IrDWGpHtObg06bU/HQT625pMvgj6GQMZocgAgQ9h6czE7ZsLlUKYvqkPwG8IEP+pgAAA==",
-      "author": "Throwawayacc222",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Toyota_Tacoma_TRD_Off_Road_black_rear.jpg",
-      "title": "2024 Toyota Tacoma TRD Off Road black rear.jpg"
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAA0APu1kqU2ppaOiMAgBMB2JaQAAW9SR07PLejwPdgAA/sS/2hVqO1oI2UKtuavnxLPk221mz64Fb8d7uMF8UE88sY0CdYktn7axqBAAAA==",
+      "author": "Noah Wulf",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Second_Gen_Toyota_Tacoma_on_Snowy_Mountain_-_2019.jpg",
+      "title": "Second Gen Toyota Tacoma on Snowy Mountain - 2019.jpg"
     },
     {
       "src": "/cars/toyota-tacoma/2.webp",
       "width": 1600,
-      "height": 992,
-      "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoUAAwAPu1iqU2ppaQiMAgBMB2JZQCAAAa1cGOzeB2TFGpAAP6yMqXGzpyuWhBWZlI+8yMTNUd/IEv6ZnMrvQMcK8kNx0xyiK/PKhKZWCG4ywcCmEOHtfhlx5/k/gIdZAKdOYJBfKytKpzWB2iTcqPZ+Gx8CP52uEW5tm5VvReUAAAA",
-      "author": "Bull-Doser",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Toyota_Tacoma_de_4_portes_au_SIAM_2020.jpg",
-      "title": "2020 Toyota Tacoma de 4 portes au SIAM 2020.jpg"
+      "height": 1029,
+      "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JZQC7AYwSqHAAurE2O39SNxAA+6Rn/OD8sUSt5HJMEnPCt14dpUHgOBQ24cLTpWqPDzAu7xGuzdJFx8dcA9jA6zAGCKtPSg5+Mxp7kaat/43zvkLfQ7/5QD1E8C6tA+cQMq9nhZYxrWWuxGZMV/rvWAA=",
+      "author": "TaurusEmerald",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Tacoma_Sonoma_2024.jpg",
+      "title": "Toyota Tacoma Sonoma 2024.jpg"
     }
   ]
 };

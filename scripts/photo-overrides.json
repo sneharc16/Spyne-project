@@ -9,7 +9,21 @@
     "2024 Hyundai Santa Fe Calligraphy AWD in Rockwood Green Pearl, front right.jpg",
     "Fascia Toyota Prius XW20 CRI 09 2021 0779.jpg",
     "2024 Toyota Tacoma TRD Off Road black rear.jpg",
-    "2014 Toyota 4Runner Limited 4.0L front (2) 4.20.19.jpg"
+    "2014 Toyota 4Runner Limited 4.0L front (2) 4.20.19.jpg",
+    "2020 Honda Accord 1.5 TC-P 01.jpg",
+    "Honda Pilot YF1 FL EX 4WD Steel Blue Metallic 02.jpg"
   ],
-  "prefer": {}
+  "prefer": {},
+  "queries": {
+    "Toyota|Prius": [
+      "2019 Toyota Prius",
+      "2018 Toyota Prius",
+      "2017 Toyota Prius"
+    ],
+    "Toyota|Tacoma": [
+      "2020 Toyota Tacoma",
+      "2019 Toyota Tacoma",
+      "2021 Toyota Tacoma"
+    ]
+  }
 }

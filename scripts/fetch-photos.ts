@@ -32,7 +32,7 @@ export const MODELS: [string, string, number, number][] = [
 
 const ALLOWED_LICENSE = /^(CC0|Public domain|PD.*|CC BY(-SA)? \d\.\d.*|CC BY(-SA)? \d\.\d)$/i;
 // Whole words only: a bare "toy" used to reject every "Toyota".
-const REJECT = /\b(engine|interior|dashboard|dash|cockpit|seats?|trunk|boot|wheels?|tires?|tyres?|badge|emblem|logo|crash|wreck|accident|police|taxi|cab|medallion|rally|race|racing|nascar|concept|prototype|museum|show|salon|expo|iaa|nyias|laias|siam|messe|fascia|giro|ambulance|fire|military|modified|tuned|lifted|drift|parade|toy|diecast|scale|lego|camo|camouflage|factory|assembly|interieur|innenraum|motor|gearbox|key|screen|display|night)\b|production line/i;
+const REJECT = /\b(engine|interior|dashboard|dash|cockpit|seats?|trunk|boot|wheels?|tires?|tyres?|badge|emblem|logo|crash|wreck|accident|police|taxi|cab|medallion|rally|race|racing|nascar|concept|prototype|museum|show|salon|expo|iaa|nyias|laias|siam|messe|fascia|giro|first gen|second gen|1st gen|2nd gen|3rd gen|ambulance|fire|military|modified|tuned|lifted|drift|parade|toy|diecast|scale|lego|camo|camouflage|factory|assembly|interieur|innenraum|motor|gearbox|key|screen|display|night)\b|production line/i;
 // Performance / special trims misrepresent an ordinary used car of the model.
 const SPECIAL_TRIM = /(type[ _-]?r\b|elantra n\b|\bn line\b|x3 m\b|m competition|raptor|trd pro|\btrx\b|\bsrt\b|trackhawk|shelby|nismo|diplomatic)/i;
 const HTML = /<[^>]+>/g;
@@ -94,7 +94,9 @@ function score(c: Candidate, make: string, model: string, y0: number, y1: number
   const undated = t.replace(/\b\d{1,2}[-./]\d{1,2}[-./](19|20)?\d{2}\b/g, " ").replace(/\b(19|20)\d{2}[-./]\d{1,2}[-./]\d{1,2}\b/g, " ");
   const lead = undated.match(/^\s*((?:19|20)\d{2})\b/);
   const years = lead ? [Number(lead[1])] : (undated.match(/\b(19|20)\d{2}\b/g) ?? []).map(Number);
-  if (lead && (years[0]! < y0 - 1 || years[0]! > y1 + 1)) return -99; // wrong generation
+  // Every photo must state a model year inside the generation the app shows (no slack): undated or
+  // out-of-range shots kept slipping in as the wrong generation (2024 Santa Fe, first-gen Pilot).
+  if (years.length === 0 || years.some((y) => y < y0 || y > y1)) return -99;
   if (years.some((y) => y >= y0 - 1 && y <= y1 + 1)) s += 4;
   if (years.length && years.every((y) => y < y0 - 2 || y > y1 + 2)) s -= 8;
   if (years.length === 0) s -= 2; // unknown year: usable, but ranked below dated shots
@@ -113,7 +115,7 @@ export interface PhotoMeta { src: string; width: number; height: number; blur: s
 
 async function main() {
   const overridesPath = path.join(ROOT, "scripts/photo-overrides.json");
-  const overrides: { exclude: string[]; prefer: Record<string, string[]> } = existsSync(overridesPath)
+  const overrides: { exclude: string[]; prefer: Record<string, string[]>; queries?: Record<string, string[]> } = existsSync(overridesPath)
     ? JSON.parse(readFileSync(overridesPath, "utf8")) : { exclude: [], prefer: {} };
   const result: Record<string, PhotoMeta[]> = {};
   for (const [make, model, y0, y1] of MODELS) {
@@ -127,7 +129,9 @@ async function main() {
       continue;
     }
     const seen = new Map<string, Candidate>();
-    for (const q of [`"${make} ${model}" ${mid} filetype:bitmap`, `"${make} ${model}" filetype:bitmap`]) {
+    // Extra, human-chosen queries come first for models where the generic search finds little.
+    const extra = (overrides.queries?.[key] ?? []).map((q) => `${q} filetype:bitmap`);
+    for (const q of [...extra, `"${make} ${model}" ${mid} filetype:bitmap`, `"${make} ${model}" filetype:bitmap`]) {
       for (const c of await search(q)) if (!seen.has(c.title)) seen.set(c.title, c);
       await sleep(1500);
     }
