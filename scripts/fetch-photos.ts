@@ -32,6 +32,8 @@ export const MODELS: [string, string, number, number][] = [
 
 const ALLOWED_LICENSE = /^(CC0|Public domain|PD.*|CC BY(-SA)? \d\.\d.*|CC BY(-SA)? \d\.\d)$/i;
 const REJECT = /(engine|interior|dashboard|dash|cockpit|seat|trunk|boot|wheel|tire|tyre|badge|emblem|logo|crash|wreck|accident|police|taxi|rally|race|racing|nascar|concept|prototype|museum|show|salon|expo|iaa|giro|ambulance|fire|military|modified|tuned|lifted|drift|parade|toy|diecast|scale|lego|camo|camouflage|production line|factory|assembly|interieur|innenraum|motor|gearbox|key|screen|display|night)/i;
+// Performance / special trims misrepresent an ordinary used car of the model.
+const SPECIAL_TRIM = /(type[ _-]?r\b|elantra n\b|\bn line\b|x3 m\b|m competition|raptor|trd pro|\bsrt\b|trackhawk|shelby|nismo|diplomatic)/i;
 const HTML = /<[^>]+>/g;
 
 interface Candidate { title: string; width: number; height: number; thumb: string; thumbW: number; thumbH: number; license: string; licenseUrl: string; author: string; source: string; score: number }
@@ -39,7 +41,16 @@ interface Candidate { title: string; width: number; height: number; thumb: strin
 /** Polite GET: Wikimedia rate-limits bursts, so back off on 429/503 (honouring Retry-After). */
 async function politeFetch(url: string): Promise<Response> {
   for (let attempt = 0; attempt < 6; attempt++) {
-    const res = await fetch(url, { headers: { "User-Agent": UA } });
+    let res: Response;
+    try {
+      res = await fetch(url, { headers: { "User-Agent": UA } });
+    } catch (e) {
+      // Dropped connections (ECONNRESET etc.) happen on long runs: back off and retry.
+      const wait = 5000 * 2 ** attempt;
+      console.warn(`  network error (${(e as Error).message}), retrying in ${Math.round(wait / 1000)}s`);
+      await sleep(wait);
+      continue;
+    }
     if (res.status !== 429 && res.status !== 503) return res;
     const wait = Number(res.headers.get("retry-after")) * 1000 || 5000 * 2 ** attempt;
     console.warn(`  ${res.status}, waiting ${Math.round(wait / 1000)}s`);
@@ -73,7 +84,7 @@ async function search(q: string): Promise<Candidate[]> {
 function score(c: Candidate, make: string, model: string, y0: number, y1: number): number {
   const t = c.title;
   const ratio = c.width / c.height;
-  if (REJECT.test(t) || ratio < 1.25 || ratio > 2.4 || c.width < 1600 || c.width > 8000) return -99;
+  if (REJECT.test(t) || SPECIAL_TRIM.test(t) || ratio < 1.25 || ratio > 2.4 || c.width < 1600 || c.width > 8000) return -99;
   const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
   if (!norm(t).includes(norm(model))) return -99;
   let s = 0;
@@ -107,6 +118,13 @@ async function main() {
   for (const [make, model, y0, y1] of MODELS) {
     const key = `${make}|${model}`;
     const mid = Math.round((y0 + y1) / 2);
+    // Resumable: each model's metadata is saved as soon as it's done; reruns skip finished models.
+    const metaPath = path.join(ROOT, "public/cars", slug(key), "meta.json");
+    if (existsSync(metaPath) && !process.argv.includes("--force")) {
+      result[key] = JSON.parse(readFileSync(metaPath, "utf8")) as PhotoMeta[];
+      console.log(`${key.padEnd(26)} cached · ${result[key]!.length}`);
+      continue;
+    }
     const seen = new Map<string, Candidate>();
     for (const q of [`"${make} ${model}" ${mid} filetype:bitmap`, `"${make} ${model}" filetype:bitmap`]) {
       for (const c of await search(q)) if (!seen.has(c.title)) seen.set(c.title, c);
@@ -138,6 +156,7 @@ async function main() {
       });
       await sleep(1000);
     }
+    writeFileSync(metaPath, JSON.stringify(result[key], null, 2));
     console.log(`${key.padEnd(26)} ${picks.length} · ${picks.map((p) => `[${p.score}] ${p.title.slice(0, 60)}`).join("  ||  ") || "NONE"}`);
   }
 
