@@ -8,16 +8,18 @@ export function ChatBubble({ m, tz, onSelect, selected }: { m: Message; tz: stri
   const time = formatInTimeZone(new Date(m.createdAt), tz, "EEE h:mm a");
   if (m.direction === "system") {
     return (
-      <div className={cn("mx-auto flex max-w-[92%] items-start gap-2 rounded-card px-3 py-2 text-[12.5px] leading-5",
+      <div className={cn("anim-pop mx-auto flex max-w-[92%] items-start gap-2 rounded-card px-3 py-2 text-[12.5px] leading-5",
         m.tone === "block" ? "bg-danger-soft text-[#b42318]" : m.tone === "queue" ? "bg-warning-soft text-[#b54708]" : "bg-chip text-muted")} role="note">
-        {m.tone === "queue" ? <Clock size={14} className="mt-0.5 shrink-0" aria-hidden="true" /> : <ShieldAlert size={14} className="mt-0.5 shrink-0" aria-hidden="true" />}
+        {m.tone === "queue"
+          ? <Clock size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
+          : <span className={cn("inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-pill", m.tone === "block" && "anim-shield")}><ShieldAlert size={14} aria-hidden="true" /></span>}
         <span>{m.text}</span>
       </div>
     );
   }
   const agent = m.direction === "outbound";
   return (
-    <div className={cn("flex", agent ? "justify-end" : "justify-start")}>
+    <div className={cn("anim-fade-up flex", agent ? "justify-end" : "justify-start")}>
       <button
         type="button"
         onClick={onSelect}

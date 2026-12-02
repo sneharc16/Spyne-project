@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Ready } from "@/components/common/Ready";
 import { OverviewStats } from "@/components/reports/OverviewStats";
 import { Tour } from "@/components/reports/Tour";
+import { HeroCollage } from "@/components/reports/HeroCollage";
 
 // PRD §11.1 Overview: hero band, seed-driven stats, role cards, tour, Spyne fit strip.
 const ROLES = [
@@ -23,7 +24,8 @@ const FIT = [
 export default function OverviewPage() {
   return (
     <div className="flex flex-col gap-6 md:gap-8">
-      <section className="-mx-4 -mt-5 bg-hero px-4 pb-10 pt-8 md:mx-0 md:mt-0 md:rounded-card-lg md:px-10 md:pb-14 md:pt-12">
+      <section className="-mx-4 -mt-5 grid items-center gap-8 overflow-hidden bg-hero px-4 pb-10 pt-8 md:mx-0 md:mt-0 md:rounded-card-lg md:px-10 md:pb-12 md:pt-12 lg:grid-cols-[1.1fr_1fr]">
+        <div>
         <Badge tone="brand" className="mb-4">Vini add-on · concept</Badge>
         <h1 className="max-w-[720px] text-ink-hero">Every aging car might already have a buyer in your CRM.</h1>
         <p className="mt-3 max-w-[560px] text-[15px] md:text-[17px] text-text">
@@ -37,6 +39,8 @@ export default function OverviewPage() {
             <Tour />
           </Ready>
         </div>
+        </div>
+        <HeroCollage />
       </section>
 
       <Ready fallback={<div className="h-[104px] animate-pulse rounded-card bg-chip" />}>

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { formatInTimeZone } from "date-fns-tz";
-import { CarImage } from "@/components/common/CarImage";
+import { CarPhoto } from "@/components/common/CarPhoto";
 import { DaysBadge, RecommendationPill } from "@/components/common/Pills";
 import { Button } from "@/components/ui/button";
 import { money, ymm } from "@/lib/format";
@@ -43,7 +43,7 @@ export function UnitTable({ rows, rooftopById, takenFor, now, onAct, reshoot }: 
                 <tr key={unit.vin} className="border-t border-line align-top hover:bg-[#fcfbff]">
                   <td className="px-4 py-3">
                     <Link href={`/inventory/${unit.vin}`} className="flex min-h-[44px] items-center gap-3 hover:text-brand">
-                      <CarImage body={unit.body} colorHex={unit.colorHex} alt={`${unit.color} ${ymm(unit)}`} className="h-10 w-14 shrink-0 rounded-[10px]" showLabel={false} />
+                      <CarPhoto make={unit.make} model={unit.model} body={unit.body} colorHex={unit.colorHex} alt={`${unit.color} ${ymm(unit)}`} className="h-12 w-[72px] shrink-0 rounded-[10px]" sizes="72px" credit="none" />
                       <span className="min-w-0">
                         <span className="block font-medium text-ink">{ymm(unit, false)}</span>
                         <span className="block text-[12px] text-muted">{unit.trim} · {rt.city}</span>

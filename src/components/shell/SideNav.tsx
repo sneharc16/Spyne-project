@@ -15,11 +15,12 @@ function Item({ item, pathname }: { item: NavItem; pathname: string }) {
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex items-center gap-3 rounded-pill px-3.5 min-h-[44px] text-[14px] font-medium transition-colors",
-        active ? "bg-brand-soft text-brand" : "text-text hover:bg-chip hover:text-ink",
+        "relative flex items-center gap-3 rounded-pill px-3.5 min-h-[44px] text-[14px] font-medium transition-all duration-200",
+        active ? "bg-brand-soft text-brand" : "text-text hover:translate-x-0.5 hover:bg-chip hover:text-ink",
       )}
     >
-      <Icon size={18} aria-hidden="true" />
+      {active && <span className="anim-pop absolute -left-4 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-pill bg-brand" aria-hidden="true" />}
+      <Icon size={18} aria-hidden="true" strokeWidth={active ? 2.4 : 2} />
       {item.label}
     </Link>
   );

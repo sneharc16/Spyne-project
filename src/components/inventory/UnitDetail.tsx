@@ -4,14 +4,14 @@ import { BellRing, Camera, Send, ShieldCheck, Truck, Users } from "lucide-react"
 import { requestReshoot } from "@/store/demand";
 import { mediaScore } from "@/lib/media";
 import { formatInTimeZone } from "date-fns-tz";
-import { CarImage } from "@/components/common/CarImage";
 import { DaysBadge, RecommendationPill, StatusChip } from "@/components/common/Pills";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MathAccordion } from "./MathAccordion";
 import { BuyerMatchRow } from "./BuyerMatchRow";
 import { PriceLadder } from "./PriceLadder";
-import { takenLabel } from "./helpers";
+import { actionLabel, takenLabel } from "./helpers";
+import { CarGallery } from "@/components/common/CarPhoto";
 import { useBaton } from "@/store/useBaton";
 import { useGroupSuppressed, useInventory, type UnitRow } from "@/store/derived";
 import { approveCut, approveHold, approveTransfer, launchOutreach, sendToWholesale } from "@/store/actions";
@@ -23,7 +23,6 @@ import type { EngagementState } from "@/lib/types";
 import type { OutreachSummary } from "@/lib/outreach";
 import { cn } from "@/lib/cn";
 
-const VARIANTS = ["side", "flip", "close"] as const;
 
 // Unit detail (PRD §11.3).
 export function UnitDetail({ row, compact = false }: { row: UnitRow; compact?: boolean }) {
@@ -37,7 +36,6 @@ export function UnitDetail({ row, compact = false }: { row: UnitRow; compact?: b
   const suppressed = useGroupSuppressed();
   const [outreach, setOutreach] = useState<{ summary: OutreachSummary; line: string } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [slide, setSlide] = useState(0);
 
   const contactById = new Map(contacts.map((c) => [c.id, c]));
   const engagementFor = (cid: string): EngagementState | undefined => {
@@ -57,21 +55,9 @@ export function UnitDetail({ row, compact = false }: { row: UnitRow; compact?: b
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Media carousel: Studio AI mock, same VIN only (L11) */}
-      <div className={cn("relative overflow-hidden rounded-card-lg", compact ? "-mx-1" : "")}>
-        <div
-          className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]"
-          onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
-          aria-label="Vehicle media"
-        >
-          {VARIANTS.map((v) => (
-            <CarImage key={v} variant={v} body={unit.body} colorHex={unit.colorHex} label={unit.media[0]?.label} alt={`${unit.color} ${ymm(unit)}`} className="aspect-[2/1] w-full shrink-0 snap-center" />
-          ))}
-        </div>
-        <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5" aria-hidden="true">
-          {VARIANTS.map((v, i) => <span key={v} className={cn("h-1.5 rounded-pill transition-all", i === slide ? "w-4 bg-brand" : "w-1.5 bg-ink/20")} />)}
-        </div>
-      </div>
+      {/* Real photos of this model (Wikimedia Commons, credited); placeholder label while in transit (L11) */}
+      <CarGallery make={unit.make} model={unit.model} body={unit.body} colorHex={unit.colorHex} alt={`${unit.color} ${ymm(unit)}`}
+        label={unit.media[0]?.label} className={cn("rounded-card-lg shadow-card", compact ? "-mx-1" : "")} />
 
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
@@ -79,10 +65,32 @@ export function UnitDetail({ row, compact = false }: { row: UnitRow; compact?: b
           <DaysBadge days={days} />
           <Badge tone="neutral">{rooftop.city}, {rooftop.state}</Badge>
         </div>
-        <h1 className={compact ? "h2" : ""}>{ymm(unit)}</h1>
-        <p className="mono break-all text-[13px] text-muted">VIN {unit.vin}</p>
-        <p className="text-[13px] text-muted">{unit.miles.toLocaleString("en-US")} mi · {unit.color} · {unit.vinFacts.owners === 1 ? "One owner" : `${unit.vinFacts.owners} owners`} · {unit.vinFacts.serviceRecords} service records</p>
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+          <h1 className={compact ? "h2" : ""}>{ymm(unit)}</h1>
+          <p className="text-[24px] font-bold tracking-tight tabular-nums text-ink md:text-[28px]">{money(totalPrice(unit, rooftop))}<span className="ml-1 text-[12px] font-medium text-muted">total</span></p>
+        </div>
+        <p className="mono break-all text-[12px] text-muted">VIN {unit.vin}</p>
+        <dl className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[
+            ["Odometer", `${unit.miles.toLocaleString("en-US")} mi`],
+            ["Owners", unit.vinFacts.owners === 1 ? "One owner" : `${unit.vinFacts.owners} owners`],
+            ["Service records", String(unit.vinFacts.serviceRecords)],
+            ["Accidents", unit.vinFacts.accidents === 0 ? "None reported" : String(unit.vinFacts.accidents)],
+          ].map(([k, v]) => (
+            <div key={k} className="rounded-[14px] border border-line bg-surface px-3 py-2.5">
+              <dt className="text-[11.5px] text-muted">{k}</dt>
+              <dd className="text-[14px] font-semibold text-ink">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </header>
+
+      <nav aria-label="Sections" className={cn("no-scrollbar sticky z-20 -mx-1 flex gap-1.5 overflow-x-auto bg-canvas/90 px-1 py-2 backdrop-blur",
+        compact ? "top-0 bg-surface/95" : "top-[57px] lg:top-0")}>
+        {[["decide", "Decision"], ["buyers", `Buyers · ${row.matched}`], ["math", "The math"], ["ladder", "Price ladder"]].map(([id, label]) => (
+          <a key={id} href={`#${id}`} className="press inline-flex min-h-[40px] shrink-0 items-center rounded-pill border border-line bg-surface px-3.5 text-[13px] font-medium text-ink hover:border-brand hover:text-brand">{label}</a>
+        ))}
+      </nav>
 
       <section className="card p-4">
         <p className="eyebrow">Total price (what any buyer pays)</p>
@@ -104,7 +112,7 @@ export function UnitDetail({ row, compact = false }: { row: UnitRow; compact?: b
       )}
 
       {/* Recommendation */}
-      <section className="card overflow-hidden">
+      <section id="decide" className="card scroll-mt-32 overflow-hidden">
         <div className="bg-brand-tint p-4">
           <div className="flex items-center gap-2">
             <RecommendationPill action={decision.action} />
@@ -218,9 +226,11 @@ export function UnitDetail({ row, compact = false }: { row: UnitRow; compact?: b
         </section>
       )}
 
-      <MathAccordion decision={decision} rooftop={rooftop} unitCost={unit.unitCost} now={inv.now} />
+      <div id="math" className="scroll-mt-32">
+        <MathAccordion decision={decision} rooftop={rooftop} unitCost={unit.unitCost} now={inv.now} />
+      </div>
 
-      <section className="card p-4">
+      <section id="buyers" className="card scroll-mt-32 p-4">
         <div className="flex items-center justify-between">
           <h2 className="h3 flex items-center gap-2"><Users size={18} className="text-brand" aria-hidden="true" /> Matched buyers</h2>
           <span className="text-[13px] tabular-nums text-muted">{row.matched} matched · {row.engaged} engaged</span>
@@ -244,10 +254,28 @@ export function UnitDetail({ row, compact = false }: { row: UnitRow; compact?: b
         )}
       </section>
 
-      <section className="card p-4">
+      <section id="ladder" className="card scroll-mt-32 p-4">
         <h2 className="h3">Price ladder</h2>
         <PriceLadder unit={unit} days={days} rooftop={rooftop} now={inv.now} decisions={decisions} />
       </section>
+
+      {/* Phones/tablets: the recommended action stays one tap away while scrolling. */}
+      {available && !taken && decision.action !== "watch" && (
+        <div className={cn("sticky z-30 -mx-1 lg:hidden", compact ? "bottom-0" : "bottom-[calc(64px+env(safe-area-inset-bottom))]")}>
+          <div className="anim-fade-up flex items-center gap-3 rounded-[20px] border border-line bg-surface/95 p-2.5 pl-4 shadow-[0_8px_30px_rgba(16,24,40,0.18)] backdrop-blur">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[12px] text-muted">Baton recommends</p>
+              <p className="truncate text-[14px] font-semibold text-ink">{actionLabel(decision)}</p>
+            </div>
+            <Button className="press" onClick={() => {
+              if (decision.action === "hold") approveHold(unit.vin, decision.holdDays ?? 7);
+              else if (decision.action === "cut") approveCut(unit.vin);
+              else if (decision.action === "wholesale") sendToWholesale(unit.vin);
+              else if (decision.action === "transfer" && decision.transfer) approveTransfer(unit.vin, decision.transfer.rooftopId);
+            }}>Approve</Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

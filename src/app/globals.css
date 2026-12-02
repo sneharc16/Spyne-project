@@ -42,3 +42,38 @@
   .tap { min-height: 44px; min-width: 44px; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 }
+
+/* ---------- Motion system (Redesign R2). CSS only; disabled under prefers-reduced-motion. ---------- */
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sheet-left { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes shimmer { to { transform: translateX(100%); } }
+@keyframes typing { 0%, 80%, 100% { transform: translateY(0); opacity: 0.35; } 40% { transform: translateY(-3px); opacity: 1; } }
+@keyframes shield { 0% { box-shadow: 0 0 0 0 rgba(240, 68, 56, 0.45); } 100% { box-shadow: 0 0 0 14px rgba(240, 68, 56, 0); } }
+@keyframes story-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.anim-fade-up { animation: fade-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.anim-fade-in { animation: fade-in 0.3s ease-out both; }
+.anim-pop { animation: pop 0.2s ease-out both; }
+.anim-sheet-up { animation: sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@media (min-width: 768px) { .anim-sheet-up { animation-name: sheet-left; } }
+.anim-shield { animation: shield 1.2s ease-out 2; }
+.press { transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.press:active { transform: scale(0.98); }
+.lift { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease; }
+@media (hover: hover) { .lift:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 16px 32px -8px rgba(70, 0, 242, 0.16); } }
+.skeleton { position: relative; overflow: hidden; background: var(--chip); }
+.skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent); animation: shimmer 1.4s infinite; }
+.typing-dot { animation: typing 1.2s infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

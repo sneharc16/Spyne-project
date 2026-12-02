@@ -27,6 +27,10 @@ Designed in [`docs/extensions.md`](./docs/extensions.md) and built in three step
 
 A third fictional store (Fort Worth) and the extra seed data are appended on separate random streams, so every PRD-era value is unchanged. Sample exports for `/onboard` are in `public/samples/` (`npm run samples`); they are synthetic, and the page says so.
 
+## Photos
+
+Car photos are real photographs from **Wikimedia Commons**, used under open licenses (CC0, public domain, CC BY, CC BY-SA; no non-commercial or no-derivatives files). `npm run photos` searches Commons per model, keeps only shots from the right model generation, resizes them to WebP with a tiny blurred placeholder, and writes `src/data/photos.ts` plus [`public/cars/CREDITS.md`](./public/cars/CREDITS.md). Every photo in the app has a tappable credit (author + license) and is labelled **"Representative photo"**: it shows the model, not the exact vehicle in the demo (L11 honest media). In production these would be the dealer's own Studio AI shots of each VIN.
+
 ## Architecture
 
 ```mermaid

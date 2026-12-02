@@ -16,6 +16,9 @@ export function reasonChip(code: ReasonCode, contact: Contact, now: Date): strin
   return REASON_LABELS[code];
 }
 
+// Avatar colours: Spyne-adjacent hues, all with white text above 4.5:1.
+const AVATAR = ["#4600f2", "#6e1db9", "#2440c8", "#067647", "#b42318", "#b54708", "#0e7490", "#7c3aed"];
+
 const ENGAGEMENT: Record<EngagementState, { label: string; tone: "brand" | "info" | "success" | "neutral" }> = {
   contacted: { label: "Contacted", tone: "neutral" },
   engaged: { label: "Engaged", tone: "info" },
@@ -32,9 +35,15 @@ export function BuyerMatchRow({ match, contact, engagement, suppressed, now }: {
   return (
     <li className="flex flex-col gap-2 py-3">
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-pill text-[14px] font-semibold text-white"
+            style={{ background: AVATAR[contact.id.split("").reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % AVATAR.length] }} aria-hidden="true">
+            {contact.firstName[0]}{contact.lastNameInitial}
+          </span>
+          <div className="min-w-0">
           <p className="text-[15px] font-medium text-ink">{contactLabel(contact)} <span className="text-[12px] font-normal text-muted">{contact.phoneMasked}</span></p>
           <p className="text-[13px] text-muted">Looked at {contact.interest.lastVehicleViewed} · {viewedMonth}</p>
+          </div>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
           {elig.sms ? (

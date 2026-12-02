@@ -11,6 +11,9 @@ import { approveCut, approveHold, approveTransfer, sendToWholesale } from "@/sto
 import { UnitCard } from "./UnitCard";
 import { UnitTable } from "./UnitTable";
 import { UnitDetail } from "./UnitDetail";
+import { StoriesBar, type StoryGroup } from "./Stories";
+import { LayoutGrid, Rows3 } from "lucide-react";
+import { useEffect } from "react";
 import { takenLabel } from "./helpers";
 
 const FILTERS = [
@@ -58,7 +61,17 @@ export function InventoryView() {
   const [filter, setFilter] = useState<FilterId>("all");
   const [sort, setSort] = useState<SortId>("risk");
   const [openVin, setOpenVin] = useState<string | null>(null);
+  const [view, setView] = useState<"cards" | "table">("cards");
+  useEffect(() => {
+    try { if (window.localStorage.getItem("baton-inventory-view") === "table") setView("table"); } catch { /* ignore */ }
+  }, []);
+  const chooseView = (v: "cards" | "table") => {
+    setView(v);
+    try { window.localStorage.setItem("baton-inventory-view", v); } catch { /* ignore */ }
+  };
   const tz = inv.rooftopById.values().next().value!.timezone;
+  // Phones and tablets open the detail as a bottom sheet / side panel; laptops get the full page and gallery.
+  const openUnit = (vin: string) => (window.innerWidth >= 1280 ? router.push(`/inventory/${vin}`) : setOpenVin(vin));
 
   const rows = useMemo(() => {
     const out = inv.rows.filter((r) => applyFilter(r, filter, inv.reshoot));
@@ -67,6 +80,18 @@ export function InventoryView() {
   }, [inv.rows, inv.reshoot, filter, sort]);
   const open = inv.rows.find((r) => r.unit.vin === openVin);
   const takenFor = (vin: string) => takenLabel(inv.latestDecision.get(vin), inv.now, tz);
+  const stories: StoryGroup[] = useMemo(() => {
+    const live = [...inv.rows].sort((a, b) => b.decision.risk - a.decision.risk);
+    const open = (r: UnitRow) => r.unit.status === "available" && !inv.latestDecision.has(r.unit.vin);
+    return [
+      { id: "due", label: "Cut due", rows: live.filter((r) => open(r) && (r.decision.math.nextCutInDays ?? 99) <= 3) },
+      { id: "hot", label: "Hot buyers", rows: live.filter((r) => r.engaged > 0) },
+      { id: "transfer", label: "Move stores", rows: live.filter((r) => r.decision.action === "transfer") },
+      { id: "wholesale", label: "Wholesale", rows: live.filter((r) => r.decision.action === "wholesale") },
+      { id: "media", label: "Media gaps", rows: live.filter((r) => inv.reshoot.has(r.unit.vin)) },
+      { id: "zero", label: "No buyers", rows: live.filter((r) => r.unit.status === "available" && r.matched === 0) },
+    ];
+  }, [inv.rows, inv.latestDecision, inv.reshoot]);
 
   return (
     <>
@@ -80,8 +105,10 @@ export function InventoryView() {
         </span>
       </div>
 
-      <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Filter">
+      <StoriesBar groups={stories} rooftopById={inv.rooftopById} takenFor={takenFor} onAct={act} />
+
+      <div className="sticky top-[57px] z-20 -mx-4 mb-4 flex flex-col gap-3 border-b border-line/70 bg-canvas/90 px-4 py-2.5 backdrop-blur md:static md:mx-0 md:flex-row md:items-center md:justify-between md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none lg:top-0">
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Filter">
           {FILTERS.map((f) => {
             const count = inv.rows.filter((r) => applyFilter(r, f.id, inv.reshoot)).length;
             return (
@@ -93,26 +120,36 @@ export function InventoryView() {
             );
           })}
         </div>
+        <div className="flex items-center gap-2">
+        <div className="hidden rounded-pill border border-line bg-surface p-1 xl:inline-flex" role="group" aria-label="View">
+          {([["cards", LayoutGrid, "Cards"], ["table", Rows3, "Table"]] as const).map(([id, Icon, label]) => (
+            <button key={id} onClick={() => chooseView(id)} aria-pressed={view === id} aria-label={`${label} view`}
+              className={cn("inline-flex h-9 items-center gap-1.5 rounded-pill px-3 text-[13px] font-medium transition-colors", view === id ? "bg-brand text-white" : "text-text hover:bg-chip")}>
+              <Icon size={15} aria-hidden="true" /> {label}
+            </button>
+          ))}
+        </div>
         <label className="flex items-center gap-2 text-[13px] text-muted">
           Sort
           <select value={sort} onChange={(e) => setSort(e.target.value as SortId)} className="h-10 rounded-pill border border-line bg-surface px-3 text-[13px] font-medium text-ink">
             {SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
           </select>
         </label>
+        </div>
       </div>
 
       {rows.length === 0 ? (
         <p className="card p-6 text-center text-muted">No cars in this view.</p>
       ) : (
         <>
-          {/* Cards on phones, tablets and small laptops; the table from 1280px, where it fits beside the sidebar. */}
-          <div className="grid gap-3 md:grid-cols-2 xl:hidden">
-            {rows.map((r) => (
-              <UnitCard key={r.unit.vin} row={r} rooftop={inv.rooftopById.get(r.unit.rooftopId)!} taken={takenFor(r.unit.vin)} reshoot={inv.reshoot.has(r.unit.vin)}
-                onOpen={() => setOpenVin(r.unit.vin)} onAct={() => act(r)} />
+          {/* Listing cards everywhere; on laptops a Table view is one click away (it needs 1280px+). */}
+          <div className={cn("grid gap-4 sm:grid-cols-2 2xl:grid-cols-3", view === "table" && "xl:hidden")}>
+            {rows.map((r, i) => (
+              <UnitCard key={`${filter}-${sort}-${r.unit.vin}`} row={r} rooftop={inv.rooftopById.get(r.unit.rooftopId)!} taken={takenFor(r.unit.vin)} reshoot={inv.reshoot.has(r.unit.vin)}
+                onOpen={() => openUnit(r.unit.vin)} onAct={() => act(r)} index={i} priority={i < 2} />
             ))}
           </div>
-          <div className="hidden xl:block">
+          <div className={cn("hidden", view === "table" && "xl:block")}>
             <UnitTable rows={rows} rooftopById={inv.rooftopById} takenFor={takenFor} now={inv.now} onAct={act} reshoot={inv.reshoot} />
           </div>
         </>

@@ -28,7 +28,9 @@ export function BottomTabBar() {
             return (
               <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}
                 className={cn(tab, active ? "text-brand" : "text-muted")}>
-                <Icon size={21} aria-hidden="true" />
+                <span className={cn("inline-flex h-7 w-12 items-center justify-center rounded-pill transition-all duration-300", active ? "bg-brand-soft" : "bg-transparent")}>
+                  <Icon size={21} aria-hidden="true" strokeWidth={active ? 2.4 : 2} />
+                </span>
                 <span className="short:sr-only">{item.label}</span>
               </Link>
             );

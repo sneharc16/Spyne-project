@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight, Sparkles, ThumbsDown, Send, ListPlus, CheckSquare, Square } from "lucide-react";
 import { formatInTimeZone } from "date-fns-tz";
-import { CarImage } from "@/components/common/CarImage";
+import { CarPhoto } from "@/components/common/CarPhoto";
 import { DaysBadge, StatusChip } from "@/components/common/Pills";
 import { GuardChecklist } from "@/components/common/GuardChecklist";
 import { Badge } from "@/components/ui/badge";
@@ -174,7 +174,7 @@ function BatonPanel({ lead }: { lead: Contact }) {
   return shell(
     <div className="flex flex-col gap-4">
       <div className="flex gap-3">
-        <CarImage body={unit.body} colorHex={unit.colorHex} alt={ymm(unit)} className="h-[72px] w-[104px] shrink-0 rounded-[12px]" showLabel={false} />
+        <CarPhoto make={unit.make} model={unit.model} body={unit.body} colorHex={unit.colorHex} alt={ymm(unit)} className="h-[84px] w-[124px] shrink-0 rounded-[14px]" sizes="124px" credit="none" />
         <div className="min-w-0">
           <p className="text-[15px] font-semibold leading-5 text-ink">{ymm(unit)}</p>
           <p className="mt-0.5 text-[15px] font-semibold tabular-nums text-ink">{money(totalPrice(unit, rooftop))} <span className="text-[11px] font-normal text-muted">plus tax, title and registration</span></p>

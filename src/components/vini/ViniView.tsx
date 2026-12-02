@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BadgeDollarSign, Ban, MoonStar, OctagonX, RotateCcw, Send, ShieldCheck } from "lucide-react";
 import { formatInTimeZone } from "date-fns-tz";
-import { CarImage } from "@/components/common/CarImage";
+import { CarPhoto } from "@/components/common/CarPhoto";
 import { StatusChip } from "@/components/common/Pills";
 import { GuardChecklist } from "@/components/common/GuardChecklist";
 import { Button } from "@/components/ui/button";
@@ -148,7 +148,7 @@ export function ViniView() {
             </select>
           </div>
           <div className="flex items-center gap-3 border-b border-line p-3">
-            <CarImage body={unit.body} colorHex={unit.colorHex} alt={ymm(unit)} className="h-12 w-[72px] shrink-0 rounded-[10px]" showLabel={false} />
+            <CarPhoto make={unit.make} model={unit.model} body={unit.body} colorHex={unit.colorHex} alt={ymm(unit)} className="h-12 w-[72px] shrink-0 rounded-[10px]" sizes="72px" credit="none" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-[14px] font-semibold text-ink">{ymm(unit)}</p>
               <p className="truncate text-[12px] text-muted">{contactLabel(contact)} · {contact.phoneMasked} · {rooftop.city} · {money(totalPrice(unit, rooftop))} total</p>
@@ -162,7 +162,14 @@ export function ViniView() {
               <ChatBubble key={m.id} m={m} tz={tz} selected={!!m.guardCheckId && m.guardCheckId === shownId && !!selectedMsg}
                 onSelect={m.guardCheckId ? () => { setSelectedMsg(m.guardCheckId!); if (window.innerWidth < 1024) setChecksOpen(true); } : undefined} />
             ))}
-            {busy && <p className="text-[12px] text-muted">Vini is drafting, then the Guard is checking…</p>}
+            {busy && (
+              <div className="anim-fade-in flex items-end justify-end gap-2" role="status" aria-label="Vini is drafting; the Guard is checking">
+                <span className="text-[11.5px] text-muted">Guard checking…</span>
+                <span className="inline-flex items-center gap-1 rounded-[18px] rounded-br-[6px] bg-brand px-4 py-3">
+                  <span className="typing-dot h-2 w-2 rounded-pill bg-white" /><span className="typing-dot h-2 w-2 rounded-pill bg-white" /><span className="typing-dot h-2 w-2 rounded-pill bg-white" />
+                </span>
+              </div>
+            )}
           </div>
 
           <div className="border-t border-line p-3">

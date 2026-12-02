@@ -8,6 +8,7 @@ import { useBaton } from "@/store/useBaton";
 import { addToWatchlist, createServiceTask, useDemand } from "@/store/demand";
 import { contactLabel, money, pct } from "@/lib/format";
 import { SOURCING } from "@/lib/policy";
+import { CarPhoto } from "@/components/common/CarPhoto";
 import { transferQuote } from "@/lib/transfer";
 import { cn } from "@/lib/cn";
 
@@ -67,7 +68,12 @@ export function SourcingView() {
               {shown.map((c) => {
                 const on = watchlist.includes(c.key);
                 return (
-                  <article key={c.key} className="card flex flex-col p-4 md:p-5">
+                  <article key={c.key} className="card lift anim-fade-up group flex flex-col overflow-hidden" style={{ ["--i" as string]: Math.min(shown.indexOf(c), 10) }}>
+                    <div className="relative">
+                      <CarPhoto make={c.make} model={c.model ?? ""} body={c.body} colorHex="#b8bcc4" alt={c.label} className="aspect-[16/7] w-full" sizes="(max-width: 768px) 100vw, 50vw" credit="compact" />
+                      <span className="absolute left-3 top-3 rounded-pill bg-white/90 px-2.5 py-1 text-[12px] font-semibold text-ink shadow-sm">Not on your lot</span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-4 md:p-5">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="eyebrow">{city(c.rooftopId)}</p>
@@ -110,6 +116,7 @@ export function SourcingView() {
                         </Button>
                       )}
                     </div>
+                    </div>
                   </article>
                 );
               })}
@@ -132,7 +139,8 @@ export function SourcingView() {
                 const done = serviceTasked.includes(o.contact.id);
                 const tz = rooftops.find((r) => r.id === o.contact.rooftopId)?.timezone ?? "America/Chicago";
                 return (
-                  <li key={o.contact.id} className="grid gap-3 p-4 md:grid-cols-[1fr_auto] md:items-center">
+                  <li key={o.contact.id} className="grid gap-3 p-4 md:grid-cols-[96px_1fr_auto] md:items-center">
+                    <CarPhoto make={v.make} model={v.model} body={v.body} colorHex="#b8bcc4" alt={`${v.year} ${v.make} ${v.model}`} className="hidden h-[64px] w-[96px] rounded-[12px] md:block" sizes="96px" credit="none" />
                     <div>
                       <p className="text-[15px] font-medium text-ink">{contactLabel(o.contact)} · {v.year} {v.make} {v.model} · {v.miles.toLocaleString("en-US")} mi</p>
                       <p className="text-[13px] text-muted">

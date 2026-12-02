@@ -5,6 +5,7 @@ import { SettingsButton, SettingsSheet } from "./SettingsSheet";
 import { Toaster } from "@/components/common/Toaster";
 import { DemoModeBadge } from "@/components/common/DemoModeBadge";
 import { ClockEffects } from "./ClockEffects";
+import { PageTransition } from "./PageTransition";
 
 // Required on every page (PRD §8).
 export const COMPLIANCE_FOOTER =
@@ -22,9 +23,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <SettingsButton />
           </div>
         </header>
-        <main className="safe-x mx-auto w-full max-w-[1200px] px-4 pb-10 pt-5 md:px-6 lg:px-8 lg:pt-8 2xl:max-w-[1360px]">{children}</main>
+        <main className="safe-x mx-auto w-full max-w-[1200px] px-4 pb-10 pt-5 md:px-6 lg:px-8 lg:pt-8 2xl:max-w-[1360px]"><PageTransition>{children}</PageTransition></main>
         <footer className="safe-x mx-auto max-w-[1200px] px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] md:px-6 lg:px-8 lg:pb-8 2xl:max-w-[1360px] print:pb-0">
-          <p className="border-t border-line pt-4 text-[12px] leading-5 text-muted">{COMPLIANCE_FOOTER}</p>
+          <p className="border-t border-line pt-4 text-[12px] leading-5 text-muted">
+            {COMPLIANCE_FOOTER}{" "}
+            <a href="/cars/CREDITS.md" className="underline underline-offset-2 hover:text-ink">Photo credits</a> (Wikimedia Commons, open licenses).
+          </p>
         </footer>
       </div>
       <BottomTabBar />
