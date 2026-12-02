@@ -1,12 +1,15 @@
 {
-  "_why": "Human review of the contact sheet (npm run photos -- --sheet). Excluded: aerial/roof shots, badge or tail-light close-ups, a car too small in frame, and wrong generations.",
+  "_why": "Human review of the contact sheet (npm run photos -- --sheet). Excluded: aerial/roof shots, badge or tail-light close-ups, a car too small in frame, and wrong generations. Also: Prius XW20 (wrong generation) bumper close-up, a 2024 Tacoma (new generation), a duplicate 4Runner shot.",
   "exclude": [
     "Ford Explorer ST 3.0 EcoBoost PHEV (2021) (52919987424).jpg",
     "2020 Honda Accord 1.5 TC-P 02.jpg",
     "Honda Pilot YF1 FL EX 4WD Steel Blue Metallic 01.jpg",
     "Kia Sorento 2.5 LX (2022) (52721423662).jpg",
     "2014 Nissan 370Z (32470111426).jpg",
-    "2024 Hyundai Santa Fe Calligraphy AWD in Rockwood Green Pearl, front right.jpg"
+    "2024 Hyundai Santa Fe Calligraphy AWD in Rockwood Green Pearl, front right.jpg",
+    "Fascia Toyota Prius XW20 CRI 09 2021 0779.jpg",
+    "2024 Toyota Tacoma TRD Off Road black rear.jpg",
+    "2014 Toyota 4Runner Limited 4.0L front (2) 4.20.19.jpg"
   ],
   "prefer": {}
 }

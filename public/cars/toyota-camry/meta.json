@@ -1,0 +1,24 @@
+[
+  {
+    "src": "/cars/toyota-camry/1.webp",
+    "width": 1600,
+    "height": 761,
+    "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoUAAoAPu1iqU2ppaOiMAgBMB2JQBdgBF3OeyPKjPs3E7uBYAD+HRWtgnpv2Ve+BV7zRdXLCGPEI68mK97wdb2yvfk73S2VFfL00P/e74drJmQMYu0PAe2hJ/5azQDG26Qazf8WIjiLDIAA",
+    "author": "EurovisionNim",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Camry_Ascent_Hybrid_facelift,_2021_front.jpg",
+    "title": "Toyota Camry Ascent Hybrid facelift, 2021 front.jpg"
+  },
+  {
+    "src": "/cars/toyota-camry/2.webp",
+    "width": 1600,
+    "height": 802,
+    "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoUAAoAPu1kqU2ppaOiMAgBMB2JYwAAXBvYafX4v2+gAAD5SKc8FyAcFW/UTYW7xa4/RSk+VCEGTjX3TGiEahcyu9wyLVbpsWWVTEZsKYGJCM8Nv68tfctY+3Pcg9hkAAA=",
+    "author": "EurovisionNim",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Camry_Ascent_Hybrid_facelift,_2021_rear.jpg",
+    "title": "Toyota Camry Ascent Hybrid facelift, 2021 rear.jpg"
+  }
+]

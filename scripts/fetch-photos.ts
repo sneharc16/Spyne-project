@@ -32,7 +32,7 @@ export const MODELS: [string, string, number, number][] = [
 
 const ALLOWED_LICENSE = /^(CC0|Public domain|PD.*|CC BY(-SA)? \d\.\d.*|CC BY(-SA)? \d\.\d)$/i;
 // Whole words only: a bare "toy" used to reject every "Toyota".
-const REJECT = /\b(engine|interior|dashboard|dash|cockpit|seats?|trunk|boot|wheels?|tires?|tyres?|badge|emblem|logo|crash|wreck|accident|police|taxi|cab|medallion|rally|race|racing|nascar|concept|prototype|museum|show|salon|expo|iaa|nyias|laias|giro|ambulance|fire|military|modified|tuned|lifted|drift|parade|toy|diecast|scale|lego|camo|camouflage|factory|assembly|interieur|innenraum|motor|gearbox|key|screen|display|night)\b|production line/i;
+const REJECT = /\b(engine|interior|dashboard|dash|cockpit|seats?|trunk|boot|wheels?|tires?|tyres?|badge|emblem|logo|crash|wreck|accident|police|taxi|cab|medallion|rally|race|racing|nascar|concept|prototype|museum|show|salon|expo|iaa|nyias|laias|siam|messe|fascia|giro|ambulance|fire|military|modified|tuned|lifted|drift|parade|toy|diecast|scale|lego|camo|camouflage|factory|assembly|interieur|innenraum|motor|gearbox|key|screen|display|night)\b|production line/i;
 // Performance / special trims misrepresent an ordinary used car of the model.
 const SPECIAL_TRIM = /(type[ _-]?r\b|elantra n\b|\bn line\b|x3 m\b|m competition|raptor|trd pro|\btrx\b|\bsrt\b|trackhawk|shelby|nismo|diplomatic)/i;
 const HTML = /<[^>]+>/g;

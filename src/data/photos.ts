@@ -753,17 +753,6 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
     {
       "src": "/cars/ram-1500/1.webp",
       "width": 1600,
-      "height": 1080,
-      "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBACdASoUAA4APu1iqU2ppaOiMAgBMB2JQBYdhH/9Mtgg2Uej8XYpgAD+NCFjf+ZLtv9xyM+uPd7IUIyWpPxfJYAe4TLL4ME/co5qXWP2bpqiFNI2eDpkWuy/WVLFhSNtnc/W0YcqG3v78/qaq4Zs0VMNWkEBGFXWBipMNKlaIAAA",
-      "author": "Carlito714",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021-22_RAM_1500_TRX.jpg",
-      "title": "2021-22 RAM 1500 TRX.jpg"
-    },
-    {
-      "src": "/cars/ram-1500/2.webp",
-      "width": 1600,
       "height": 1200,
       "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JZQDH5YvMnMekfhsaSRRoHyAA/gC4KhYltzPVAWB46FB3SfERpal1IRvhKC+eeF2lopUkWueQ94dSfQ0BDY8qGYBKefmX9aVUWgP7pQ3O3+De7pgSfIAG/IHYaRzNtRNm3hKgAAA=",
       "author": "Ethan Llamas",
@@ -771,6 +760,17 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ram_1500_5.7_Hemi_Laramie_2021.jpg",
       "title": "Ram 1500 5.7 Hemi Laramie 2021.jpg"
+    },
+    {
+      "src": "/cars/ram-1500/2.webp",
+      "width": 1600,
+      "height": 1145,
+      "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JZQDCgCHaiaLal56sswoAAP4HlHF4HhiRD+yhk2swaS1yK8XReN0K0bYbCYZWPRUQ0+Ud5vsJOgjqRLgka5CskpY5ikujt8UbjvZZXtXJgeqlTv+jGID06N+0V9+f8/+j3jyAAAA=",
+      "author": "crash71100",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:RAM_1500_2021.jpg",
+      "title": "RAM 1500 2021.jpg"
     }
   ],
   "Subaru|Crosstrek": [
@@ -873,17 +873,6 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
     {
       "src": "/cars/tesla-model-y/1.webp",
       "width": 1600,
-      "height": 1092,
-      "blur": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBACdASoUAA4APu1iqU2ppaOiMAgBMB2JbACdIExByO9DoLUbvtGziAD+8rSEE06aO84qbK1xdY8bZGfiwUNd7mqML0x/gjEQ9ryAPXSr4hVKIbj9Fsvb6DUlrcGUi7TbUiBClr5uCOyuY1L8E6VTXVmhurPZb7344VJmp2HF6rdEOCkzJ9GA7tltlzgTL4crt/47f+/ar0ohAAA=",
-      "author": "Kevauto",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Tesla_Model_Y_medallion_cab_4H94,_front_NYIAS_2022.jpg",
-      "title": "2022 Tesla Model Y medallion cab 4H94, front NYIAS 2022.jpg"
-    },
-    {
-      "src": "/cars/tesla-model-y/2.webp",
-      "width": 1600,
       "height": 760,
       "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBACdASoUAAoAPu1iqU2ppaOiMAgBMB2JbACdABnf1PprMy8a3jvZCQAA98nq7rwjpT0jJAcPgszAsL714/rHGU/S4C6PZ1FQKQVa1gLmkjeTlC4rr2+GeOmlrnwnLqJObxM8pDvJ/4R9woAyXZoEdl82FqRoIFf/9a5bSmYpuj6cR0uYZwHEe4iDxVrsg2JqTJYAAAA=",
       "author": "Vauxford",
@@ -891,12 +880,161 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Tesla_Model_Y_Long_Range_AWD_Front.jpg",
       "title": "2022 Tesla Model Y Long Range AWD Front.jpg"
+    },
+    {
+      "src": "/cars/tesla-model-y/2.webp",
+      "width": 1600,
+      "height": 937,
+      "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoUAAwAPu1iqU2ppaOiMAgBMB2JYwC7AYvqzk7xgIFnwtJTXkLkAP6I1jUWrGOHVmJbUr/PjhojM4lZwKt4z0cTYn6ReQc7GeO8tafV48AG/DsaAtqt4FcHuqEr9k6KAYWAVtmN8hGODzPqvg1A9HmqtpqTo2s/IyvyxaAkQo0wSBeOOUxlAAAA",
+      "author": "Kevauto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Tesla_Model_Y,_front_8.1.20.jpg",
+      "title": "2020 Tesla Model Y, front 8.1.20.jpg"
     }
   ],
-  "Toyota|4Runner": [],
-  "Toyota|Camry": [],
-  "Toyota|Highlander": [],
-  "Toyota|Prius": [],
-  "Toyota|RAV4": [],
-  "Toyota|Tacoma": []
+  "Toyota|4Runner": [
+    {
+      "src": "/cars/toyota-4runner/1.webp",
+      "width": 1600,
+      "height": 928,
+      "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JZwC/OYwwrQBPg1Kcl0AA9qYYNaPUwnzmzpB/4DLZLecglDkMNaJtd+7E6epw+HjvXnQlJEVW1GxD0o7JIvUPTMkl65eBUw6rPdSLI8FSyeHh1akZnULuIkT5yp8uitAsaFf4g6NxWD1MAAA=",
+      "author": "Kevauto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Toyota_4Runner_Limited_4.0L_front_(2)_4.20.19.jpg",
+      "title": "2014 Toyota 4Runner Limited 4.0L front (2) 4.20.19.jpg"
+    },
+    {
+      "src": "/cars/toyota-4runner/2.webp",
+      "width": 1600,
+      "height": 898,
+      "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JZwDH5CDTbFGrt3H9DAAA/ZUbr6kFKK9ND4tIQi61p2+/eSqVnB1p5M84sa9zhufKhNZPf4VNJi9++BU4hQrkdi09AhCM9L4RQjhpNntO8PE+9yBQzK6dqBQZvA6xinupuOM9wAA=",
+      "author": "Kevauto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Toyota_4Runner_Limited_4.0L_front_4.20.19.jpg",
+      "title": "2014 Toyota 4Runner Limited 4.0L front 4.20.19.jpg"
+    }
+  ],
+  "Toyota|Camry": [
+    {
+      "src": "/cars/toyota-camry/1.webp",
+      "width": 1600,
+      "height": 761,
+      "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoUAAoAPu1iqU2ppaOiMAgBMB2JQBdgBF3OeyPKjPs3E7uBYAD+HRWtgnpv2Ve+BV7zRdXLCGPEI68mK97wdb2yvfk73S2VFfL00P/e74drJmQMYu0PAe2hJ/5azQDG26Qazf8WIjiLDIAA",
+      "author": "EurovisionNim",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Camry_Ascent_Hybrid_facelift,_2021_front.jpg",
+      "title": "Toyota Camry Ascent Hybrid facelift, 2021 front.jpg"
+    },
+    {
+      "src": "/cars/toyota-camry/2.webp",
+      "width": 1600,
+      "height": 802,
+      "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoUAAoAPu1kqU2ppaOiMAgBMB2JYwAAXBvYafX4v2+gAAD5SKc8FyAcFW/UTYW7xa4/RSk+VCEGTjX3TGiEahcyu9wyLVbpsWWVTEZsKYGJCM8Nv68tfctY+3Pcg9hkAAA=",
+      "author": "EurovisionNim",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Camry_Ascent_Hybrid_facelift,_2021_rear.jpg",
+      "title": "Toyota Camry Ascent Hybrid facelift, 2021 rear.jpg"
+    }
+  ],
+  "Toyota|Highlander": [
+    {
+      "src": "/cars/toyota-highlander/1.webp",
+      "width": 1600,
+      "height": 778,
+      "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQAwCdASoUAAoAPu1iqU2ppaOiMAgBMB2JZQAASq6D3Ejxa64PRAAA/lX4BTq104bMG7sOUJgzL1BT4QX5N3wLkReg8+GsVvZ8vDHSQc3fHlhvF78hmaagmXF6Tk6fV5b/5k6Y+MnkK66Fz573Pdxj1Rm7xhmOBxR1wjA68BQJFkIOwAA=",
+      "author": "Kevauto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Toyota_Highlander_XLE_AWD,_front.jpg",
+      "title": "2020 Toyota Highlander XLE AWD, front.jpg"
+    },
+    {
+      "src": "/cars/toyota-highlander/2.webp",
+      "width": 1600,
+      "height": 793,
+      "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoUAAoAPu1iqU2ppaQiMAgBMB2JZQCw7CGbKtMPtXlhI+lAAPKddzvlWx/n9GbgVb3gfKsjHq97pP6Q2uRoGrnEtYrQUmXz4iCsm38wBjZd6508ob+vZZTlr9LBtwxoJm7gzYRqzkOhHDmNwAA=",
+      "author": "Elise240SX",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Toyota_Highlander_XSE_AWD_in_Celestial_Silver_Metallic,_Front_Right,_01-21-2023.jpg",
+      "title": "2022 Toyota Highlander XSE AWD in Celestial Silver Metallic, Front Right, 01-21-2023.jpg"
+    }
+  ],
+  "Toyota|Prius": [
+    {
+      "src": "/cars/toyota-prius/1.webp",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZQCdAA2O861b3DonMAD6RxDFkioOqPTHh75V7jrhcL/TGkx7267/4sJkHV3KMyPzjmVRbVVoFVoIO5pdPb9LjcOeIgAXWA+FUGPtALOonbn9MaJvb73ueNjCGHkIN4p4uVVjcq+JAAAA",
+      "author": "Mariordo (Mario Roberto Durán Ortiz)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fascia_Toyota_Prius_XW20_CRI_09_2021_0779.jpg",
+      "title": "Fascia Toyota Prius XW20 CRI 09 2021 0779.jpg"
+    },
+    {
+      "src": "/cars/toyota-prius/2.webp",
+      "width": 1600,
+      "height": 1200,
+      "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JYwDG9BuwuVSasTptXpQAAP7N2qTR6YfvuqHk4boWV2XnfQVzBd8CUDMcyYcsVlu/FMcCcrX6wJU5h8JUMTD1T0JXYDnbkIFvb0O1RDn9JNCt4yeAllwHBfTTlu+PXWDtfASjKIrQHirL/Kh18ioAAAA=",
+      "author": "Tokumeigakarinoaoshima",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Auto_Messe_2019_(337)_-_Toyota_PRIUS_A_(DAA-ZVW51-AHXGB).jpg",
+      "title": "Osaka Auto Messe 2019 (337) - Toyota PRIUS A (DAA-ZVW51-AHXGB).jpg"
+    }
+  ],
+  "Toyota|RAV4": [
+    {
+      "src": "/cars/toyota-rav4/1.webp",
+      "width": 1600,
+      "height": 798,
+      "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoUAAoAPu1kqk4ppaQiMAgBMB2JZAAAW/7+ds9PTtTlObMRjQAAzj6dnfRNXMUki/FtgQqudBcsC05R6yMhLPxzphSnJON7OUAwy37fL+6luoM5U4dpzNPyGw1AC+rpp+CBprW3LMgik2dbCzIvjrWR/I5hUC7pWVTK+Yfmf/hm13JTZ0gAAA==",
+      "author": "EurovisionNim",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_RAV4_Cruiser_2WD,_2021_front.jpg",
+      "title": "Toyota RAV4 Cruiser 2WD, 2021 front.jpg"
+    },
+    {
+      "src": "/cars/toyota-rav4/2.webp",
+      "width": 1600,
+      "height": 1069,
+      "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZwAD5aIQKfUleWV3WdYAAP6qEu3c/2NtL+tnLbezji3pMB0BhFiz5R7QDR+haCexQD3xTJfeTE6gvqBfyq2hAB/IX2/NQUU44GauxrvX7lejZorSs7sCLPehEMtTOF168ebAAAA=",
+      "author": "MercurySable99",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Toyota_RAV4_XLE_AWD,_front_right,_05-24-2026.jpg",
+      "title": "2021 Toyota RAV4 XLE AWD, front right, 05-24-2026.jpg"
+    }
+  ],
+  "Toyota|Tacoma": [
+    {
+      "src": "/cars/toyota-tacoma/1.webp",
+      "width": 1600,
+      "height": 995,
+      "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwBACdASoUAAwAPu1iqU2ppaOiMAgBMB2JQBOiP/wG3H807LFBfp6+XdRPwAD+RR8TSQT6SHS8xn1HlBy9Rh3wEFcNxxWnPznWb151k7IrDWGpHtObg06bU/HQT625pMvgj6GQMZocgAgQ9h6czE7ZsLlUKYvqkPwG8IEP+pgAAA==",
+      "author": "Throwawayacc222",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Toyota_Tacoma_TRD_Off_Road_black_rear.jpg",
+      "title": "2024 Toyota Tacoma TRD Off Road black rear.jpg"
+    },
+    {
+      "src": "/cars/toyota-tacoma/2.webp",
+      "width": 1600,
+      "height": 992,
+      "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoUAAwAPu1iqU2ppaQiMAgBMB2JZQCAAAa1cGOzeB2TFGpAAP6yMqXGzpyuWhBWZlI+8yMTNUd/IEv6ZnMrvQMcK8kNx0xyiK/PKhKZWCG4ywcCmEOHtfhlx5/k/gIdZAKdOYJBfKytKpzWB2iTcqPZ+Gx8CP52uEW5tm5VvReUAAAA",
+      "author": "Bull-Doser",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Toyota_Tacoma_de_4_portes_au_SIAM_2020.jpg",
+      "title": "2020 Toyota Tacoma de 4 portes au SIAM 2020.jpg"
+    }
+  ]
 };
