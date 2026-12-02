@@ -18,9 +18,9 @@ export function photosFor(make: string, model: string): Photo[] {
 function Credit({ p, compact }: { p: Photo; compact?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="absolute bottom-2 left-2 z-10 max-w-[calc(100%-1rem)]" onClick={(e) => e.stopPropagation()}>
+    <div className="absolute bottom-0 left-0 z-10 max-w-full" onClick={(e) => e.stopPropagation()}>
       {open ? (
-        <div className="anim-pop flex items-start gap-2 rounded-[12px] bg-black/75 px-2.5 py-2 text-[11px] leading-4 text-white backdrop-blur">
+        <div className="anim-pop m-2 flex items-start gap-2 rounded-[12px] bg-black/75 px-2.5 py-2 text-[11px] leading-4 text-white backdrop-blur">
           <span>
             Representative photo of this model, not this exact car.<br />
             Photo: {p.author} ·{" "}
@@ -29,12 +29,15 @@ function Credit({ p, compact }: { p: Photo; compact?: boolean }) {
           <button aria-label="Close photo credit" className="-m-1 p-1" onClick={() => setOpen(false)}><X size={14} /></button>
         </div>
       ) : (
+        // Visually a small chip, but the button itself is a full 44px tap target.
         <button
           onClick={() => setOpen(true)}
           aria-label={`Photo credit: ${p.author}, ${p.license}`}
-          className="inline-flex min-h-[28px] items-center gap-1 rounded-pill bg-black/45 px-2 text-[10.5px] font-medium text-white backdrop-blur transition hover:bg-black/60"
+          className="group/credit inline-flex min-h-[44px] min-w-[44px] items-center p-2"
         >
-          <Camera size={12} aria-hidden="true" /> {compact ? "Photo" : "Representative photo"}
+          <span className="inline-flex min-h-[28px] items-center gap-1 rounded-pill bg-black/45 px-2 text-[10.5px] font-medium text-white backdrop-blur transition group-hover/credit:bg-black/60">
+            <Camera size={12} aria-hidden="true" /> {compact ? "Photo" : "Representative photo"}
+          </span>
         </button>
       )}
     </div>

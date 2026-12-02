@@ -6,7 +6,8 @@ import { CarPhoto } from "@/components/common/CarPhoto";
 export function HeroCollage() {
   return (
     <div className="relative mx-auto h-[300px] w-full max-w-[460px] md:h-[360px]" aria-hidden="true">
-      <div className="anim-fade-up absolute left-0 top-4 h-[220px] w-[72%] overflow-hidden rounded-[24px] shadow-[0_20px_50px_-12px_rgba(70,0,242,0.35)] md:h-[260px]" style={{ ["--i" as string]: 0 }}>
+      {/* Main photo paints immediately (LCP); only the small cards animate in. */}
+      <div className="absolute left-0 top-4 h-[220px] w-[72%] overflow-hidden rounded-[24px] shadow-[0_20px_50px_-12px_rgba(70,0,242,0.35)] md:h-[260px]">
         <CarPhoto make="Toyota" model="RAV4" body="suv" colorHex="#5d6168" alt="" className="h-full w-full" sizes="340px" credit="compact" priority />
       </div>
       <div className="anim-fade-up absolute bottom-0 right-0 h-[150px] w-[52%] overflow-hidden rounded-[20px] border-4 border-white shadow-card md:h-[170px]" style={{ ["--i" as string]: 2 }}>

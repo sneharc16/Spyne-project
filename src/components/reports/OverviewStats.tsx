@@ -21,7 +21,7 @@ export function OverviewStats() {
     <div className="flex flex-col gap-6">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {stats.map((s, i) => (
-          <div key={s.label} className="card anim-fade-up p-4 md:p-5" style={{ ["--i" as string]: i }}>
+          <div key={s.label} className="card p-4 md:p-5">
             <div className="text-[30px] font-semibold leading-none tracking-tighter text-ink md:text-[36px]"><CountUp value={s.value} format={s.fmt} /></div>
             <div className="mt-2 text-[13px] font-medium text-ink">{s.label}</div>
             <div className="text-[12px] text-muted">{s.hint}</div>
@@ -38,7 +38,7 @@ export function OverviewStats() {
           {urgent.map((r, i) => {
             const rt = inv.rooftopById.get(r.unit.rooftopId)!;
             return (
-              <Link key={r.unit.vin} href={`/inventory/${r.unit.vin}`} className="card lift press anim-fade-up group w-[260px] shrink-0 snap-start overflow-hidden" style={{ ["--i" as string]: i }}>
+              <Link key={r.unit.vin} href={`/inventory/${r.unit.vin}`} className="card lift press group w-[260px] shrink-0 snap-start overflow-hidden">
                 <div className="relative">
                   <CarPhoto make={r.unit.make} model={r.unit.model} body={r.unit.body} colorHex={r.unit.colorHex} alt={ymm(r.unit)} className="aspect-[16/10] w-full" sizes="260px" credit="none" />
                   <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-pill bg-black/55 px-2 py-0.5 text-[11.5px] font-semibold text-white backdrop-blur"><Clock3 size={11} aria-hidden="true" /> Day {r.days}</span>

@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -39,7 +40,8 @@ export function Sheet({
     onTouchMove: (e: React.TouchEvent) => { if (startY.current !== null) setDragY(Math.max(0, e.touches[0]!.clientY - startY.current)); },
     onTouchEnd: () => { if (dragY > 110) onClose(); setDragY(0); startY.current = null; },
   };
-  return (
+  // Portal to <body>: an animated (transformed) ancestor would otherwise trap position:fixed inside it.
+  return createPortal(
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={title}>
       <button aria-label="Close" className="anim-fade-in absolute inset-0 bg-black/35 backdrop-blur-[2px]" onClick={onClose} />
       <div
@@ -60,6 +62,7 @@ export function Sheet({
         </div>
         <div className="overflow-y-auto overscroll-contain px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:px-5 md:pb-6">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

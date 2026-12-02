@@ -269,17 +269,6 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Honda_Accord_Touring_in_Platinum_White_Pearl,_Front_Left,_09-03-2022.jpg",
       "title": "2020 Honda Accord Touring in Platinum White Pearl, Front Left, 09-03-2022.jpg"
-    },
-    {
-      "src": "/cars/honda-accord/2.webp",
-      "width": 1600,
-      "height": 1200,
-      "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JZwC2yYyK5L7YIim+dFFKQAAA/snqBPlssW14g/IDaSH5czOY7h4WWyV2razc+GE6o75HQqvtHB9MtmkbiM+g8Mweqk/FybEmNoYIDtpYXVsEm28BMVkhrNKCsGMJhtW2Pv/DB2hvfnKOAH5TwKdelrQKWS69XkdAAA==",
-      "author": "Bindydad123",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Honda_Accord_1.5_TC-P_01.jpg",
-      "title": "2020 Honda Accord 1.5 TC-P 01.jpg"
     }
   ],
   "Honda|CR-V": [
@@ -341,17 +330,6 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Honda_Pilot_EX-L.jpg",
       "title": "2021 Honda Pilot EX-L.jpg"
-    },
-    {
-      "src": "/cars/honda-pilot/2.webp",
-      "width": 1600,
-      "height": 900,
-      "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoUAAsAPu1iqU2ppaQiMAgBMB2JQBOmUDX/wFbEXRqwq4dIDFMAAP24zRlMm5zqBJaq5h++nwECTPt+nXO6gDz+sWumCbdK1WDvmFWVVSng6ZWNyF9Fbrrn+qTgu/USCZZDQIL8dV4LmPAvwCt5WxUWtGTI73dQD5FcEynTAAA=",
-      "author": "Ethan Llamas",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Pilot_YF1_FL_EX_4WD_Steel_Blue_Metallic_02.jpg",
-      "title": "Honda Pilot YF1 FL EX 4WD Steel Blue Metallic 02.jpg"
     }
   ],
   "Hyundai|Elantra": [
@@ -417,13 +395,13 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
     {
       "src": "/cars/hyundai-santa-fe/2.webp",
       "width": 1600,
-      "height": 1200,
-      "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JZQC7AYw6tSdNU0t2YJFbYAD7odw4VInSO0cPs/qZ4exdrut2FJLPIb9dKor9FK/EzmhzRQZPG7N0ZAG0jZsypvuYwWsRe0q6I59A42+h4Eayu/JQ9pgQPda+B8/34H+eahY9OioPU9JpRkAnBeMvPR1PmgAA",
-      "author": "Ethan Llamas",
+      "height": 766,
+      "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwAwCdASoUAAoAPu1iqU2ppaOiMAgBMB2JQBOgAy2F8o/dS3R9D0PgAP7vZpYmZcXRaaQhNcRP5XvYfyod6OuuOTWYCZdrnhR+apvElNu/WxHP+MMgJ74X+zhx0ynHm7hTSLHWb7tFSzLXcLRNs54qdfHnvVeti2+y0BLAS40AAA==",
+      "author": "융구티비YunKoo Tv",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_2.5_GLS_AWD_in_Creamy_Pearl_White,_front_left,_05-18-2024.jpg",
-      "title": "2024 Hyundai Santa Fe 2.5 GLS AWD in Creamy Pearl White, front left, 05-18-2024.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Santa_Fe_front_view_(South_Korea).png",
+      "title": "2021 Hyundai Santa Fe front view (South Korea).png"
     }
   ],
   "Hyundai|Tucson": [
@@ -954,7 +932,30 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
       "title": "2022 Toyota Highlander XSE AWD in Celestial Silver Metallic, Front Right, 01-21-2023.jpg"
     }
   ],
-  "Toyota|Prius": [],
+  "Toyota|Prius": [
+    {
+      "src": "/cars/toyota-prius/1.webp",
+      "width": 1600,
+      "height": 977,
+      "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JZwAAPvKuqGT56L0tQAD+BnbJMFZiSK361ru/NQVw8e5K7xcLn9xk1uWm20ha5TQdOYDjMUBP+TZ1XO3LTbM6JtW6BRtv+4f+jxSkRPGWAAAA",
+      "author": "Kevauto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_Toyota_Prius_Prime_front_6.20.18.jpg",
+      "title": "2017 Toyota Prius Prime front 6.20.18.jpg"
+    },
+    {
+      "src": "/cars/toyota-prius/2.webp",
+      "width": 1600,
+      "height": 726,
+      "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoUAAkAPu1iqk2ppaQiMAgBMB2JZQDG9Yuk29P5wYrToIRH/GAA4llgYzoUbIai8a4q7KE3O1EX+m+Ichw9NbpOsphtkR2e/LEK/qUxEf7Ds0pk6QrAncUvrdS9im/YJDePFHWFG2zBiIk4MRBjAAAA",
+      "author": "Vauxford",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_Toyota_Prius%2B_Excel_%2B_CVT_1.8_Front.jpg",
+      "title": "2017 Toyota Prius+ Excel + CVT 1.8 Front.jpg"
+    }
+  ],
   "Toyota|RAV4": [
     {
       "src": "/cars/toyota-rav4/1.webp",
@@ -983,24 +984,24 @@ export const PHOTOS: Record<string, CarPhoto[]> = {
     {
       "src": "/cars/toyota-tacoma/1.webp",
       "width": 1600,
-      "height": 1067,
-      "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAA0APu1kqU2ppaOiMAgBMB2JaQAAW9SR07PLejwPdgAA/sS/2hVqO1oI2UKtuavnxLPk221mz64Fb8d7uMF8UE88sY0CdYktn7axqBAAAA==",
-      "author": "Noah Wulf",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Second_Gen_Toyota_Tacoma_on_Snowy_Mountain_-_2019.jpg",
-      "title": "Second Gen Toyota Tacoma on Snowy Mountain - 2019.jpg"
+      "height": 900,
+      "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoUAAsAPu1iqU2ppaQiMAgBMB2JYgCdAB8miq+ENPwA/zox6AAA/mqgcrUmmzcFo6lRqhhcwN3S1U6s8QL9PiTaTx/zkJQtzBzDOOKdud1pItefCJK+69/BGtTBXjTcdteaqWi6lIWty7QRZmGTqp/LAsn2ODrP265PXsAA",
+      "author": "RL GNZLZ from Chile",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Tacoma_V6_TRD_Sport_2016_(26286101508).jpg",
+      "title": "Toyota Tacoma V6 TRD Sport 2016 (26286101508).jpg"
     },
     {
       "src": "/cars/toyota-tacoma/2.webp",
       "width": 1600,
-      "height": 1029,
-      "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JZQC7AYwSqHAAurE2O39SNxAA+6Rn/OD8sUSt5HJMEnPCt14dpUHgOBQ24cLTpWqPDzAu7xGuzdJFx8dcA9jA6zAGCKtPSg5+Mxp7kaat/43zvkLfQ7/5QD1E8C6tA+cQMq9nhZYxrWWuxGZMV/rvWAA=",
-      "author": "TaurusEmerald",
+      "height": 1048,
+      "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZwC7ACBpT90X9m2xgxd0APzqxblUqKb065ACVZx543gey+tfKJBM/o3Huvf248Fbscfc7RWWslGZ7/Dy5jD20Dv3pZBmayTDb3dmXXXWmZYHV1+EDWto2u/f0Cr6CgQXQEk0AAA=",
+      "author": "DestinationFearFan",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Tacoma_Sonoma_2024.jpg",
-      "title": "Toyota Tacoma Sonoma 2024.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_Toyota_Tacoma.jpg",
+      "title": "2017 Toyota Tacoma.jpg"
     }
   ]
 };

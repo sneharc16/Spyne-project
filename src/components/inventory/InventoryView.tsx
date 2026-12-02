@@ -14,6 +14,7 @@ import { UnitDetail } from "./UnitDetail";
 import { StoriesBar, type StoryGroup } from "./Stories";
 import { LayoutGrid, Rows3 } from "lucide-react";
 import { useEffect } from "react";
+import { useProgressive } from "@/lib/useProgressive";
 import { takenLabel } from "./helpers";
 
 const FILTERS = [
@@ -78,6 +79,7 @@ export function InventoryView() {
     const key = (r: UnitRow) => (sort === "risk" ? r.decision.risk : sort === "days" ? r.days : r.decision.math.interestToDate);
     return out.sort((a, b) => key(b) - key(a) || (a.unit.vin < b.unit.vin ? -1 : 1));
   }, [inv.rows, inv.reshoot, filter, sort]);
+  const shown = useProgressive(rows.length);
   const open = inv.rows.find((r) => r.unit.vin === openVin);
   const takenFor = (vin: string) => takenLabel(inv.latestDecision.get(vin), inv.now, tz);
   const stories: StoryGroup[] = useMemo(() => {
@@ -143,8 +145,8 @@ export function InventoryView() {
       ) : (
         <>
           {/* Listing cards everywhere; on laptops a Table view is one click away (it needs 1280px+). */}
-          <div className={cn("grid gap-4 sm:grid-cols-2 2xl:grid-cols-3", view === "table" && "xl:hidden")}>
-            {rows.map((r, i) => (
+          <div className={cn("grid gap-4 sm:grid-cols-2 xl:grid-cols-3", view === "table" && "xl:hidden")}>
+            {rows.slice(0, shown).map((r, i) => (
               <UnitCard key={`${filter}-${sort}-${r.unit.vin}`} row={r} rooftop={inv.rooftopById.get(r.unit.rooftopId)!} taken={takenFor(r.unit.vin)} reshoot={inv.reshoot.has(r.unit.vin)}
                 onOpen={() => openUnit(r.unit.vin)} onAct={() => act(r)} index={i} priority={i < 2} />
             ))}

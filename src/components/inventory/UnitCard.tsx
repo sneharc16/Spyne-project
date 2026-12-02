@@ -18,7 +18,8 @@ export function UnitCard({ row, rooftop, taken, onOpen, onAct, reshoot = false, 
   const { unit, decision, days, matched, engaged } = row;
   const tone = days >= 60 ? "bg-danger" : days >= 45 ? "bg-warning" : "bg-ink/70";
   return (
-    <article className="card lift anim-fade-up group flex flex-col overflow-hidden" style={{ ["--i" as string]: Math.min(index, 12) }}>
+    // The first row is above the fold: no entrance fade there, so the photo paints at once (LCP).
+    <article className={cn("card lift group flex flex-col overflow-hidden", index >= 3 && "anim-fade-up")} style={{ ["--i" as string]: Math.min(index - 3, 12) }}>
       <button onClick={onOpen} className="press relative block text-left" aria-label={`Open ${ymm(unit)}`}>
         <CarPhoto make={unit.make} model={unit.model} body={unit.body} colorHex={unit.colorHex} alt={`${unit.color} ${ymm(unit)}`}
           label={unit.media[0]?.label} className="aspect-[16/10] w-full" sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw" credit="compact" priority={priority} />

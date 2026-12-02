@@ -1,0 +1,24 @@
+[
+  {
+    "src": "/cars/toyota-prius/1.webp",
+    "width": 1600,
+    "height": 977,
+    "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JZwAAPvKuqGT56L0tQAD+BnbJMFZiSK361ru/NQVw8e5K7xcLn9xk1uWm20ha5TQdOYDjMUBP+TZ1XO3LTbM6JtW6BRtv+4f+jxSkRPGWAAAA",
+    "author": "Kevauto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_Toyota_Prius_Prime_front_6.20.18.jpg",
+    "title": "2017 Toyota Prius Prime front 6.20.18.jpg"
+  },
+  {
+    "src": "/cars/toyota-prius/2.webp",
+    "width": 1600,
+    "height": 726,
+    "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoUAAkAPu1iqk2ppaQiMAgBMB2JZQDG9Yuk29P5wYrToIRH/GAA4llgYzoUbIai8a4q7KE3O1EX+m+Ichw9NbpOsphtkR2e/LEK/qUxEf7Ds0pk6QrAncUvrdS9im/YJDePFHWFG2zBiIk4MRBjAAAA",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_Toyota_Prius%2B_Excel_%2B_CVT_1.8_Front.jpg",
+    "title": "2017 Toyota Prius+ Excel + CVT 1.8 Front.jpg"
+  }
+]

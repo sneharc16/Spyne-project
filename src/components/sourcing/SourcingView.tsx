@@ -9,6 +9,7 @@ import { addToWatchlist, createServiceTask, useDemand } from "@/store/demand";
 import { contactLabel, money, pct } from "@/lib/format";
 import { SOURCING } from "@/lib/policy";
 import { CarPhoto } from "@/components/common/CarPhoto";
+import { useProgressive } from "@/lib/useProgressive";
 import { transferQuote } from "@/lib/transfer";
 import { cn } from "@/lib/cn";
 
@@ -37,6 +38,7 @@ export function SourcingView() {
   const [busy, setBusy] = useState<string | null>(null);
   const city = (id: string) => rooftops.find((r) => r.id === id)?.city ?? id;
   const shown = clusters.filter((c) => store === "all" || c.rooftopId === store);
+  const visibleCount = useProgressive(shown.length, 4);
 
   return (
     <>
@@ -65,7 +67,7 @@ export function SourcingView() {
           </p>
           {shown.length === 0 ? <p className="card p-6 text-center text-muted">No unmet demand at this store.</p> : (
             <div className="grid gap-3 md:grid-cols-2">
-              {shown.map((c) => {
+              {shown.slice(0, visibleCount).map((c) => {
                 const on = watchlist.includes(c.key);
                 return (
                   <article key={c.key} className="card lift anim-fade-up group flex flex-col overflow-hidden" style={{ ["--i" as string]: Math.min(shown.indexOf(c), 10) }}>

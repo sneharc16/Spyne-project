@@ -35,15 +35,15 @@ export default function OverviewPage() {
           <Link href="/inventory" className={buttonVariants()}>
             Open Aged-Unit Review <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <Ready fallback={null}>
-            <Tour />
-          </Ready>
+          {/* Not gated on hydration: popping in after load used to wrap this row and shift the hero (CLS). */}
+          <Tour />
         </div>
         </div>
         <HeroCollage />
       </section>
 
-      <Ready fallback={<div className="h-[104px] animate-pulse rounded-card bg-chip" />}>
+      {/* Reserve the real height (stats + rail) so nothing jumps when it hydrates (CLS). */}
+      <Ready fallback={<div className="flex flex-col gap-6"><div className="grid gap-3 sm:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="skeleton h-[106px] rounded-card md:h-[122px]" />)}</div><div className="skeleton h-[44px] w-64 rounded-pill" /><div className="skeleton h-[250px] rounded-card" /></div>}>
         <OverviewStats />
       </Ready>
 

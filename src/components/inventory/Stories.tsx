@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { X, Pause, Play } from "lucide-react";
@@ -52,11 +53,18 @@ export function StoriesBar({ groups, rooftopById, takenFor, onAct }: {
     return next;
   });
   if (visible.length === 0) return null;
+  // One pass: each ring's cover is its first car whose model no earlier ring already shows.
+  const used = new Set<string>();
+  const covers = visible.map((g) => {
+    const r = g.rows.find((x) => !used.has(`${x.unit.make}|${x.unit.model}`)) ?? g.rows[0]!;
+    used.add(`${r.unit.make}|${r.unit.model}`);
+    return r.unit;
+  });
   return (
     <>
       <div className="no-scrollbar -mx-4 mb-5 flex gap-4 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0" role="list" aria-label="Today's priorities">
         {visible.map((g, i) => {
-          const cover = g.rows[0]!.unit;
+          const cover = covers[i]!;
           const p = photosFor(cover.make, cover.model)[0];
           const isSeen = seen.includes(g.id);
           return (
@@ -127,7 +135,8 @@ function StoryViewer({ groups, start, rooftopById, takenFor, onAct, onClose, onG
     return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prevOverflow; };
   });
 
-  return (
+  // Portal to <body> so the full-screen viewer isn't trapped by the page's entrance animation.
+  return createPortal(
     <div className="anim-fade-in fixed inset-0 z-[70] flex items-center justify-center bg-black/90" role="dialog" aria-modal="true" aria-label={`${group.label} stories`}>
       <div
         className="relative h-[100dvh] w-full max-w-[460px] overflow-hidden bg-black md:h-[min(92dvh,820px)] md:rounded-[28px]"
@@ -189,6 +198,7 @@ function StoryViewer({ groups, start, rooftopById, takenFor, onAct, onClose, onG
           <p className="mt-2 text-center text-[11px] opacity-60">Representative photo of this model</p>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
