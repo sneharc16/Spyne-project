@@ -29,7 +29,7 @@ function Item({ item, pathname }: { item: NavItem; pathname: string }) {
 export function SideNav() {
   const pathname = usePathname();
   return (
-    <aside className="hidden lg:flex fixed inset-y-0 left-0 w-[248px] flex-col border-r border-line bg-surface px-4 py-5">
+    <aside className="hidden lg:flex fixed inset-y-0 left-0 w-[248px] flex-col overflow-y-auto border-r border-line bg-surface px-4 py-5 print:hidden">
       <div className="flex items-center justify-between px-1.5 pb-6">
         <Wordmark id="bt-desktop" />
         <SettingsButton />

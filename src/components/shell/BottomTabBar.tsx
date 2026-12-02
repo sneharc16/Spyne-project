@@ -13,12 +13,13 @@ export function BottomTabBar() {
   const [moreOpen, setMoreOpen] = useState(false);
   const moreActive = MORE_NAV.some((i) => isActive(pathname, i.href));
 
-  const tab = "flex flex-1 flex-col items-center justify-center gap-0.5 min-h-[56px] text-[11px] font-medium";
+  // Short landscape phones: icons only and a 44px bar, so content keeps the little height there is.
+  const tab = "flex flex-1 flex-col items-center justify-center gap-0.5 min-h-[56px] text-[11px] font-medium short:min-h-[44px]";
   return (
     <>
       <nav
         aria-label="Primary"
-        className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur pb-[env(safe-area-inset-bottom)]"
+        className="safe-x lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur pb-[env(safe-area-inset-bottom)] print:hidden"
       >
         <div className="mx-auto flex max-w-[560px]">
           {PRIMARY_NAV.map((item) => {
@@ -28,13 +29,13 @@ export function BottomTabBar() {
               <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}
                 className={cn(tab, active ? "text-brand" : "text-muted")}>
                 <Icon size={21} aria-hidden="true" />
-                {item.label}
+                <span className="short:sr-only">{item.label}</span>
               </Link>
             );
           })}
           <button onClick={() => setMoreOpen(true)} className={cn(tab, moreActive ? "text-brand" : "text-muted")} aria-haspopup="dialog">
             <MoreHorizontal size={21} aria-hidden="true" />
-            More
+            <span className="short:sr-only">More</span>
           </button>
         </div>
       </nav>

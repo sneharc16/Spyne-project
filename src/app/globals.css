@@ -18,7 +18,23 @@
     h3, .h3 { font-size: 20px; }
   }
   :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  @media (max-height: 500px) and (orientation: landscape) {
+    h1, .h1 { font-size: 24px; }
+  }
 }
+
+/* Touch screens: iOS zooms into any form field with text under 16px, so fields stay at 16px there. */
+@media (pointer: coarse) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
+/* Landscape phones: keep content clear of the notch and rounded corners. */
+.safe-x {
+  padding-left: max(var(--pad-x, 1rem), env(safe-area-inset-left));
+  padding-right: max(var(--pad-x, 1rem), env(safe-area-inset-right));
+}
+@media (min-width: 768px) { .safe-x { --pad-x: 1.5rem; } }
+@media (min-width: 1024px) { .safe-x { --pad-x: 2rem; } }
 
 @layer components {
   .eyebrow { @apply uppercase font-medium text-muted; font-size: 12px; letter-spacing: 0.08em; }

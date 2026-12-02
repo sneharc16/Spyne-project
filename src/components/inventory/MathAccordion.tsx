@@ -74,9 +74,9 @@ export function MathAccordion({ decision, rooftop, unitCost, now, defaultOpen = 
           })}
         </div>
         <p className="mt-3 text-[12px] text-muted">
-          Carry cost = interest + depreciation = {moneyCents(m.carryPerDay)}/day. Guardrails: never hold past day 90; never wholesale under day 60 with an engaged buyer; never transfer a car with an engaged buyer here or past day 90.{" "}
-          <button className="font-medium text-brand underline-offset-2 hover:underline" onClick={() => openSettings(true)}>Edit estimates in Settings</button>
+          Carry cost = interest + depreciation = {moneyCents(m.carryPerDay)}/day. Guardrails: never hold past day 90; never wholesale under day 60 with an engaged buyer; never transfer a car with an engaged buyer here or past day 90.
         </p>
+        <button className="mt-1 inline-flex min-h-[44px] items-center text-[13px] font-medium text-brand underline-offset-2 hover:underline" onClick={() => openSettings(true)}>Edit estimates in Settings</button>
       </div>
     </details>
   );

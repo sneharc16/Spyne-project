@@ -105,13 +105,14 @@ export function InventoryView() {
         <p className="card p-6 text-center text-muted">No cars in this view.</p>
       ) : (
         <>
-          <div className="grid gap-3 md:grid-cols-2 lg:hidden">
+          {/* Cards on phones, tablets and small laptops; the table from 1280px, where it fits beside the sidebar. */}
+          <div className="grid gap-3 md:grid-cols-2 xl:hidden">
             {rows.map((r) => (
               <UnitCard key={r.unit.vin} row={r} rooftop={inv.rooftopById.get(r.unit.rooftopId)!} taken={takenFor(r.unit.vin)} reshoot={inv.reshoot.has(r.unit.vin)}
                 onOpen={() => setOpenVin(r.unit.vin)} onAct={() => act(r)} />
             ))}
           </div>
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             <UnitTable rows={rows} rooftopById={inv.rooftopById} takenFor={takenFor} now={inv.now} onAct={act} reshoot={inv.reshoot} />
           </div>
         </>

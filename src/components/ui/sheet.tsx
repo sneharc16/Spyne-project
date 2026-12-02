@@ -48,7 +48,7 @@ export function Sheet({
             <X size={20} />
           </button>
         </div>
-        <div className="overflow-y-auto px-4 pb-6 md:px-5">{children}</div>
+        <div className="overflow-y-auto overscroll-contain px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:px-5 md:pb-6">{children}</div>
       </div>
     </div>
   );

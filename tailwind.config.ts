@@ -5,6 +5,8 @@ const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      // Phones in landscape: little vertical room.
+      screens: { short: { raw: "(max-height: 500px) and (orientation: landscape)" } },
       colors: {
         brand: { DEFAULT: "var(--brand)", strong: "var(--brand-strong)", soft: "var(--brand-soft)", tint: "var(--brand-tint)" },
         accent: "var(--accent)",

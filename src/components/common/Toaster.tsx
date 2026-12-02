@@ -7,7 +7,7 @@ export function Toaster() {
   const toasts = useBaton((s) => s.toasts);
   const dismiss = useBaton((s) => s.dismissToast);
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[76px] z-[60] flex flex-col items-center gap-2 px-4 lg:bottom-6 lg:left-auto lg:right-6 lg:items-end">
+    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(76px+env(safe-area-inset-bottom))] z-[60] flex flex-col items-center gap-2 px-4 lg:bottom-6 lg:left-auto lg:right-6 lg:items-end print:hidden">
       {toasts.map((t) => {
         const Icon = t.tone === "success" ? CheckCircle2 : t.tone === "danger" ? AlertCircle : Info;
         return (

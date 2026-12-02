@@ -53,7 +53,8 @@ export function CrmView() {
           <Button variant="outline" size="icon" onClick={() => go(1)} aria-label="Next lead"><ChevronRight size={18} /></Button>
         </div>
       </div>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_400px]">
+      {/* Side by side only where the mock CRM still has room for its two columns (1280+). */}
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_400px]">
         <MockCrm lead={lead} />
         <BatonPanel lead={lead} />
       </div>

@@ -32,7 +32,7 @@ export function ViniView() {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [checksOpen, setChecksOpen] = useState(false);
-  const endRef = useRef<HTMLDivElement>(null);
+  const chatRef = useRef<HTMLDivElement>(null);
 
   const thread = threads.find((t) => t.id === threadId) ?? threads[0];
   const contact = contacts.find((c) => c.id === thread?.contactId);
@@ -48,8 +48,10 @@ export function ViniView() {
 
   // Braces matter: newer browsers return a Promise from scrollIntoView, which React would treat as a cleanup.
   useEffect(() => {
-    void endRef.current?.scrollIntoView({ block: "end" });
-  }, [thread?.messages.length]);
+    // Scroll only the chat pane to the newest message; never move the page itself.
+    const el = chatRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [thread?.id, thread?.messages.length]);
   useEffect(() => {
     setSelectedMsg(null);
   }, [threadId]);
@@ -106,9 +108,10 @@ export function ViniView() {
 
   return (
     <>
-      <div className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)_300px]">
+      {/* Phones/iPad portrait: one column. iPad landscape: chat + Guard panel. 1280+: list + chat + panel. */}
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[240px_minmax(0,1fr)_300px]">
         {/* Lead + car picker */}
-        <aside className="card hidden p-2 lg:block" aria-label="Conversations">
+        <aside className="card hidden p-2 xl:block" aria-label="Conversations">
           <p className="eyebrow px-2 pb-1 pt-2">Conversations</p>
           <ul className="flex flex-col gap-0.5">
             {threads.map((t) => {
@@ -134,7 +137,7 @@ export function ViniView() {
 
         {/* Chat */}
         <section className="card flex min-h-[560px] flex-col overflow-hidden" aria-label="Chat">
-          <div className="border-b border-line p-3 lg:hidden">
+          <div className="border-b border-line p-3 xl:hidden">
             <label className="sr-only" htmlFor="thread-pick">Conversation</label>
             <select id="thread-pick" value={thread.id} onChange={(e) => setThreadId(e.target.value)} className="h-11 w-full rounded-pill border border-line bg-surface px-3 text-[14px] font-medium">
               {threads.map((t) => {
@@ -154,13 +157,12 @@ export function ViniView() {
           </div>
           <div className="border-b border-line bg-brand-tint px-3 py-2 lg:hidden">{controls}</div>
 
-          <div className="flex flex-1 flex-col gap-2.5 overflow-y-auto bg-[#fbfaff] p-3 md:p-4" aria-live="polite">
+          <div ref={chatRef} className="flex max-h-[min(70dvh,720px)] min-h-[320px] flex-1 flex-col gap-2.5 overflow-y-auto overscroll-contain bg-[#fbfaff] p-3 md:p-4" aria-live="polite">
             {thread.messages.map((m) => (
               <ChatBubble key={m.id} m={m} tz={tz} selected={!!m.guardCheckId && m.guardCheckId === shownId && !!selectedMsg}
                 onSelect={m.guardCheckId ? () => { setSelectedMsg(m.guardCheckId!); if (window.innerWidth < 1024) setChecksOpen(true); } : undefined} />
             ))}
             {busy && <p className="text-[12px] text-muted">Vini is drafting, then the Guard is checking…</p>}
-            <div ref={endRef} />
           </div>
 
           <div className="border-t border-line p-3">
