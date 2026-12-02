@@ -1,0 +1,24 @@
+[
+  {
+    "src": "/cars/bmw-x3/1.webp",
+    "width": 1600,
+    "height": 1200,
+    "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JaQAD5LGqjSlAMWm6z7mZMtgA/knLqPU6n0YX+GpaDeT582XopHBPDTD4o4F/vMysf8djTKcNgGShp0TS1hXnte0Jam1PeGiMCqfjsgp7FEa/mnMnB/8e4wn2OwV+/G3Q82GJy1V25ea1z71VKyFTXaWl4tJK2eCA9Mkol4AAAA==",
+    "author": "Chanokchon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_BMW_X3_xDrive_30e_M_Sport.jpg",
+    "title": "2020 BMW X3 xDrive 30e M Sport.jpg"
+  },
+  {
+    "src": "/cars/bmw-x3/2.webp",
+    "width": 1600,
+    "height": 1060,
+    "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoUAA0APu1iqU2ppaQiMAgBMB2JQBbZBCgzXUcNtXXjUQW3AADLIreE149FzqpBKXw1RCSXBE6uyZvQF++StoNEKrZFUJ81rMeG1jaLsPipYdhFdxYQHJnm4eigbp6dMor9/EU1DCAY6QsI+uLXvdi4AAA=",
+    "author": "Autobilder Gratis",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_X3_(1)_Foto_2020_free_image_(49646977168).jpg",
+    "title": "BMW X3 (1) Foto 2020 free image (49646977168).jpg"
+  }
+]
